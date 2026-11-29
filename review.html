@@ -1,7 +1,2450 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SBxDX 打ち合わせ反映・画面確認</title><style>
-:root{--ink:#263b50;--muted:#677d92;--line:#dce5ef;--blue:#427de2;--bg:#edf3f8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}input,select,textarea{width:100%;min-width:0;border:1px solid #cad7e5;border-radius:8px;padding:10px;background:white;color:var(--ink)}input[type=checkbox]{width:auto}textarea{resize:vertical}.sidebar{position:fixed;inset:0 auto 0 0;width:220px;background:white;border-right:1px solid var(--line);padding:26px 18px;overflow:auto}.brand{font-size:25px;font-weight:800;letter-spacing:-1px;margin-bottom:24px}.sidebar small{display:block;color:var(--muted);font-size:11px;margin:20px 10px 5px}.sidebar a{display:block;padding:10px;border-radius:8px}.sidebar a:hover{background:#eaf1fc;color:#2864bf}.main{margin-left:220px;min-width:0}.topbar{background:#fff;padding:15px 30px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.topbar .roles{display:flex;gap:7px;flex-wrap:wrap}.roles a{padding:6px 14px;border:1px solid var(--line);border-radius:8px;font-size:12px}.content{max-width:1450px;margin:auto;padding:30px}.screen{display:none;scroll-margin-top:20px}.screen:target{display:block}#overview{display:block}body:has(.screen:target) #overview:not(:target){display:none}.page-head{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:24px}.eyebrow{font-size:11px;letter-spacing:.06em;color:#577aa4;margin-bottom:5px}h1{font-size:27px;line-height:1.4;margin:0 0 6px}h2{font-size:17px;margin:0 0 15px}h3{font-size:15px;margin:12px 0 8px}p{margin:8px 0 14px}.page-head p,.muted,.small,.meta{color:var(--muted)}.small,.meta{font-size:12px}.meta{margin-top:12px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:23px;margin-bottom:18px;min-width:0;box-shadow:0 2px 5px #263b5005}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.two>.panel{margin-bottom:0}.two{margin-bottom:18px}.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.button{display:inline-flex;align-items:center;justify-content:center;border:1px solid #c9d6e6;background:white;color:#355b88;border-radius:8px;padding:8px 12px;font-size:12px;line-height:1.5;min-height:36px;margin-top:4px}.button.primary{background:#427de2;color:white;border-color:#427de2}.button:hover{filter:brightness(.96)}.badge{display:inline-block;font-size:11px;line-height:1.5;padding:4px 8px;border-radius:6px;font-weight:650;max-width:100%}.badge.gray{background:#e8edf3;color:#63758a}.badge.blue{background:#e2efff;color:#245eb5}.badge.purple{background:#efe4fc;color:#7544a0}.badge.red{background:#ffe4e8;color:#a12e45}.badge.amber{background:#fff1be;color:#795900}.badge.green{background:#dff2e7;color:#2e704d}.tags{display:flex;gap:8px;flex-wrap:wrap}.table-wrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:12px;margin-bottom:18px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:15px 18px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f6f8fc;color:#647b91;font-size:11px}tr:last-child td{border-bottom:0}.panel .table-wrap{margin-bottom:8px}.note{padding:15px 18px;background:#e7effb;border:1px solid #cbdcf4;border-radius:10px;color:#496588;font-size:12px;margin:18px 0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:grid;gap:7px;font-size:12px;color:#506a82;margin-bottom:15px}.check{display:flex;gap:10px;align-items:center}.condition{padding:12px;background:#edf4ff;border-radius:8px}.empty{text-align:center;padding:35px 12px}.empty strong{display:block;font-size:17px}.empty p{color:var(--muted)}.task-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}.task-card{aspect-ratio:1;border:1px solid #cbd8e5;border-left:4px solid #98a9ba;border-radius:12px;padding:17px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;background:#f0f3f6}.task-card.blue{background:#eaf3ff;border-color:#abc9ed;border-left-color:#3e82d6}.task-card.purple{background:#f1eafb;border-left-color:#9b65c4}.task-card.green{background:#eaf5ef;border-left-color:#58a27a}.task-card h3{font-size:15px;line-height:1.5}.task-card .company{margin:5px 0 12px;font-size:12px}.task-card .button{align-self:flex-start}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.stats strong{font-size:20px}.event{border-top:1px solid var(--line);padding:16px 0}.event:first-of-type{border-top:0;padding-top:0}.event p{margin-bottom:7px}.between{display:flex;align-items:center;justify-content:space-between;gap:12px}.between h3{margin:0}details{margin-top:14px}summary{cursor:pointer;font-size:12px;color:#537294}.footer{font-size:11px;color:#7890a4;margin-top:30px;padding-top:16px;border-top:1px solid var(--line)}
+<html lang="ja">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   SBxDX
+  </title>
+  <style>
+   :root{--ink:#263b50;--muted:#677d92;--line:#dce5ef;--blue:#427de2;--bg:#edf3f8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}input,select,textarea{width:100%;min-width:0;border:1px solid #cad7e5;border-radius:8px;padding:10px;background:white;color:var(--ink)}input[type=checkbox]{width:auto}textarea{resize:vertical}.sidebar{position:fixed;inset:0 auto 0 0;width:220px;background:white;border-right:1px solid var(--line);padding:26px 18px;overflow:auto}.brand{font-size:25px;font-weight:800;letter-spacing:-1px;margin-bottom:24px}.sidebar small{display:block;color:var(--muted);font-size:11px;margin:20px 10px 5px}.sidebar a{display:block;padding:10px;border-radius:8px}.sidebar a:hover{background:#eaf1fc;color:#2864bf}.main{margin-left:220px;min-width:0}.topbar{background:#fff;padding:15px 30px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.topbar .roles{display:flex;gap:7px;flex-wrap:wrap}.roles a{padding:6px 14px;border:1px solid var(--line);border-radius:8px;font-size:12px}.content{max-width:1450px;margin:auto;padding:30px}.screen{display:none;scroll-margin-top:20px}.screen:target{display:block}#overview{display:block}body:has(.screen:target) #overview:not(:target){display:none}.page-head{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:24px}.eyebrow{font-size:11px;letter-spacing:.06em;color:#577aa4;margin-bottom:5px}h1{font-size:27px;line-height:1.4;margin:0 0 6px}h2{font-size:17px;margin:0 0 15px}h3{font-size:15px;margin:12px 0 8px}p{margin:8px 0 14px}.page-head p,.muted,.small,.meta{color:var(--muted)}.small,.meta{font-size:12px}.meta{margin-top:12px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:23px;margin-bottom:18px;min-width:0;box-shadow:0 2px 5px #263b5005}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.two>.panel{margin-bottom:0}.two{margin-bottom:18px}.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.button{display:inline-flex;align-items:center;justify-content:center;border:1px solid #c9d6e6;background:white;color:#355b88;border-radius:8px;padding:8px 12px;font-size:12px;line-height:1.5;min-height:36px;margin-top:4px}.button.primary{background:#427de2;color:white;border-color:#427de2}.button:hover{filter:brightness(.96)}.badge{display:inline-block;font-size:11px;line-height:1.5;padding:4px 8px;border-radius:6px;font-weight:650;max-width:100%}.badge.gray{background:#e8edf3;color:#63758a}.badge.blue{background:#e2efff;color:#245eb5}.badge.purple{background:#efe4fc;color:#7544a0}.badge.red{background:#ffe4e8;color:#a12e45}.badge.amber{background:#fff1be;color:#795900}.badge.green{background:#dff2e7;color:#2e704d}.tags{display:flex;gap:8px;flex-wrap:wrap}.table-wrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:12px;margin-bottom:18px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:15px 18px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f6f8fc;color:#647b91;font-size:11px}tr:last-child td{border-bottom:0}.panel .table-wrap{margin-bottom:8px}.note{padding:15px 18px;background:#e7effb;border:1px solid #cbdcf4;border-radius:10px;color:#496588;font-size:12px;margin:18px 0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:grid;gap:7px;font-size:12px;color:#506a82;margin-bottom:15px}.check{display:flex;gap:10px;align-items:center}.condition{padding:12px;background:#edf4ff;border-radius:8px}.empty{text-align:center;padding:35px 12px}.empty strong{display:block;font-size:17px}.empty p{color:var(--muted)}.task-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}.task-card{aspect-ratio:1;border:1px solid #cbd8e5;border-left:4px solid #98a9ba;border-radius:12px;padding:17px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;background:#f0f3f6}.task-card.blue{background:#eaf3ff;border-color:#abc9ed;border-left-color:#3e82d6}.task-card.purple{background:#f1eafb;border-left-color:#9b65c4}.task-card.green{background:#eaf5ef;border-left-color:#58a27a}.task-card h3{font-size:15px;line-height:1.5}.task-card .company{margin:5px 0 12px;font-size:12px}.task-card .button{align-self:flex-start}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.stats strong{font-size:20px}.event{border-top:1px solid var(--line);padding:16px 0}.event:first-of-type{border-top:0;padding-top:0}.event p{margin-bottom:7px}.between{display:flex;align-items:center;justify-content:space-between;gap:12px}.between h3{margin:0}details{margin-top:14px}summary{cursor:pointer;font-size:12px;color:#537294}.footer{font-size:11px;color:#7890a4;margin-top:30px;padding-top:16px;border-top:1px solid var(--line)}
 @media(max-width:760px){.sidebar{position:static;width:auto;padding:14px 16px;border-right:0;border-bottom:1px solid var(--line)}.sidebar nav{display:flex;gap:5px;overflow:auto}.sidebar nav small{display:none}.sidebar nav a{white-space:nowrap;font-size:12px;padding:7px 10px}.brand{font-size:21px;margin-bottom:10px}.main{margin-left:0}.topbar{padding:12px 16px;flex-wrap:wrap}.content{padding:22px 16px}.two,.form-grid,.stats{grid-template-columns:1fr}.page-head{display:block}.page-head .actions{margin-top:12px}h1{font-size:23px}.panel{padding:18px}.task-grid{grid-template-columns:repeat(auto-fill,minmax(245px,1fr))}.between{align-items:start}.table-wrap table{min-width:560px}.topbar>span{font-size:10px}.task-card{padding:20px}}
-</style></head><body>
-<aside class="sidebar"><div class="brand">SBxDX</div><nav><small>確認入口</small><a href="#overview">画面一覧</a><small>日々の業務</small><a href="#tasks">タスクを選ぶ</a><a href="#customer">顧客・共有履歴</a><a href="#sales">営業・受注</a><a href="#billing">請求・入金</a><a href="#staff">担当・引継ぎ</a><small>業務の設定</small><a href="#masters">業務マスター</a><a href="#definition">業務定義・変更</a><small>顧客画面</small><a href="#portal">顧客ポータル</a></nav></aside>
-<div class="main"><div class="topbar"><div class="roles"><a href="#masters">管理者</a><a href="#tasks">パート</a><a href="#portal">クライアント</a></div><span class="muted">画面確認版 · 2026/11/29 · 状態例</span></div><main class="content"><section class="screen" id="overview"><header class="page-head"><div><div class="eyebrow">画面確認</div><h1>SBxDX ワークスペース</h1><p>パート4名＋管理者で運用する、打ち合わせ内容の画面イメージです。</p></div><div class="actions"></div></header><div class="note">静的HTMLの確認版です。リンクで画面・状態例を切り替えます。入力内容の保存、アップロード、送信は行われません。データ・日付は説明用です。</div><div class="two"><section class="panel "><h2>管理者</h2><p>サービス・書類・情報・作業を登録し、案件ごとの進捗を確認します。</p><div class="actions"><a class="button primary" href="#masters">業務マスター</a><a class="button " href="#customer">顧客・共有履歴</a><a class="button " href="#sales">営業・受注</a></div></section><section class="panel "><h2>パート</h2><p>納期順のタスクから着手可能な作業を選びます。気づきは顧客の履歴に集約されます。</p><div class="actions"><a class="button primary" href="#tasks">タスクを選ぶ</a><a class="button " href="#task">作業中の画面</a></div></section><section class="panel "><h2>クライアント</h2><p>サービスに必要な資料・情報を提出します。再提出の依頼と理由もここで確認します。</p><a class="button primary" href="#portal">顧客ポータル</a></section><section class="panel "><h2>今回の確認ポイント</h2><ul><li>空のマスターから追加できる構成</li><li>書類・入力情報と作業の紐付け</li><li>作業の3区分と着手トリガー</li><li>顧客単位の共有・差し戻し</li></ul></section></div></section><section class="screen" id="masters"><header class="page-head"><div><div class="eyebrow">管理者 / マスター</div><h1>業務マスター</h1><p>業務が分かった時点で追加・修正し、登録した内容を業務の定義として管理します。</p></div><div class="actions"><a class="button " href="#definition">定義の一覧を確認</a></div></header><div class="table-wrap"><table><thead><tr><th>登録するもの</th><th>主な設定</th><th></th></tr></thead><tbody><tr><td>サービス</td><td>標準の作業と、必要な書類・情報をまとめる</td><td><a class="button " href="#service">開く</a></td></tr><tr><td>必要書類・情報</td><td>提出方法、必須・任意、未提出時のリマインド</td><td><a class="button " href="#documents">開く</a></td></tr><tr><td>作業</td><td>手順、区分、完了条件、着手トリガー</td><td><a class="button " href="#work-master">開く</a></td></tr></tbody></table></div><div class="note">初回はすべて空の状態から登録できます。以降の登録済み画面は構成を確認するための例です。</div><a class="button " href="#empty">初回・未登録の状態を見る</a></section><section class="screen" id="empty"><header class="page-head"><div><div class="eyebrow">管理者 / 初回設定</div><h1>最初の業務を登録</h1><p>サービス・必要書類／情報・作業を順に登録できます。</p></div><div class="actions"></div></header><div class="two"><section class="panel "><h2>サービス</h2><div class="empty"><strong>登録はまだありません</strong><p>業務の内容が決まったら追加してください。</p><a class="button primary" href="#service">サービスを追加</a></div></section><section class="panel "><h2>必要書類・情報</h2><div class="empty"><strong>登録はまだありません</strong><p>業務の内容が決まったら追加してください。</p><a class="button primary" href="#document-edit">書類・情報を追加</a></div></section><section class="panel "><h2>作業</h2><div class="empty"><strong>登録はまだありません</strong><p>業務の内容が決まったら追加してください。</p><a class="button primary" href="#work-edit">作業を追加</a></div></section></div></section><section class="screen" id="service"><header class="page-head"><div><div class="eyebrow">管理者 / サービス設定</div><h1>決算</h1><p>登録例 / サービスの構成と、案件への追加方法を確認します。</p></div><div class="actions"><a class="button primary" href="#definition">保存後の定義例を見る</a></div></header><section class="panel "><h2>基本情報</h2><div class="form-grid"><label class="field">サービス名<input type="text" value="決算"></label><label class="field">状態<select><option>有効</option><option>無効</option></select></label></div></section><section class="panel "><h2>標準作業とオプション</h2><div class="table-wrap"><table><thead><tr><th>区分</th><th>作業</th><th>追加方法</th></tr></thead><tbody><tr><td><span class="badge blue">レギュラー</span></td><td>新規顧客登録の共通準備</td><td>初回の案件作成時に用意</td></tr><tr><td><span class="badge purple">オプション</span></td><td>会計ソフト設定</td><td>必要な案件で選択</td></tr><tr><td><span class="badge gray">イレギュラー</span></td><td>案件ごとの個別対応</td><td>案件画面から追加</td></tr></tbody></table></div><div class="note">決算本体・年末調整などの詳細は、届いた業務定義を順に登録します。ここでは受領済みの共通準備を例示しています。</div></section><section class="panel "><h2>必要な書類・入力情報</h2><div class="tags"><span class="badge gray">定款</span><span class="badge gray">謄本</span><span class="badge gray">過年度申告書</span><span class="badge gray">e-Tax取得状況</span></div><p>各作業でどれを条件に使うかは、作業設定から紐付けます。</p><a class="button " href="#documents">書類・情報を確認</a></section></section><section class="screen" id="documents"><header class="page-head"><div><div class="eyebrow">管理者 / 必要書類・情報</div><h1>必要書類・情報</h1><p>書類の提出と情報の入力を、それぞれ入手する項目として登録します。</p></div><div class="actions"><a class="button primary" href="#document-edit">書類・情報を追加</a></div></header><div class="table-wrap"><table><thead><tr><th>項目</th><th>入手方法</th><th>未提出・未入力</th><th>紐付く作業</th></tr></thead><tbody><tr><td>定款</td><td>ファイル提出</td><td>リマインド</td><td>OMSのCDB登録</td></tr><tr><td>謄本</td><td>ファイル提出</td><td>リマインド</td><td>OMSのCDB登録</td></tr><tr><td>前期・前々期の決算申告書</td><td>各期のファイル提出</td><td>リマインド</td><td>開始残高登録 / 会計ソフト設定</td></tr><tr><td>e-Tax取得状況</td><td>取得済・未取得の選択</td><td>リマインド</td><td>未取得の場合、開始届の提出</td></tr><tr><td>eLTAX取得状況</td><td>取得済・未取得の選択</td><td>リマインド</td><td>未取得の場合、開始届の提出</td></tr><tr><td>届出状況</td><td>提出済・未提出・不明の選択</td><td>リマインド</td><td>不足する届出の確認</td></tr></tbody></table></div><div class="note">書類・情報は独立して登録し、作業へ必要なものを紐付けます。1件を複数作業で使うことも、作業に紐付かない回収項目として登録することもできます。</div></section><section class="screen" id="document-edit"><header class="page-head"><div><div class="eyebrow">管理者 / 書類・情報の追加</div><h1>回収する項目を登録</h1><p>例 / e-Tax取得状況</p></div><div class="actions"><a class="button primary" href="#documents">登録後の一覧例</a></div></header><section class="panel "><h2>項目と入手方法</h2><div class="form-grid"><label class="field">項目名<input type="text" value="e-Tax取得状況"></label><label class="field">入手方法<select><option>選択式の情報入力</option><option>ファイル提出</option><option>テキスト入力</option></select></label><label class="field">入力・提出<select><option>必須</option><option>任意</option></select></label><label class="field">選択肢<input type="text" value="取得済 / 未取得"></label></div></section><section class="panel "><h2>リマインド</h2><label class="check"><input type="checkbox" checked>未入力・未提出の場合にリマインドする</label><p>未入力の間は入力を依頼し、回答を受けて紐付いた作業の条件を判定します。</p></section><section class="panel "><h2>作業との紐付け</h2><p>電子申告開始届の提出（e-Tax）</p><p class="muted">条件「回答が未取得」。詳細は作業設定から確認できます。</p><a class="button " href="#work-edit">紐付け設定へ</a></section></section><section class="screen" id="work-master"><header class="page-head"><div><div class="eyebrow">管理者 / 作業マスター</div><h1>作業と着手条件</h1><p>受領済みの新規顧客登録業務を例に、条件を設定した画面です。</p></div><div class="actions"><a class="button primary" href="#work-edit">作業の設定例</a></div></header><div class="note">作業の区分は画面確認用の例です。サービスごとの標準・オプションの確定は業務登録時に行います。</div><div class="table-wrap"><table><thead><tr><th>作業</th><th>区分の例</th><th>着手条件</th></tr></thead><tbody><tr><td>OMSのCDB登録</td><td>レギュラー</td><td>定款＋謄本の確認完了</td></tr><tr><td>電子申告へ登録（e-Tax）</td><td>レギュラー</td><td>e-Tax情報の確認完了＋CDB登録完了</td></tr><tr><td>電子申告へ登録（eLTAX）</td><td>レギュラー</td><td>eLTAX情報の確認完了＋CDB登録完了</td></tr><tr><td>開始残高登録</td><td>レギュラー</td><td>前期2期分の申告書の確認完了</td></tr><tr><td>会計ソフト設定・期首残高登録</td><td>オプションの設定例</td><td>申告書の確認完了＋ソフトなし</td></tr><tr><td>電子申告開始届の提出（e-Tax）</td><td>レギュラー</td><td>取得状況が未取得</td></tr><tr><td>電子申告開始届の提出（eLTAX）</td><td>レギュラー</td><td>取得状況が未取得</td></tr><tr><td>不足する届出の洗い出し・提出</td><td>レギュラー</td><td>届出が未提出・提出状況不明</td></tr></tbody></table></div><section class="panel "><h2>書類・入力情報に紐付かない場合</h2><div class="tags"><span class="badge blue">サービス開始</span><span class="badge blue">前工程の完了</span><span class="badge blue">指定日・納期の○日前</span><span class="badge blue">手動開始</span></div><p>案件作成時に標準タスクを用意し、設定した条件を満たしたら着手可能にします。</p></section></section><section class="screen" id="work-edit"><header class="page-head"><div><div class="eyebrow">管理者 / 作業設定</div><h1>作業を登録</h1><p>例 / 電子申告開始届の提出（e-Tax）</p></div><div class="actions"><a class="button primary" href="#definition">保存後の定義例</a></div></header><section class="panel "><h2>基本設定</h2><div class="form-grid"><label class="field">作業名<input type="text" value="電子申告開始届の提出（e-Tax）"></label><label class="field">区分<select><option>レギュラー</option><option>オプション</option><option>イレギュラー</option></select></label></div><label class="field">手順<textarea rows="3">未取得であることを確認し、電子申告開始届を提出する。</textarea></label></section><section class="panel "><h2>紐付けと着手トリガー</h2><div class="form-grid"><label class="field">条件の種類<select><option>入力情報の回答</option><option>書類の確認完了</option><option>サービス開始</option><option>前工程の完了</option><option>日付</option><option>手動開始</option></select></label><label class="field">必要な情報<select><option>e-Tax取得状況</option><option>eLTAX取得状況</option><option>届出状況</option></select></label><label class="field">回答の条件<select><option>未取得</option><option>取得済</option></select></label><label class="field">複数条件の扱い<select><option>設定した条件をすべて満たす</option></select></label></div><p class="condition">着手条件　e-Tax取得状況が「未取得」</p><details><summary>条件を追加する場合</summary><p>必要書類や前工程などの追加条件を設定します。</p><label class="field">追加する条件<select><option>前工程の完了</option><option>書類の確認完了</option></select></label></details></section><section class="panel "><h2>完了条件</h2><label class="field">完了時の入力<select><option>実施結果・メモを必須にする</option><option>成果物の添付を必須にする</option></select></label></section><div class="note">イレギュラー作業は案件へ個別追加し、繰り返すものはマスターへ登録できます。</div></section><section class="screen" id="definition"><header class="page-head"><div><div class="eyebrow">管理者 / 業務定義</div><h1>現在の業務定義</h1><p>決算 / 共通準備の設定例・第2版</p></div><div class="actions"><a class="button " href="#masters">マスターへ</a></div></header><div class="table-wrap"><table><thead><tr><th>作業</th><th>必要書類・情報</th><th>その他の条件</th></tr></thead><tbody><tr><td>OMSのCDB登録</td><td>定款＋謄本の確認完了</td><td>作成時点の定義を案件に保持</td></tr><tr><td>電子申告へ登録（e-Tax）</td><td>e-Tax情報の確認完了＋CDB登録完了</td><td>作成時点の定義を案件に保持</td></tr><tr><td>電子申告へ登録（eLTAX）</td><td>eLTAX情報の確認完了＋CDB登録完了</td><td>作成時点の定義を案件に保持</td></tr><tr><td>開始残高登録</td><td>前期2期分の申告書の確認完了</td><td>作成時点の定義を案件に保持</td></tr></tbody></table></div><div class="two"><section class="panel "><h2>新規案件</h2><p>案件作成時点の最新マスターを適用します。</p></section><section class="panel "><h2>進行中の案件</h2><p>管理者が変更箇所を確認し、案件ごとに反映します。</p><a class="button " href="#changes">変更の確認例</a></section></div><div class="note">完了した作業は実施時点の定義と記録を保持します。</div></section><section class="screen" id="changes"><header class="page-head"><div><div class="eyebrow">管理者 / 定義の変更</div><h1>進行中案件への反映</h1><p>A商事 / 現在の定義と最新マスターの差分例</p></div><div class="actions"><a class="button primary" href="#customer">反映後の顧客画面例</a></div></header><div class="table-wrap"><table><thead><tr><th>項目</th><th>案件の現在値</th><th>新しい定義</th></tr></thead><tbody><tr><td>必要書類の説明</td><td>謄本</td><td>対象の法人・発行日を確認できる謄本</td></tr><tr><td>CDB登録の着手条件</td><td>定款・謄本の確認完了</td><td>変更なし</td></tr></tbody></table></div><section class="panel "><h2>反映対象</h2><p>A商事 / 共通準備</p><p>既存の担当・提出資料・履歴・完了記録を保持して、変更内容を反映する画面です。</p></section><div class="note">初期は案件ごとの確認・反映とします。</div></section><section class="screen" id="tasks"><header class="page-head"><div><div class="eyebrow">パート / 田中美咲</div><h1>タスクを選ぶ</h1><p>全顧客のタスクを、納期が近い順に確認します。</p></div><div class="actions"><a class="button " href="#customer">顧客の共有履歴</a></div></header><div class="tabs"><a class="button primary" href="#tasks">すべて</a><a class="button " href="#tasks-ready">着手可</a><a class="button " href="#task">自分が確保</a></div><div class="task-grid"><article class="task-card gray"><div><span class="badge gray">差し戻し</span><h3>開始残高登録</h3><p class="company">A商事</p><span class="badge red">残り1日</span><p class="small">対象年度の修正版を依頼中</p></div><a class="button " href="#task-return">詳細を見る</a></article><article class="task-card blue"><div><span class="badge blue">着手可</span><h3>電子申告へ登録（e-Tax）</h3><p class="company">Bフーズ</p><span class="badge red">残り1日</span><p class="small">e-Tax情報確認済み・CDB登録完了</p></div><a class="button " href="#task-ready">詳細を見る</a></article><article class="task-card purple"><div><span class="badge purple">確保済み</span><h3>OMSのCDB登録</h3><p class="company">D物産</p><span class="badge amber">残り3日</span><p class="small">担当　田中美咲</p></div><a class="button " href="#task">作業を開く</a></article><article class="task-card blue"><div><span class="badge blue">着手可</span><h3>電子申告開始届の提出（e-Tax）</h3><p class="company">C工業</p><span class="badge green">残り5日</span><p class="small">取得状況「未取得」</p></div><a class="button " href="#task-c-ready">詳細を見る</a></article><article class="task-card gray"><div><span class="badge gray">資料・情報待ち</span><h3>電子申告へ登録（eLTAX）</h3><p class="company">A商事</p><span class="badge green">残り5日</span><p class="small">eLTAX情報の提出待ち</p></div><a class="button " href="#task-waiting">詳細を見る</a></article><article class="task-card green"><div><span class="badge green">完了</span><h3>OMSのCDB登録</h3><p class="company">Bフーズ</p><span class="badge gray">納期 12/04</span><p class="small">完了記録を確認できます</p></div><a class="button " href="#task-done">詳細を見る</a></article></div><div class="note">作業状態はカードの面色、納期はラベルの色で確認します。期限超過〜残り1日は赤、残り2〜4日は黄、5日以上は緑。納期未設定は末尾に表示します。</div></section><section class="screen" id="tasks-ready"><header class="page-head"><div><div class="eyebrow">パート / 田中美咲</div><h1>着手できるタスク</h1><p>必要な書類・情報や、前工程の条件が揃った作業です。</p></div><div class="actions"><a class="button " href="#tasks">すべてのタスク</a></div></header><div class="task-grid"><article class="task-card blue"><div><span class="badge blue">着手可</span><h3>電子申告へ登録（e-Tax）</h3><p class="company">Bフーズ</p><span class="badge red">残り1日</span><p class="small">e-Tax情報確認済み・CDB登録完了</p></div><a class="button " href="#task-ready">詳細を見る</a></article><article class="task-card blue"><div><span class="badge blue">着手可</span><h3>電子申告開始届の提出（e-Tax）</h3><p class="company">C工業</p><span class="badge green">残り5日</span><p class="small">取得状況「未取得」</p></div><a class="button " href="#task-c-ready">詳細を見る</a></article></div></section><section class="screen" id="task-ready"><header class="page-head"><div><div class="eyebrow">パート / 未確保</div><h1>電子申告へ登録（e-Tax）</h1><p>Bフーズ / 共通準備</p></div><div class="actions"></div></header><div class="two"><section class="panel "><h2>着手条件</h2><span class="badge blue">着手可</span><ul><li>e-Tax情報の確認完了</li><li>OMSのCDB登録が完了</li></ul></section><section class="panel "><h2>担当と納期</h2><p>未確保</p><span class="badge red">残り1日</span></section></div><section class="panel "><h2>この作業を選ぶ</h2><p>選択したパートの名前で確保し、他のパートからの選択を止めます。</p><a class="button primary" href="#task-b">自分の名前で確保した画面例</a></section></section><section class="screen" id="task"><header class="page-head"><div><div class="eyebrow">パート / 田中美咲</div><h1>OMSのCDB登録</h1><p>D物産 / 共通準備</p></div><div class="actions"></div></header><div class="two"><section class="panel "><h2>作業中</h2><span class="badge purple">田中美咲が確保</span><p>定款・謄本は確認済み。TKC OMSへ登録します。</p><span class="badge amber">残り3日</span></section><section class="panel "><h2>顧客の共有・対応履歴</h2><p>この作業に関係する投稿も、顧客の履歴に集約します。</p><a class="button " href="#customer-d">D物産の履歴を見る</a></section></div><section class="panel "><h2>実施結果</h2><label class="field">実施結果・メモ<textarea rows="3" placeholder="実施した内容を記入"></textarea></label><a class="button primary" href="#task-done">完了後の画面例</a></section><section class="panel "><h2>気づきを共有する</h2><label class="field">内容<textarea rows="3" placeholder="気づいたことや、不備の内容を記入"></textarea></label><div class="actions"><a class="button primary" href="#customer-d">社内共有の投稿例</a><a class="button " href="#return-compose">顧客への再提出依頼例</a></div><details><summary>担当・期限などを追加</summary><div class="form-grid"><label class="field">対応担当<select><option>未指定</option><option>管理者</option><option>田中美咲</option><option>佐藤健太</option><option>加藤由衣</option><option>山本葵</option></select></label><label class="field">期限<input type="date" value=""></label></div></details><p class="small">顧客・作業は画面から引き継ぎ、投稿者・日時を自動で記録します。本文だけで共有できます。</p></section></section><section class="screen" id="task-done"><header class="page-head"><div><div class="eyebrow">パート / 完了状態</div><h1>作業完了</h1><p>完了したタスクの表示例</p></div><div class="actions"><a class="button primary" href="#tasks">一覧へ戻る</a></div></header><section class="panel "><h2>完了記録</h2><span class="badge green">完了・選択不可</span><p>OMSのCDB登録</p><p>実施結果　登録内容を確認しました。</p><p class="meta">担当と完了日時を記録し、次工程の着手条件に反映します。</p></section></section><section class="screen" id="return-compose"><header class="page-head"><div><div class="eyebrow">パート / 気づきの共有</div><h1>顧客へ再提出を依頼</h1><p>D物産 / OMSのCDB登録 / 定款</p></div><div class="actions"></div></header><section class="panel "><h2>依頼内容</h2><label class="field">内容・理由<textarea rows="4">提出された定款の末尾ページが不足しています。すべてのページが含まれるファイルを再提出してください。</textarea></label><p class="meta">顧客・タスク・書類は作業画面から引き継ぎます。</p><a class="button primary" href="#customer-d">依頼後の顧客履歴例</a></section><div class="note">表示案 / 差し戻し中は顧客対応待ちとして選択を停止します。元担当の保持・解除と再開時の担当ルールは、次回の確認事項です。</div></section><section class="screen" id="task-return"><header class="page-head"><div><div class="eyebrow">パート / 差し戻し状態</div><h1>開始残高登録</h1><p>A商事 / 共通準備</p></div><div class="actions"><a class="button " href="#tasks">タスク一覧</a></div></header><section class="panel "><h2>顧客対応待ち</h2><span class="badge red">差し戻し</span><h3>申告書の対象年度が違います</h3><p>前期の枠に前々期の申告書が提出されています。前期分の再提出をお願いします。</p><p class="meta">顧客の共有・対応履歴に登録済み / 関連書類　前期申告書</p><a class="button " href="#customer">顧客の履歴を確認</a></section><div class="note">表示案 / 再提出された内容をパートが確認し、作業を再開できる状態に戻します。再開時の担当の扱いは要確認です。</div></section><section class="screen" id="customer"><header class="page-head"><div><div class="eyebrow">社内 / A商事</div><h1>A商事</h1><p>契約サービスと回収状況、気づき・対応履歴をまとめて確認します。</p></div><div class="actions"><a class="button primary" href="#review-documents">資料の確認</a><a class="button " href="#taxsys">TaxSysの入口例</a></div></header><div class="stats"><section class="panel "><h2>サービス</h2><strong>決算</strong><p>共通準備を進行中</p></section><section class="panel "><h2>書類・情報</h2><strong>再提出待ち 1件</strong><p>確認待ち 1件</p></section><section class="panel "><h2>未解決の対応</h2><strong>2件</strong><p>顧客待ち 1 / 社内確認 1</p></section></div><section class="panel "><h2>未解決の対応</h2><article class="event"><div class="between"><h3>申告書の対象年度が違います</h3><span class="badge red">顧客対応待ち</span></div><p>前期分の申告書の再提出を依頼しました。</p><div class="meta">顧客公開 / 開始残高登録 / 前期申告書 / 田中美咲</div></article><article class="event"><div class="between"><h3>届出の提出状況を確認したい</h3><span class="badge amber">未対応</span></div><p>提出状況の回答を受けて、必要な作業を判断します。</p><div class="meta">社内共有 / 届出状況 / 管理者確認待ち</div></article></section><section class="panel "><h2>共有・対応履歴</h2><label class="field">内容<textarea rows="2" placeholder="気づき・確認事項を共有"></textarea></label><div class="actions"><a class="button " href="#customer">社内共有の例</a><a class="button " href="#portal">顧客に公開する依頼例</a></div><article class="event"><div class="between"><h3>定款と謄本の確認が完了</h3><span class="badge green">解決済み</span></div><p>OMSのCDB登録が着手可能になりました。</p><div class="meta">履歴 / 確認者 佐藤健太</div></article><article class="event"><div class="between"><h3>申告書の再提出を依頼</h3><span class="badge amber">対応中</span></div><p>対象年度の違いを確認し、顧客に依頼しました。</p><div class="meta">顧客公開 / 田中美咲</div></article></section><section class="panel "><h2>案件に作業を追加</h2><div class="actions"><a class="button " href="#case-work">オプションを追加</a><a class="button " href="#case-work">イレギュラー作業を追加</a><a class="button " href="#changes">マスター変更を確認</a></div></section></section><section class="screen" id="customer-d"><header class="page-head"><div><div class="eyebrow">社内 / D物産</div><h1>D物産の共有・対応履歴</h1><p>顧客単位で、作業中の投稿も一緒に読めます。</p></div><div class="actions"><a class="button " href="#task">作業画面へ</a></div></header><section class="panel "><h2>未解決の対応</h2><article class="event"><div class="between"><h3>定款の末尾ページが不足</h3><span class="badge red">顧客対応待ち</span></div><p>すべてのページを含む定款の再提出を依頼しました。</p><div class="meta">顧客公開 / OMSのCDB登録 / 定款 / 田中美咲</div></article></section><section class="panel "><h2>共有履歴</h2><article class="event"><div class="between"><h3>法人名の表記を統一</h3><span class="badge green">解決済み</span></div><p>登録時の表記について確認した内容を共有します。</p><div class="meta">社内共有 / OMSのCDB登録 / 田中美咲</div></article></section></section><section class="screen" id="case-work"><header class="page-head"><div><div class="eyebrow">管理者 / A商事</div><h1>案件に作業を追加</h1><p>オプション・イレギュラー作業の追加画面例</p></div><div class="actions"></div></header><div class="two"><section class="panel "><h2>オプションを選択</h2><label class="field">作業<select><option>会計ソフト設定・期首残高登録</option></select></label><p>紐付いている必要書類・情報も確認して追加します。</p><a class="button primary" href="#customer">追加後の顧客画面例</a></section><section class="panel "><h2>イレギュラー作業を登録</h2><label class="field">作業名<input type="text" value=""></label><label class="field">開始トリガー<select><option>手動開始</option><option>書類・情報の入手</option><option>前工程完了</option><option>日付</option></select></label><label class="field">作業内容<textarea rows="2"></textarea></label><a class="button " href="#customer">個別登録後の例</a></section></div></section><section class="screen" id="review-documents"><header class="page-head"><div><div class="eyebrow">社内 / 資料の確認</div><h1>A商事の資料・情報</h1><p>内容を見て不備・不足を判断し、必要に応じて再提出を依頼します。</p></div><div class="actions"></div></header><div class="two"><section class="panel "><h2>前期の決算申告書</h2><span class="badge red">差し戻し</span><p>ファイル　前々期申告書.pdf</p><p>前期分の再提出を依頼しています。</p><a class="button " href="#customer">関連する共有履歴</a></section><section class="panel "><h2>謄本</h2><span class="badge amber">内容の確認待ち</span><p>ファイル　謄本.pdf</p><div class="actions"><a class="button " href="#tasks-ready">確認完了後の例</a><a class="button " href="#return-compose">不備を共有・再提出依頼</a></div></section></div><div class="note">ファイル内容の確認、差し戻し理由、解決の経緯は顧客の共有・対応履歴に紐付きます。</div></section><section class="screen" id="portal"><header class="page-head"><div><div class="eyebrow">クライアント / A商事</div><h1>資料と情報の提出</h1><p>決算 / 必要なものを各項目から提出してください。</p></div><div class="actions"></div></header><section class="panel "><h2>対応をお願いします</h2><span class="badge red">要再提出</span><h3>前期の決算申告書</h3><p>前期の枠に前々期の申告書が提出されています。前期分の再提出をお願いします。</p><a class="button primary" href="#upload">修正した資料を提出</a></section><div class="two"><section class="panel "><h2>必要書類</h2><div class="table-wrap"><table><thead><tr><th>項目</th><th>状況</th><th></th></tr></thead><tbody><tr><td>定款</td><td><span class="badge green">確認完了</span></td><td>確認済み</td></tr><tr><td>謄本</td><td><span class="badge amber">確認待ち</span></td><td>受領・TaxSys格納済み</td></tr><tr><td>前期申告書</td><td><span class="badge red">要再提出</span></td><td><a class="button " href="#upload">再提出</a></td></tr><tr><td>前々期申告書</td><td><span class="badge gray">未提出</span></td><td><a class="button " href="#upload">提出</a></td></tr></tbody></table></div></section><section class="panel "><h2>必要な情報</h2><p>未入力の項目はリマインドの対象です。</p><label class="field">e-Taxの取得状況<select><option>選択してください</option><option>取得済</option><option>未取得</option></select></label><label class="field">eLTAXの取得状況<select><option>取得済</option><option>未取得</option></select></label><label class="field">届出の提出状況<select><option>不明</option><option>提出済</option><option>未提出</option></select></label><a class="button primary" href="#portal-filled">入力後の状態例</a></section></div></section><section class="screen" id="upload"><header class="page-head"><div><div class="eyebrow">クライアント / 資料提出</div><h1>前期の決算申告書を再提出</h1><p>A商事 / 書類専用の提出枠</p></div><div class="actions"></div></header><section class="panel "><h2>再提出の理由</h2><p>対象年度が異なります。前期分の申告書を提出してください。</p></section><section class="panel "><h2>ファイルを選択</h2><label class="field">前期の決算申告書<input type="file" aria-label="前期の決算申告書"></label><p>この枠の提出分として受け付け、受領・格納後に内容を確認します。</p><a class="button primary" href="#portal-pending">提出後の状態例を見る</a></section></section><section class="screen" id="portal-pending"><header class="page-head"><div><div class="eyebrow">クライアント / 提出後</div><h1>提出を受け付けました</h1><p>状態例 / 前期の決算申告書</p></div><div class="actions"><a class="button " href="#portal">提出一覧へ</a></div></header><section class="panel "><h2>確認状況</h2><span class="badge amber">内容の確認待ち</span><p>受領・TaxSys格納済み。担当が内容を確認します。</p><p>不備があった場合は、理由と再提出の案内をここに表示します。</p></section></section><section class="screen" id="portal-filled"><header class="page-head"><div><div class="eyebrow">クライアント / 情報入力後</div><h1>情報を受け付けました</h1><p>状態例 / e-Tax取得状況</p></div><div class="actions"><a class="button " href="#portal">一覧へ</a></div></header><section class="panel "><h2>入力内容</h2><span class="badge green">入力済み</span><p>e-Tax取得状況　未取得</p><p>回答内容に応じて必要な作業を社内で進めます。</p></section></section><section class="screen" id="sales"><header class="page-head"><div><div class="eyebrow">管理者 / 営業・受注</div><h1>見込み客から受注まで</h1><p>役務提供前の段階も一緒に管理します。</p></div><div class="actions"><a class="button " href="#billing">請求・入金</a></div></header><div class="table-wrap"><table><thead><tr><th>顧客</th><th>段階</th><th>次の対応</th></tr></thead><tbody><tr><td>E設計</td><td>問い合わせ</td><td>面談日を調整</td></tr><tr><td>F商会</td><td>見積・契約確認</td><td>必要サインを確認</td></tr><tr><td>A商事</td><td>受注済み</td><td><a class="button " href="#customer">資料・作業へ</a></td></tr><tr><td>G物産</td><td>失注・見込み保持</td><td>定期メールの対象として管理</td></tr></tbody></table></div><section class="panel "><h2>契約・受注の確認後</h2><p>顧客にサービスを付与し、標準作業と必要書類・情報を用意します。</p><p>年末調整・届出・中間納付・源泉所得税なども、定義を登録して扱います。</p></section></section><section class="screen" id="billing"><header class="page-head"><div><div class="eyebrow">管理者 / 請求・入金</div><h1>受注から入金・連携まで</h1><p>一部入金と残額、入金後の外部連携を確認します。</p></div><div class="actions"><a class="button " href="#customer">顧客へ</a></div></header><div class="table-wrap"><table><thead><tr><th>顧客</th><th>請求</th><th>入金状況</th><th>次の対応</th></tr></thead><tbody><tr><td>A商事</td><td>請求済み</td><td>一部入金・残額あり</td><td>残額の入金確認</td></tr><tr><td>Bフーズ</td><td>請求済み</td><td>全額入金済み</td><td>TaxSys等の連携確認</td></tr><tr><td>C工業</td><td>金額未確定</td><td>未入金</td><td>請求内容の確定</td></tr></tbody></table></div></section><section class="screen" id="staff"><header class="page-head"><div><div class="eyebrow">管理者 / 担当・引継ぎ</div><h1>パート4名と管理者</h1><p>休みや退職時は、未完了作業の引継ぎを管理します。</p></div><div class="actions"></div></header><div class="table-wrap"><table><thead><tr><th>担当</th><th>勤務状態</th><th>対応</th></tr></thead><tbody><tr><td>田中美咲</td><td>在席</td><td>確保した作業を担当</td></tr><tr><td>佐藤健太</td><td>休み</td><td>未完了作業の引継ぎを確認</td></tr><tr><td>加藤由衣</td><td>在席</td><td>着手可能な作業を選択</td></tr><tr><td>山本葵</td><td>在席</td><td>着手可能な作業を選択</td></tr><tr><td>管理者</td><td>在席</td><td>定義・進捗・引継ぎを管理</td></tr></tbody></table></div><div class="note">引継ぎでは未完了作業の担当を変更し、完了済みの担当と実施記録を保持します。</div></section><section class="screen" id="taxsys"><header class="page-head"><div><div class="eyebrow">社内 / 顧客別の入口</div><h1>A商事のTaxSys</h1><p>顧客画面から、該当顧客のTaxSys画面へ進む入口です。</p></div><div class="actions"><a class="button " href="#customer">顧客へ戻る</a></div></header><section class="panel "><h2>顧客のリンク</h2><p>顧客別URLを設定して使用します。</p><p class="muted">この確認版では外部へ移動せず、入口の配置を表示しています。</p></section></section><section class="screen" id="task-b"><header class="page-head"><div><div class="eyebrow">パート / 田中美咲</div><h1>電子申告へ登録（e-Tax）</h1><p>Bフーズ / 確保後の状態例</p></div><div class="actions"></div></header><section class="panel "><h2>担当確保</h2><span class="badge purple">田中美咲が確保</span><p>他のパートからは選択できない状態になります。</p><label class="field">実施結果・メモ<textarea rows="3"></textarea></label><a class="button " href="#customer-b">顧客の共有履歴へ</a></section></section><section class="screen" id="customer-b"><header class="page-head"><div><div class="eyebrow">社内 / Bフーズ</div><h1>Bフーズの共有・対応履歴</h1><p>サービス・作業・書類を紐付けた顧客共通の履歴</p></div><div class="actions"></div></header><section class="panel "><h2>未解決の対応</h2><p>現在、未解決の対応はありません。</p></section><section class="panel "><h2>履歴</h2><article class="event"><div class="between"><h3>CDB登録が完了</h3><span class="badge green">解決済み</span></div><p>e-Taxへの登録が着手可能になりました。</p><div class="meta">社内共有 / OMSのCDB登録</div></article></section></section><section class="screen" id="task-c-ready"><header class="page-head"><div><div class="eyebrow">パート / 未確保</div><h1>電子申告開始届の提出（e-Tax）</h1><p>C工業 / 共通準備</p></div><div class="actions"></div></header><section class="panel "><h2>着手条件</h2><span class="badge blue">着手可</span><p>ポータルの入力情報「e-Tax取得状況」が未取得です。</p><p>書類の到着を条件にせず、回答から必要性を判定する作業です。</p><a class="button primary" href="#task-c">確保後の状態例</a></section></section><section class="screen" id="task-c"><header class="page-head"><div><div class="eyebrow">パート / 田中美咲</div><h1>電子申告開始届の提出（e-Tax）</h1><p>C工業 / 確保後の状態例</p></div><div class="actions"></div></header><section class="panel "><h2>作業中</h2><span class="badge purple">田中美咲が確保</span><p>取得状況を確認し、開始届の提出を進めます。</p><label class="field">実施結果・メモ<textarea rows="3"></textarea></label></section></section><section class="screen" id="task-waiting"><header class="page-head"><div><div class="eyebrow">パート / 資料・情報待ち</div><h1>電子申告へ登録（eLTAX）</h1><p>A商事 / 共通準備</p></div><div class="actions"></div></header><section class="panel "><h2>着手条件</h2><span class="badge gray">資料・情報待ち</span><p>eLTAX情報の提出待ちです。未提出の項目はリマインド対象になります。</p><a class="button " href="#customer">A商事の情報を確認</a></section></section><footer class="footer">SBxDX / 静的画面確認　<a href="#overview">画面一覧へ</a></footer></main></div></body></html>
+
+/* Dense workspace layout */
+.content{max-width:1600px;padding:22px 26px}
+.page-head{margin-bottom:18px;gap:12px}.page-head h1{font-size:23px;margin:0}
+.panel{padding:16px;margin-bottom:12px;border-radius:10px;box-shadow:none}
+h2{font-size:14px;margin:0 0 12px}h3{font-size:13px;margin:8px 0 5px}
+.two{gap:12px;margin-bottom:12px}.stats{gap:10px}.stats strong{font-size:18px}
+.form-grid{gap:12px}.field{gap:5px;margin-bottom:12px}
+input,select,textarea{padding:8px}textarea{min-height:64px}
+th,td{padding:10px 13px}.table-wrap{margin-bottom:12px}
+.event{padding:12px 0}.event p{margin:5px 0 7px;font-size:13px}.meta{margin-top:6px;font-size:11px}
+.button{padding:6px 10px;min-height:30px;font-size:12px}.actions{gap:7px}
+.task-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.task-card{padding:12px;aspect-ratio:1;border-radius:9px;gap:7px}
+.task-card>div{min-width:0}.task-card h3{font-size:13px;line-height:1.5;margin:7px 0 4px}
+.task-card .company{font-size:11px;margin:3px 0 7px}.task-card .badge{font-size:10px;padding:3px 6px}
+.task-card .button{font-size:11px;padding:5px 8px;min-height:28px}
+.empty{padding:14px 8px}.empty strong{font-size:14px}.tabs{margin-bottom:12px}
+.topbar{padding:10px 26px}.sidebar{width:200px;padding:22px 14px}.main{margin-left:200px}
+.sidebar a{padding:8px 10px;font-size:13px}.sidebar small{margin-top:16px}
+@media(max-width:760px){.sidebar{width:auto;position:static;padding:12px 14px}.main{margin-left:0}.content{padding:18px 14px}.topbar{padding:10px 14px}.task-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.task-card{padding:10px;gap:5px}.task-card h3{font-size:12px;margin:6px 0 3px}.task-card .company{margin:3px 0 5px}.task-card .button{font-size:10px;padding:4px 7px;min-height:26px}.panel{padding:14px}.two{gap:10px}.page-head h1{font-size:21px}}
+  </style>
+ </head>
+ <body>
+  <aside class="sidebar">
+   <div class="brand">
+    SBxDX
+   </div>
+   <nav>
+    <small>
+     確認入口
+    </small>
+    <a href="#overview">
+     ホーム
+    </a>
+    <small>
+     日々の業務
+    </small>
+    <a href="#tasks">
+     タスクを選ぶ
+    </a>
+    <a href="#customer">
+     顧客・共有履歴
+    </a>
+    <a href="#sales">
+     営業・受注
+    </a>
+    <a href="#billing">
+     請求・入金
+    </a>
+    <a href="#staff">
+     担当・引継ぎ
+    </a>
+    <small>
+     業務の設定
+    </small>
+    <a href="#masters">
+     業務マスター
+    </a>
+    <a href="#definition">
+     業務定義・変更
+    </a>
+    <small>
+     顧客画面
+    </small>
+    <a href="#portal">
+     顧客ポータル
+    </a>
+   </nav>
+  </aside>
+  <div class="main">
+   <div class="topbar">
+    <div class="roles">
+     <a href="#masters">
+      管理者
+     </a>
+     <a href="#tasks">
+      パート
+     </a>
+     <a href="#portal">
+      クライアント
+     </a>
+    </div>
+   </div>
+   <main class="content">
+    <section class="screen" id="overview">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        ワークスペース
+       </div>
+       <h1>
+        ホーム
+       </h1>
+      </div>
+      <div class="actions">
+      </div>
+     </header>
+     <div class="two">
+      <section class="panel">
+       <h2>
+        管理者
+       </h2>
+       <div class="actions">
+        <a class="button primary" href="#masters">
+         業務マスター
+        </a>
+        <a class="button" href="#customer">
+         顧客・共有履歴
+        </a>
+        <a class="button" href="#sales">
+         営業・受注
+        </a>
+       </div>
+      </section>
+      <section class="panel">
+       <h2>
+        パート
+       </h2>
+       <div class="actions">
+        <a class="button primary" href="#tasks">
+         タスクを選ぶ
+        </a>
+        <a class="button" href="#task">
+         自分の作業
+        </a>
+       </div>
+      </section>
+      <section class="panel">
+       <h2>
+        クライアント
+       </h2>
+       <a class="button primary" href="#portal">
+        顧客ポータル
+       </a>
+      </section>
+     </div>
+    </section>
+    <section class="screen" id="masters">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        管理者 / マスター
+       </div>
+       <h1>
+        業務マスター
+       </h1>
+      </div>
+      <div class="actions">
+       <a class="button" href="#definition">
+        業務定義
+       </a>
+      </div>
+     </header>
+     <div class="table-wrap">
+      <table>
+       <thead>
+        <tr>
+         <th>
+          登録するもの
+         </th>
+         <th>
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>
+          サービス
+         </td>
+         <td>
+          <a class="button" href="#service">
+           開く
+          </a>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          必要書類・情報
+         </td>
+         <td>
+          <a class="button" href="#documents">
+           開く
+          </a>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          作業
+         </td>
+         <td>
+          <a class="button" href="#work-master">
+           開く
+          </a>
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+     <a class="button" href="#empty">
+      新規登録
+     </a>
+    </section>
+    <section class="screen" id="empty">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        管理者 / 初回設定
+       </div>
+       <h1>
+        新規登録
+       </h1>
+      </div>
+      <div class="actions">
+      </div>
+     </header>
+     <div class="two">
+      <section class="panel">
+       <h2>
+        サービス
+       </h2>
+       <div class="empty">
+        <strong>
+         登録はまだありません
+        </strong>
+        <a class="button primary" href="#service">
+         サービスを追加
+        </a>
+       </div>
+      </section>
+      <section class="panel">
+       <h2>
+        必要書類・情報
+       </h2>
+       <div class="empty">
+        <strong>
+         登録はまだありません
+        </strong>
+        <a class="button primary" href="#document-edit">
+         書類・情報を追加
+        </a>
+       </div>
+      </section>
+      <section class="panel">
+       <h2>
+        作業
+       </h2>
+       <div class="empty">
+        <strong>
+         登録はまだありません
+        </strong>
+        <a class="button primary" href="#work-edit">
+         作業を追加
+        </a>
+       </div>
+      </section>
+     </div>
+    </section>
+    <section class="screen" id="service">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        管理者 / サービス設定
+       </div>
+       <h1>
+        決算
+       </h1>
+      </div>
+      <div class="actions">
+       <a class="button primary" href="#definition">
+        保存
+       </a>
+      </div>
+     </header>
+     <section class="panel">
+      <h2>
+       基本情報
+      </h2>
+      <div class="form-grid">
+       <label class="field">
+        サービス名
+        <input type="text" value="決算"/>
+       </label>
+       <label class="field">
+        状態
+        <select>
+         <option>
+          有効
+         </option>
+         <option>
+          無効
+         </option>
+        </select>
+       </label>
+      </div>
+     </section>
+     <section class="panel">
+      <h2>
+       標準作業とオプション
+      </h2>
+      <div class="table-wrap">
+       <table>
+        <thead>
+         <tr>
+          <th>
+           区分
+          </th>
+          <th>
+           作業
+          </th>
+          <th>
+           追加方法
+          </th>
+         </tr>
+        </thead>
+        <tbody>
+         <tr>
+          <td>
+           <span class="badge blue">
+            レギュラー
+           </span>
+          </td>
+          <td>
+           新規顧客登録の共通準備
+          </td>
+          <td>
+           初回の案件作成時に用意
+          </td>
+         </tr>
+         <tr>
+          <td>
+           <span class="badge purple">
+            オプション
+           </span>
+          </td>
+          <td>
+           会計ソフト設定
+          </td>
+          <td>
+           必要な案件で選択
+          </td>
+         </tr>
+         <tr>
+          <td>
+           <span class="badge gray">
+            イレギュラー
+           </span>
+          </td>
+          <td>
+           案件ごとの個別対応
+          </td>
+          <td>
+           案件画面から追加
+          </td>
+         </tr>
+        </tbody>
+       </table>
+      </div>
+     </section>
+     <section class="panel">
+      <h2>
+       必要な書類・入力情報
+      </h2>
+      <div class="tags">
+       <span class="badge gray">
+        定款
+       </span>
+       <span class="badge gray">
+        謄本
+       </span>
+       <span class="badge gray">
+        過年度申告書
+       </span>
+       <span class="badge gray">
+        e-Tax取得状況
+       </span>
+      </div>
+      <a class="button" href="#documents">
+       書類・情報を確認
+      </a>
+     </section>
+    </section>
+    <section class="screen" id="documents">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        管理者 / 必要書類・情報
+       </div>
+       <h1>
+        必要書類・情報
+       </h1>
+      </div>
+      <div class="actions">
+       <a class="button primary" href="#document-edit">
+        書類・情報を追加
+       </a>
+      </div>
+     </header>
+     <div class="table-wrap">
+      <table>
+       <thead>
+        <tr>
+         <th>
+          項目
+         </th>
+         <th>
+          入手方法
+         </th>
+         <th>
+          未提出・未入力
+         </th>
+         <th>
+          紐付く作業
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>
+          定款
+         </td>
+         <td>
+          ファイル提出
+         </td>
+         <td>
+          リマインド
+         </td>
+         <td>
+          OMSのCDB登録
+         </td>
+        </tr>
+        <tr>
+         <td>
+          謄本
+         </td>
+         <td>
+          ファイル提出
+         </td>
+         <td>
+          リマインド
+         </td>
+         <td>
+          OMSのCDB登録
+         </td>
+        </tr>
+        <tr>
+         <td>
+          前期・前々期の決算申告書
+         </td>
+         <td>
+          各期のファイル提出
+         </td>
+         <td>
+          リマインド
+         </td>
+         <td>
+          開始残高登録 / 会計ソフト設定
+         </td>
+        </tr>
+        <tr>
+         <td>
+          e-Tax取得状況
+         </td>
+         <td>
+          取得済・未取得の選択
+         </td>
+         <td>
+          リマインド
+         </td>
+         <td>
+          未取得の場合、開始届の提出
+         </td>
+        </tr>
+        <tr>
+         <td>
+          eLTAX取得状況
+         </td>
+         <td>
+          取得済・未取得の選択
+         </td>
+         <td>
+          リマインド
+         </td>
+         <td>
+          未取得の場合、開始届の提出
+         </td>
+        </tr>
+        <tr>
+         <td>
+          届出状況
+         </td>
+         <td>
+          提出済・未提出・不明の選択
+         </td>
+         <td>
+          リマインド
+         </td>
+         <td>
+          不足する届出の確認
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </section>
+    <section class="screen" id="document-edit">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        管理者 / 書類・情報の追加
+       </div>
+       <h1>
+        書類・情報を登録
+       </h1>
+      </div>
+      <div class="actions">
+       <a class="button primary" href="#documents">
+        登録
+       </a>
+      </div>
+     </header>
+     <section class="panel">
+      <h2>
+       項目と入手方法
+      </h2>
+      <div class="form-grid">
+       <label class="field">
+        項目名
+        <input type="text" value="e-Tax取得状況"/>
+       </label>
+       <label class="field">
+        入手方法
+        <select>
+         <option>
+          選択式の情報入力
+         </option>
+         <option>
+          ファイル提出
+         </option>
+         <option>
+          テキスト入力
+         </option>
+        </select>
+       </label>
+       <label class="field">
+        入力・提出
+        <select>
+         <option>
+          必須
+         </option>
+         <option>
+          任意
+         </option>
+        </select>
+       </label>
+       <label class="field">
+        選択肢
+        <input type="text" value="取得済 / 未取得"/>
+       </label>
+      </div>
+     </section>
+     <section class="panel">
+      <h2>
+       リマインド
+      </h2>
+      <label class="check">
+       <input checked="" type="checkbox"/>
+       未入力・未提出の場合にリマインドする
+      </label>
+     </section>
+     <section class="panel">
+      <h2>
+       作業との紐付け
+      </h2>
+      <p>
+       電子申告開始届の提出（e-Tax）
+      </p>
+      <a class="button" href="#work-edit">
+       紐付け設定へ
+      </a>
+     </section>
+    </section>
+    <section class="screen" id="work-master">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        管理者 / 作業マスター
+       </div>
+       <h1>
+        作業と着手条件
+       </h1>
+      </div>
+      <div class="actions">
+       <a class="button primary" href="#work-edit">
+        作業を追加
+       </a>
+      </div>
+     </header>
+     <div class="table-wrap">
+      <table>
+       <thead>
+        <tr>
+         <th>
+          作業
+         </th>
+         <th>
+          区分
+         </th>
+         <th>
+          着手条件
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>
+          OMSのCDB登録
+         </td>
+         <td>
+          レギュラー
+         </td>
+         <td>
+          定款＋謄本の確認完了
+         </td>
+        </tr>
+        <tr>
+         <td>
+          電子申告へ登録（e-Tax）
+         </td>
+         <td>
+          レギュラー
+         </td>
+         <td>
+          e-Tax情報の確認完了＋CDB登録完了
+         </td>
+        </tr>
+        <tr>
+         <td>
+          電子申告へ登録（eLTAX）
+         </td>
+         <td>
+          レギュラー
+         </td>
+         <td>
+          eLTAX情報の確認完了＋CDB登録完了
+         </td>
+        </tr>
+        <tr>
+         <td>
+          開始残高登録
+         </td>
+         <td>
+          レギュラー
+         </td>
+         <td>
+          前期2期分の申告書の確認完了
+         </td>
+        </tr>
+        <tr>
+         <td>
+          会計ソフト設定・期首残高登録
+         </td>
+         <td>
+          オプション
+         </td>
+         <td>
+          申告書の確認完了＋ソフトなし
+         </td>
+        </tr>
+        <tr>
+         <td>
+          電子申告開始届の提出（e-Tax）
+         </td>
+         <td>
+          レギュラー
+         </td>
+         <td>
+          取得状況が未取得
+         </td>
+        </tr>
+        <tr>
+         <td>
+          電子申告開始届の提出（eLTAX）
+         </td>
+         <td>
+          レギュラー
+         </td>
+         <td>
+          取得状況が未取得
+         </td>
+        </tr>
+        <tr>
+         <td>
+          不足する届出の洗い出し・提出
+         </td>
+         <td>
+          レギュラー
+         </td>
+         <td>
+          届出が未提出・提出状況不明
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </section>
+    <section class="screen" id="work-edit">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        管理者 / 作業設定
+       </div>
+       <h1>
+        作業を登録
+       </h1>
+      </div>
+      <div class="actions">
+       <a class="button primary" href="#definition">
+        保存
+       </a>
+      </div>
+     </header>
+     <section class="panel">
+      <h2>
+       基本設定
+      </h2>
+      <div class="form-grid">
+       <label class="field">
+        作業名
+        <input type="text" value="電子申告開始届の提出（e-Tax）"/>
+       </label>
+       <label class="field">
+        区分
+        <select>
+         <option>
+          レギュラー
+         </option>
+         <option>
+          オプション
+         </option>
+         <option>
+          イレギュラー
+         </option>
+        </select>
+       </label>
+      </div>
+      <label class="field">
+       手順
+       <textarea rows="3">未取得であることを確認し、電子申告開始届を提出する。</textarea>
+      </label>
+     </section>
+     <section class="panel">
+      <h2>
+       紐付けと着手トリガー
+      </h2>
+      <div class="form-grid">
+       <label class="field">
+        条件の種類
+        <select>
+         <option>
+          入力情報の回答
+         </option>
+         <option>
+          書類の確認完了
+         </option>
+         <option>
+          サービス開始
+         </option>
+         <option>
+          前工程の完了
+         </option>
+         <option>
+          日付
+         </option>
+         <option>
+          手動開始
+         </option>
+        </select>
+       </label>
+       <label class="field">
+        必要な情報
+        <select>
+         <option>
+          e-Tax取得状況
+         </option>
+         <option>
+          eLTAX取得状況
+         </option>
+         <option>
+          届出状況
+         </option>
+        </select>
+       </label>
+       <label class="field">
+        回答の条件
+        <select>
+         <option>
+          未取得
+         </option>
+         <option>
+          取得済
+         </option>
+        </select>
+       </label>
+       <label class="field">
+        複数条件の扱い
+        <select>
+         <option>
+          設定した条件をすべて満たす
+         </option>
+        </select>
+       </label>
+      </div>
+      <details>
+       <summary>
+        条件を追加する場合
+       </summary>
+       <label class="field">
+        追加する条件
+        <select>
+         <option>
+          前工程の完了
+         </option>
+         <option>
+          書類の確認完了
+         </option>
+        </select>
+       </label>
+      </details>
+     </section>
+     <section class="panel">
+      <h2>
+       完了条件
+      </h2>
+      <label class="field">
+       完了時の入力
+       <select>
+        <option>
+         実施結果・メモを必須にする
+        </option>
+        <option>
+         成果物の添付を必須にする
+        </option>
+       </select>
+      </label>
+     </section>
+    </section>
+    <section class="screen" id="definition">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        管理者 / 業務定義
+       </div>
+       <h1>
+        現在の業務定義
+       </h1>
+      </div>
+      <div class="actions">
+       <a class="button" href="#masters">
+        マスターへ
+       </a>
+      </div>
+     </header>
+     <div class="table-wrap">
+      <table>
+       <thead>
+        <tr>
+         <th>
+          作業
+         </th>
+         <th>
+          必要書類・情報
+         </th>
+         <th>
+          その他の条件
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>
+          OMSのCDB登録
+         </td>
+         <td>
+          定款＋謄本の確認完了
+         </td>
+         <td>
+          作成時点の定義を案件に保持
+         </td>
+        </tr>
+        <tr>
+         <td>
+          電子申告へ登録（e-Tax）
+         </td>
+         <td>
+          e-Tax情報の確認完了＋CDB登録完了
+         </td>
+         <td>
+          作成時点の定義を案件に保持
+         </td>
+        </tr>
+        <tr>
+         <td>
+          電子申告へ登録（eLTAX）
+         </td>
+         <td>
+          eLTAX情報の確認完了＋CDB登録完了
+         </td>
+         <td>
+          作成時点の定義を案件に保持
+         </td>
+        </tr>
+        <tr>
+         <td>
+          開始残高登録
+         </td>
+         <td>
+          前期2期分の申告書の確認完了
+         </td>
+         <td>
+          作成時点の定義を案件に保持
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </section>
+    <section class="screen" id="changes">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        管理者 / 定義の変更
+       </div>
+       <h1>
+        進行中案件への反映
+       </h1>
+      </div>
+      <div class="actions">
+       <a class="button primary" href="#customer">
+        反映
+       </a>
+      </div>
+     </header>
+     <div class="table-wrap">
+      <table>
+       <thead>
+        <tr>
+         <th>
+          項目
+         </th>
+         <th>
+          案件の現在値
+         </th>
+         <th>
+          新しい定義
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>
+          必要書類の説明
+         </td>
+         <td>
+          謄本
+         </td>
+         <td>
+          対象の法人・発行日を確認できる謄本
+         </td>
+        </tr>
+        <tr>
+         <td>
+          CDB登録の着手条件
+         </td>
+         <td>
+          定款・謄本の確認完了
+         </td>
+         <td>
+          変更なし
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+     <section class="panel">
+      <h2>
+       反映対象
+      </h2>
+      <p>
+       A商事 / 共通準備
+      </p>
+     </section>
+    </section>
+    <section class="screen" id="tasks">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        パート / 田中美咲
+       </div>
+       <h1>
+        タスクを選ぶ
+       </h1>
+      </div>
+      <div class="actions">
+       <a class="button" href="#customer">
+        顧客の共有履歴
+       </a>
+      </div>
+     </header>
+     <div class="tabs">
+      <a class="button primary" href="#tasks">
+       すべて
+      </a>
+      <a class="button" href="#tasks-ready">
+       着手可
+      </a>
+      <a class="button" href="#task">
+       自分が確保
+      </a>
+     </div>
+     <div class="task-grid">
+      <article class="task-card gray">
+       <div>
+        <span class="badge gray">
+         差し戻し
+        </span>
+        <h3>
+         開始残高登録
+        </h3>
+        <p class="company">
+         A商事
+        </p>
+        <span class="badge red">
+         残り1日
+        </span>
+       </div>
+       <a class="button" href="#task-return">
+        詳細を見る
+       </a>
+      </article>
+      <article class="task-card blue">
+       <div>
+        <span class="badge blue">
+         着手可
+        </span>
+        <h3>
+         電子申告へ登録（e-Tax）
+        </h3>
+        <p class="company">
+         Bフーズ
+        </p>
+        <span class="badge red">
+         残り1日
+        </span>
+       </div>
+       <a class="button" href="#task-ready">
+        詳細を見る
+       </a>
+      </article>
+      <article class="task-card purple">
+       <div>
+        <span class="badge purple">
+         確保済み
+        </span>
+        <h3>
+         OMSのCDB登録
+        </h3>
+        <p class="company">
+         D物産
+        </p>
+        <span class="badge amber">
+         残り3日
+        </span>
+       </div>
+       <a class="button" href="#task">
+        作業を開く
+       </a>
+      </article>
+      <article class="task-card blue">
+       <div>
+        <span class="badge blue">
+         着手可
+        </span>
+        <h3>
+         電子申告開始届の提出（e-Tax）
+        </h3>
+        <p class="company">
+         C工業
+        </p>
+        <span class="badge green">
+         残り5日
+        </span>
+       </div>
+       <a class="button" href="#task-c-ready">
+        詳細を見る
+       </a>
+      </article>
+      <article class="task-card gray">
+       <div>
+        <span class="badge gray">
+         資料・情報待ち
+        </span>
+        <h3>
+         電子申告へ登録（eLTAX）
+        </h3>
+        <p class="company">
+         A商事
+        </p>
+        <span class="badge green">
+         残り5日
+        </span>
+       </div>
+       <a class="button" href="#task-waiting">
+        詳細を見る
+       </a>
+      </article>
+      <article class="task-card green">
+       <div>
+        <span class="badge green">
+         完了
+        </span>
+        <h3>
+         OMSのCDB登録
+        </h3>
+        <p class="company">
+         Bフーズ
+        </p>
+        <span class="badge gray">
+         納期 12/04
+        </span>
+       </div>
+       <a class="button" href="#task-done">
+        詳細を見る
+       </a>
+      </article>
+     </div>
+    </section>
+    <section class="screen" id="tasks-ready">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        パート / 田中美咲
+       </div>
+       <h1>
+        着手できるタスク
+       </h1>
+      </div>
+      <div class="actions">
+       <a class="button" href="#tasks">
+        すべてのタスク
+       </a>
+      </div>
+     </header>
+     <div class="task-grid">
+      <article class="task-card blue">
+       <div>
+        <span class="badge blue">
+         着手可
+        </span>
+        <h3>
+         電子申告へ登録（e-Tax）
+        </h3>
+        <p class="company">
+         Bフーズ
+        </p>
+        <span class="badge red">
+         残り1日
+        </span>
+       </div>
+       <a class="button" href="#task-ready">
+        詳細を見る
+       </a>
+      </article>
+      <article class="task-card blue">
+       <div>
+        <span class="badge blue">
+         着手可
+        </span>
+        <h3>
+         電子申告開始届の提出（e-Tax）
+        </h3>
+        <p class="company">
+         C工業
+        </p>
+        <span class="badge green">
+         残り5日
+        </span>
+       </div>
+       <a class="button" href="#task-c-ready">
+        詳細を見る
+       </a>
+      </article>
+     </div>
+    </section>
+    <section class="screen" id="task-ready">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        パート / 未確保 / Bフーズ
+       </div>
+       <h1>
+        電子申告へ登録（e-Tax）
+       </h1>
+      </div>
+      <div class="actions">
+      </div>
+     </header>
+     <div class="two">
+      <section class="panel">
+       <h2>
+        着手条件
+       </h2>
+       <span class="badge blue">
+        着手可
+       </span>
+       <ul>
+        <li>
+         e-Tax情報の確認完了
+        </li>
+        <li>
+         OMSのCDB登録が完了
+        </li>
+       </ul>
+      </section>
+      <section class="panel">
+       <h2>
+        担当と納期
+       </h2>
+       <p>
+        未確保
+       </p>
+       <span class="badge red">
+        残り1日
+       </span>
+      </section>
+     </div>
+     <section class="panel">
+      <h2>
+       この作業を選ぶ
+      </h2>
+      <a class="button primary" href="#task-b">
+       この作業を選ぶ
+      </a>
+     </section>
+    </section>
+    <section class="screen" id="task">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        パート / 田中美咲 / D物産
+       </div>
+       <h1>
+        OMSのCDB登録
+       </h1>
+      </div>
+      <div class="actions">
+      </div>
+     </header>
+     <div class="two">
+      <section class="panel">
+       <h2>
+        作業中
+       </h2>
+       <span class="badge purple">
+        田中美咲が確保
+       </span>
+       <p>
+        定款・謄本は確認済み。TKC OMSへ登録します。
+       </p>
+       <span class="badge amber">
+        残り3日
+       </span>
+      </section>
+      <section class="panel">
+       <h2>
+        顧客の共有・対応履歴
+       </h2>
+       <a class="button" href="#customer-d">
+        D物産の履歴を見る
+       </a>
+      </section>
+     </div>
+     <section class="panel">
+      <h2>
+       実施結果
+      </h2>
+      <label class="field">
+       実施結果・メモ
+       <textarea placeholder="実施した内容を記入" rows="3"></textarea>
+      </label>
+      <a class="button primary" href="#task-done">
+       完了にする
+      </a>
+     </section>
+     <section class="panel">
+      <h2>
+       気づきを共有する
+      </h2>
+      <label class="field">
+       内容
+       <textarea placeholder="気づいたことや、不備の内容を記入" rows="3"></textarea>
+      </label>
+      <div class="actions">
+       <a class="button primary" href="#customer-d">
+        社内共有
+       </a>
+       <a class="button" href="#return-compose">
+        再提出を依頼
+       </a>
+      </div>
+      <details>
+       <summary>
+        担当・期限などを追加
+       </summary>
+       <div class="form-grid">
+        <label class="field">
+         対応担当
+         <select>
+          <option>
+           未指定
+          </option>
+          <option>
+           管理者
+          </option>
+          <option>
+           田中美咲
+          </option>
+          <option>
+           佐藤健太
+          </option>
+          <option>
+           加藤由衣
+          </option>
+          <option>
+           山本葵
+          </option>
+         </select>
+        </label>
+        <label class="field">
+         期限
+         <input type="date" value=""/>
+        </label>
+       </div>
+      </details>
+     </section>
+    </section>
+    <section class="screen" id="task-done">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        パート / 完了状態
+       </div>
+       <h1>
+        作業完了
+       </h1>
+      </div>
+      <div class="actions">
+       <a class="button primary" href="#tasks">
+        一覧へ戻る
+       </a>
+      </div>
+     </header>
+     <section class="panel">
+      <h2>
+       完了記録
+      </h2>
+      <span class="badge green">
+       完了・選択不可
+      </span>
+      <p>
+       OMSのCDB登録
+      </p>
+      <p>
+       実施結果　登録内容を確認しました。
+      </p>
+     </section>
+    </section>
+    <section class="screen" id="return-compose">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        パート / 気づきの共有 / D物産 / 定款
+       </div>
+       <h1>
+        顧客へ再提出を依頼
+       </h1>
+      </div>
+      <div class="actions">
+      </div>
+     </header>
+     <section class="panel">
+      <h2>
+       依頼内容
+      </h2>
+      <label class="field">
+       内容・理由
+       <textarea rows="4">提出された定款の末尾ページが不足しています。すべてのページが含まれるファイルを再提出してください。</textarea>
+      </label>
+      <a class="button primary" href="#customer-d">
+       再提出を依頼
+      </a>
+     </section>
+    </section>
+    <section class="screen" id="task-return">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        パート / 差し戻し状態 / A商事
+       </div>
+       <h1>
+        開始残高登録
+       </h1>
+      </div>
+      <div class="actions">
+       <a class="button" href="#tasks">
+        タスク一覧
+       </a>
+      </div>
+     </header>
+     <section class="panel">
+      <h2>
+       顧客対応待ち
+      </h2>
+      <span class="badge red">
+       差し戻し
+      </span>
+      <h3>
+       申告書の対象年度が違います
+      </h3>
+      <p>
+       前期の枠に前々期の申告書が提出されています。前期分の再提出をお願いします。
+      </p>
+      <a class="button" href="#customer">
+       顧客の履歴を確認
+      </a>
+     </section>
+    </section>
+    <section class="screen" id="customer">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        社内 / A商事
+       </div>
+       <h1>
+        A商事
+       </h1>
+      </div>
+      <div class="actions">
+       <a class="button primary" href="#review-documents">
+        資料の確認
+       </a>
+       <a class="button" href="#taxsys">
+        TaxSys
+       </a>
+      </div>
+     </header>
+     <div class="stats">
+      <section class="panel">
+       <h2>
+        サービス
+       </h2>
+       <strong>
+        決算
+       </strong>
+       <p>
+        共通準備を進行中
+       </p>
+      </section>
+      <section class="panel">
+       <h2>
+        書類・情報
+       </h2>
+       <strong>
+        再提出待ち 1件
+       </strong>
+       <p>
+        確認待ち 1件
+       </p>
+      </section>
+      <section class="panel">
+       <h2>
+        未解決の対応
+       </h2>
+       <strong>
+        2件
+       </strong>
+       <p>
+        顧客待ち 1 / 社内確認 1
+       </p>
+      </section>
+     </div>
+     <section class="panel">
+      <h2>
+       未解決の対応
+      </h2>
+      <article class="event">
+       <div class="between">
+        <h3>
+         申告書の対象年度が違います
+        </h3>
+        <span class="badge red">
+         顧客対応待ち
+        </span>
+       </div>
+       <p>
+        前期分の申告書の再提出を依頼しました。
+       </p>
+       <div class="meta">
+        顧客公開 / 開始残高登録 / 前期申告書 / 田中美咲
+       </div>
+      </article>
+      <article class="event">
+       <div class="between">
+        <h3>
+         届出の提出状況を確認したい
+        </h3>
+        <span class="badge amber">
+         未対応
+        </span>
+       </div>
+       <p>
+        提出状況の回答を受けて、必要な作業を判断します。
+       </p>
+       <div class="meta">
+        社内共有 / 届出状況 / 管理者確認待ち
+       </div>
+      </article>
+     </section>
+     <section class="panel">
+      <h2>
+       共有・対応履歴
+      </h2>
+      <label class="field">
+       内容
+       <textarea placeholder="気づき・確認事項を共有" rows="2"></textarea>
+      </label>
+      <div class="actions">
+       <a class="button" href="#customer">
+        社内共有
+       </a>
+       <a class="button" href="#portal">
+        顧客へ連絡
+       </a>
+      </div>
+      <article class="event">
+       <div class="between">
+        <h3>
+         定款と謄本の確認が完了
+        </h3>
+        <span class="badge green">
+         解決済み
+        </span>
+       </div>
+       <p>
+        OMSのCDB登録が着手可能になりました。
+       </p>
+       <div class="meta">
+        履歴 / 確認者 佐藤健太
+       </div>
+      </article>
+      <article class="event">
+       <div class="between">
+        <h3>
+         申告書の再提出を依頼
+        </h3>
+        <span class="badge amber">
+         対応中
+        </span>
+       </div>
+       <p>
+        対象年度の違いを確認し、顧客に依頼しました。
+       </p>
+       <div class="meta">
+        顧客公開 / 田中美咲
+       </div>
+      </article>
+     </section>
+     <section class="panel">
+      <h2>
+       案件に作業を追加
+      </h2>
+      <div class="actions">
+       <a class="button" href="#case-work">
+        オプションを追加
+       </a>
+       <a class="button" href="#case-work">
+        イレギュラー作業を追加
+       </a>
+       <a class="button" href="#changes">
+        マスター変更を確認
+       </a>
+      </div>
+     </section>
+    </section>
+    <section class="screen" id="customer-d">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        社内 / D物産
+       </div>
+       <h1>
+        D物産の共有・対応履歴
+       </h1>
+      </div>
+      <div class="actions">
+       <a class="button" href="#task">
+        作業画面へ
+       </a>
+      </div>
+     </header>
+     <section class="panel">
+      <h2>
+       未解決の対応
+      </h2>
+      <article class="event">
+       <div class="between">
+        <h3>
+         定款の末尾ページが不足
+        </h3>
+        <span class="badge red">
+         顧客対応待ち
+        </span>
+       </div>
+       <p>
+        すべてのページを含む定款の再提出を依頼しました。
+       </p>
+       <div class="meta">
+        顧客公開 / OMSのCDB登録 / 定款 / 田中美咲
+       </div>
+      </article>
+     </section>
+     <section class="panel">
+      <h2>
+       共有履歴
+      </h2>
+      <article class="event">
+       <div class="between">
+        <h3>
+         法人名の表記を統一
+        </h3>
+        <span class="badge green">
+         解決済み
+        </span>
+       </div>
+       <p>
+        登録時の表記について確認した内容を共有します。
+       </p>
+       <div class="meta">
+        社内共有 / OMSのCDB登録 / 田中美咲
+       </div>
+      </article>
+     </section>
+    </section>
+    <section class="screen" id="case-work">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        管理者 / A商事
+       </div>
+       <h1>
+        案件に作業を追加
+       </h1>
+      </div>
+      <div class="actions">
+      </div>
+     </header>
+     <div class="two">
+      <section class="panel">
+       <h2>
+        オプションを選択
+       </h2>
+       <label class="field">
+        作業
+        <select>
+         <option>
+          会計ソフト設定・期首残高登録
+         </option>
+        </select>
+       </label>
+       <a class="button primary" href="#customer">
+        追加
+       </a>
+      </section>
+      <section class="panel">
+       <h2>
+        イレギュラー作業を登録
+       </h2>
+       <label class="field">
+        作業名
+        <input type="text" value=""/>
+       </label>
+       <label class="field">
+        開始トリガー
+        <select>
+         <option>
+          手動開始
+         </option>
+         <option>
+          書類・情報の入手
+         </option>
+         <option>
+          前工程完了
+         </option>
+         <option>
+          日付
+         </option>
+        </select>
+       </label>
+       <label class="field">
+        作業内容
+        <textarea rows="2"></textarea>
+       </label>
+       <a class="button" href="#customer">
+        登録
+       </a>
+      </section>
+     </div>
+    </section>
+    <section class="screen" id="review-documents">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        社内 / 資料の確認
+       </div>
+       <h1>
+        A商事の資料・情報
+       </h1>
+      </div>
+      <div class="actions">
+      </div>
+     </header>
+     <div class="two">
+      <section class="panel">
+       <h2>
+        前期の決算申告書
+       </h2>
+       <span class="badge red">
+        差し戻し
+       </span>
+       <p>
+        ファイル　前々期申告書.pdf
+       </p>
+       <p>
+        前期分の再提出を依頼しています。
+       </p>
+       <a class="button" href="#customer">
+        関連する共有履歴
+       </a>
+      </section>
+      <section class="panel">
+       <h2>
+        謄本
+       </h2>
+       <span class="badge amber">
+        内容の確認待ち
+       </span>
+       <p>
+        ファイル　謄本.pdf
+       </p>
+       <div class="actions">
+        <a class="button" href="#tasks-ready">
+         確認完了
+        </a>
+        <a class="button" href="#return-compose">
+         不備を共有・再提出依頼
+        </a>
+       </div>
+      </section>
+     </div>
+    </section>
+    <section class="screen" id="portal">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        クライアント / A商事
+       </div>
+       <h1>
+        資料と情報の提出
+       </h1>
+      </div>
+      <div class="actions">
+      </div>
+     </header>
+     <section class="panel">
+      <h2>
+       対応をお願いします
+      </h2>
+      <span class="badge red">
+       要再提出
+      </span>
+      <h3>
+       前期の決算申告書
+      </h3>
+      <p>
+       前期の枠に前々期の申告書が提出されています。前期分の再提出をお願いします。
+      </p>
+      <a class="button primary" href="#upload">
+       修正した資料を提出
+      </a>
+     </section>
+     <div class="two">
+      <section class="panel">
+       <h2>
+        必要書類
+       </h2>
+       <div class="table-wrap">
+        <table>
+         <thead>
+          <tr>
+           <th>
+            項目
+           </th>
+           <th>
+            状況
+           </th>
+           <th>
+           </th>
+          </tr>
+         </thead>
+         <tbody>
+          <tr>
+           <td>
+            定款
+           </td>
+           <td>
+            <span class="badge green">
+             確認完了
+            </span>
+           </td>
+           <td>
+            確認済み
+           </td>
+          </tr>
+          <tr>
+           <td>
+            謄本
+           </td>
+           <td>
+            <span class="badge amber">
+             確認待ち
+            </span>
+           </td>
+           <td>
+            受領・TaxSys格納済み
+           </td>
+          </tr>
+          <tr>
+           <td>
+            前期申告書
+           </td>
+           <td>
+            <span class="badge red">
+             要再提出
+            </span>
+           </td>
+           <td>
+            <a class="button" href="#upload">
+             再提出
+            </a>
+           </td>
+          </tr>
+          <tr>
+           <td>
+            前々期申告書
+           </td>
+           <td>
+            <span class="badge gray">
+             未提出
+            </span>
+           </td>
+           <td>
+            <a class="button" href="#upload">
+             提出
+            </a>
+           </td>
+          </tr>
+         </tbody>
+        </table>
+       </div>
+      </section>
+      <section class="panel">
+       <h2>
+        必要な情報
+       </h2>
+       <label class="field">
+        e-Taxの取得状況
+        <select>
+         <option>
+          選択してください
+         </option>
+         <option>
+          取得済
+         </option>
+         <option>
+          未取得
+         </option>
+        </select>
+       </label>
+       <label class="field">
+        eLTAXの取得状況
+        <select>
+         <option>
+          取得済
+         </option>
+         <option>
+          未取得
+         </option>
+        </select>
+       </label>
+       <label class="field">
+        届出の提出状況
+        <select>
+         <option>
+          不明
+         </option>
+         <option>
+          提出済
+         </option>
+         <option>
+          未提出
+         </option>
+        </select>
+       </label>
+       <a class="button primary" href="#portal-filled">
+        保存
+       </a>
+      </section>
+     </div>
+    </section>
+    <section class="screen" id="upload">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        クライアント / 資料提出 / A商事 / 前期申告書
+       </div>
+       <h1>
+        前期の決算申告書を再提出
+       </h1>
+      </div>
+      <div class="actions">
+      </div>
+     </header>
+     <section class="panel">
+      <h2>
+       再提出の理由
+      </h2>
+      <p>
+       対象年度が異なります。前期分の申告書を提出してください。
+      </p>
+     </section>
+     <section class="panel">
+      <h2>
+       ファイルを選択
+      </h2>
+      <label class="field">
+       前期の決算申告書
+       <input aria-label="前期の決算申告書" type="file"/>
+      </label>
+      <a class="button primary" href="#portal-pending">
+       提出
+      </a>
+     </section>
+    </section>
+    <section class="screen" id="portal-pending">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        クライアント / 提出後
+       </div>
+       <h1>
+        提出を受け付けました
+       </h1>
+      </div>
+      <div class="actions">
+       <a class="button" href="#portal">
+        提出一覧へ
+       </a>
+      </div>
+     </header>
+     <section class="panel">
+      <h2>
+       確認状況
+      </h2>
+      <span class="badge amber">
+       内容の確認待ち
+      </span>
+      <p>
+       受領・TaxSys格納済み。担当が内容を確認します。
+      </p>
+     </section>
+    </section>
+    <section class="screen" id="portal-filled">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        クライアント / 情報入力後
+       </div>
+       <h1>
+        情報を受け付けました
+       </h1>
+      </div>
+      <div class="actions">
+       <a class="button" href="#portal">
+        一覧へ
+       </a>
+      </div>
+     </header>
+     <section class="panel">
+      <h2>
+       入力内容
+      </h2>
+      <span class="badge green">
+       入力済み
+      </span>
+      <p>
+       e-Tax取得状況　未取得
+      </p>
+     </section>
+    </section>
+    <section class="screen" id="sales">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        管理者 / 営業・受注
+       </div>
+       <h1>
+        見込み客から受注まで
+       </h1>
+      </div>
+      <div class="actions">
+       <a class="button" href="#billing">
+        請求・入金
+       </a>
+      </div>
+     </header>
+     <div class="table-wrap">
+      <table>
+       <thead>
+        <tr>
+         <th>
+          顧客
+         </th>
+         <th>
+          段階
+         </th>
+         <th>
+          次の対応
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>
+          E設計
+         </td>
+         <td>
+          問い合わせ
+         </td>
+         <td>
+          面談日を調整
+         </td>
+        </tr>
+        <tr>
+         <td>
+          F商会
+         </td>
+         <td>
+          見積・契約確認
+         </td>
+         <td>
+          必要サインを確認
+         </td>
+        </tr>
+        <tr>
+         <td>
+          A商事
+         </td>
+         <td>
+          受注済み
+         </td>
+         <td>
+          <a class="button" href="#customer">
+           資料・作業へ
+          </a>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          G物産
+         </td>
+         <td>
+          失注・見込み保持
+         </td>
+         <td>
+          定期メールの対象として管理
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </section>
+    <section class="screen" id="billing">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        管理者 / 請求・入金
+       </div>
+       <h1>
+        受注から入金・連携まで
+       </h1>
+      </div>
+      <div class="actions">
+       <a class="button" href="#customer">
+        顧客へ
+       </a>
+      </div>
+     </header>
+     <div class="table-wrap">
+      <table>
+       <thead>
+        <tr>
+         <th>
+          顧客
+         </th>
+         <th>
+          請求
+         </th>
+         <th>
+          入金状況
+         </th>
+         <th>
+          次の対応
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>
+          A商事
+         </td>
+         <td>
+          請求済み
+         </td>
+         <td>
+          一部入金・残額あり
+         </td>
+         <td>
+          残額の入金確認
+         </td>
+        </tr>
+        <tr>
+         <td>
+          Bフーズ
+         </td>
+         <td>
+          請求済み
+         </td>
+         <td>
+          全額入金済み
+         </td>
+         <td>
+          TaxSys等の連携確認
+         </td>
+        </tr>
+        <tr>
+         <td>
+          C工業
+         </td>
+         <td>
+          金額未確定
+         </td>
+         <td>
+          未入金
+         </td>
+         <td>
+          請求内容の確定
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </section>
+    <section class="screen" id="staff">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        管理者 / 担当・引継ぎ
+       </div>
+       <h1>
+        パート4名と管理者
+       </h1>
+      </div>
+      <div class="actions">
+      </div>
+     </header>
+     <div class="table-wrap">
+      <table>
+       <thead>
+        <tr>
+         <th>
+          担当
+         </th>
+         <th>
+          勤務状態
+         </th>
+         <th>
+          対応
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>
+          田中美咲
+         </td>
+         <td>
+          在席
+         </td>
+         <td>
+          確保した作業を担当
+         </td>
+        </tr>
+        <tr>
+         <td>
+          佐藤健太
+         </td>
+         <td>
+          休み
+         </td>
+         <td>
+          未完了作業の引継ぎを確認
+         </td>
+        </tr>
+        <tr>
+         <td>
+          加藤由衣
+         </td>
+         <td>
+          在席
+         </td>
+         <td>
+          着手可能な作業を選択
+         </td>
+        </tr>
+        <tr>
+         <td>
+          山本葵
+         </td>
+         <td>
+          在席
+         </td>
+         <td>
+          着手可能な作業を選択
+         </td>
+        </tr>
+        <tr>
+         <td>
+          管理者
+         </td>
+         <td>
+          在席
+         </td>
+         <td>
+          定義・進捗・引継ぎを管理
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </section>
+    <section class="screen" id="taxsys">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        社内 / 顧客別の入口
+       </div>
+       <h1>
+        A商事のTaxSys
+       </h1>
+      </div>
+      <div class="actions">
+       <a class="button" href="#customer">
+        顧客へ戻る
+       </a>
+      </div>
+     </header>
+    </section>
+    <section class="screen" id="task-b">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        パート / 田中美咲 / Bフーズ
+       </div>
+       <h1>
+        電子申告へ登録（e-Tax）
+       </h1>
+      </div>
+      <div class="actions">
+      </div>
+     </header>
+     <section class="panel">
+      <h2>
+       担当確保
+      </h2>
+      <span class="badge purple">
+       田中美咲が確保
+      </span>
+      <label class="field">
+       実施結果・メモ
+       <textarea rows="3"></textarea>
+      </label>
+      <a class="button" href="#customer-b">
+       顧客の共有履歴へ
+      </a>
+     </section>
+    </section>
+    <section class="screen" id="customer-b">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        社内 / Bフーズ
+       </div>
+       <h1>
+        Bフーズの共有・対応履歴
+       </h1>
+      </div>
+      <div class="actions">
+      </div>
+     </header>
+     <section class="panel">
+      <h2>
+       未解決の対応
+      </h2>
+      <p>
+       現在、未解決の対応はありません。
+      </p>
+     </section>
+     <section class="panel">
+      <h2>
+       履歴
+      </h2>
+      <article class="event">
+       <div class="between">
+        <h3>
+         CDB登録が完了
+        </h3>
+        <span class="badge green">
+         解決済み
+        </span>
+       </div>
+       <p>
+        e-Taxへの登録が着手可能になりました。
+       </p>
+       <div class="meta">
+        社内共有 / OMSのCDB登録
+       </div>
+      </article>
+     </section>
+    </section>
+    <section class="screen" id="task-c-ready">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        パート / 未確保 / C工業
+       </div>
+       <h1>
+        電子申告開始届の提出（e-Tax）
+       </h1>
+      </div>
+      <div class="actions">
+      </div>
+     </header>
+     <section class="panel">
+      <h2>
+       着手条件
+      </h2>
+      <span class="badge blue">
+       着手可
+      </span>
+      <a class="button primary" href="#task-c">
+       この作業を選ぶ
+      </a>
+     </section>
+    </section>
+    <section class="screen" id="task-c">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        パート / 田中美咲 / C工業
+       </div>
+       <h1>
+        電子申告開始届の提出（e-Tax）
+       </h1>
+      </div>
+      <div class="actions">
+      </div>
+     </header>
+     <section class="panel">
+      <h2>
+       作業中
+      </h2>
+      <span class="badge purple">
+       田中美咲が確保
+      </span>
+      <label class="field">
+       実施結果・メモ
+       <textarea rows="3"></textarea>
+      </label>
+     </section>
+    </section>
+    <section class="screen" id="task-waiting">
+     <header class="page-head">
+      <div>
+       <div class="eyebrow">
+        パート / 資料・情報待ち / A商事
+       </div>
+       <h1>
+        電子申告へ登録（eLTAX）
+       </h1>
+      </div>
+      <div class="actions">
+      </div>
+     </header>
+     <section class="panel">
+      <h2>
+       着手条件
+      </h2>
+      <span class="badge gray">
+       資料・情報待ち
+      </span>
+      <a class="button" href="#customer">
+       A商事の情報を確認
+      </a>
+     </section>
+    </section>
+   </main>
+  </div>
+ </body>
+</html>
