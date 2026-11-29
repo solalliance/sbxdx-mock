@@ -338,127 +338,167 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 .service-board:has(#board-n8:checked) [data-detail="n8"]{display:block}
 .service-board:has(#board-n8:checked) .edge-n8{stroke:#007aff;stroke-width:2.5}
 .service-board:has(#board-n8:focus-visible) [data-node="n8"]{outline:3px solid #007aff;outline-offset:4px}
+
+
+/* Unified operational navigation and compact, visual records. */
+.topbar{grid-template-columns:1fr auto 1fr}.top-brand{font-size:1.25rem;font-weight:750;letter-spacing:-.6px;color:#1c1c1e}.top-links{display:flex;gap:4px}.top-links a{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:64px;padding:8px 12px;font-size:.9375rem;border-radius:10px;color:#5e6070}.top-links a:hover{background:#e9eef8;color:#0068df}
+.client-links,.client-tabs{display:none}.sidebar nav>div>a{min-height:44px}.sidebar{padding-bottom:20px}.sidebar .brand{margin-bottom:19px}
+.record-list{background:#fff;border-radius:16px;overflow:hidden;margin-bottom:16px}.record-row{display:flex;align-items:center;gap:12px;min-height:78px;padding:14px 18px;position:relative}.record-row+.record-row:before{content:"";position:absolute;left:66px;right:0;top:0;height:1px;background:#ededf3}.record-row:hover{background:#fafbfe}.record-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;flex-shrink:0;background:#edf2ff;color:#5276b0}.record-icon svg{width:23px;height:23px}.record-icon.orange,.record-icon.amber{background:#fff0da;color:#a96712}.record-icon.red{background:#ffe8e4;color:#b64a36}.record-icon.green{background:#e1f3e7;color:#338351}.record-icon.purple{background:#eee5f9;color:#8251b6}.record-text{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}.record-text strong{font-size:1.0625rem;font-weight:600;line-height:1.45}.record-text>span{font-size:.875rem;color:#747684;line-height:1.5}.record-text>span:empty{display:none}.record-row .chevron{flex-shrink:0;margin-left:0}.record-row>.badge{font-size:.8125rem;flex-shrink:0}.panel .record-list{border:1px solid #ededf4;margin-bottom:0}
+.home-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.home-metrics>a{display:grid;grid-template-columns:40px 1fr;gap:8px 10px;background:white;border-radius:17px;padding:17px;align-items:center}.home-metrics strong{grid-column:2;font-size:1.75rem;line-height:1.2}.home-metrics strong small{font-size:.875rem;font-weight:500;margin-left:5px;color:#757785}.home-metrics>a>span:not(.metric-icon){font-size:.9375rem;color:#616575}.metric-icon{width:38px;height:38px;border-radius:12px;background:#e8efff;color:#007aff;display:grid;place-items:center;grid-row:span 2}.metric-icon svg{width:24px;height:24px}.metric-icon.purple{background:#eee5fa;color:#8954b6}.metric-icon.orange{background:#fff0da;color:#b57016}.metric-icon.green{background:#e1f3e7;color:#338351}
+.data-pairs{display:grid;grid-template-columns:90px 1fr;gap:13px;margin:16px 0;font-size:1rem;line-height:1.5}.data-pairs dt{color:#797c89}.data-pairs dd{margin:0}.client-hero{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding:20px;border-radius:17px;background:white}.client-hero>span{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#e8efff;color:#007aff}.client-hero svg{width:26px;height:26px}.client-hero strong{font-size:1.25rem}.client-hero .badge{margin-left:auto}
+.case-progress{display:flex;align-items:center;gap:8px;padding:16px 0}.case-progress>span{display:flex;flex-direction:column;align-items:center;gap:7px;color:#9296a3;font-size:.875rem}.case-progress svg{width:24px;height:24px}.case-progress>i{height:2px;background:#e6eaf1;flex:1}.case-progress .completed{color:#33905a}.case-progress .current{color:#007aff}
+.service-choice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.service-choice-grid>a{display:flex;align-items:center;gap:13px;min-height:100px;padding:20px;border:1px solid #e6e9f1;background:white;border-radius:17px}.service-choice-grid>a:hover{border-color:#007aff;background:#f8fbff}.service-choice-grid strong{font-size:1.0625rem;font-weight:600}.choice-icon{display:grid;place-items:center;width:38px;height:38px;background:#e8efff;color:#007aff;border-radius:12px}.choice-icon svg{width:24px;height:24px}
+.empty-delivery{display:flex;align-items:center;justify-content:center;gap:12px;padding:35px 20px;color:#7b8190}.empty-delivery svg{width:28px;height:28px}.empty-delivery strong{font-size:1rem;font-weight:500}.message{padding:14px 16px;border-radius:13px;background:#f1f5fc;font-size:1.0625rem;line-height:1.6;margin-bottom:15px}
+.empty-service-board{border:1px solid #e2e6ef;border-radius:17px;overflow:hidden;background:#fff}.empty-service-board>.board-tools{padding:15px}.empty-service-columns{display:grid;grid-template-columns:1fr 1fr;background:#f8f9fc;background-image:radial-gradient(#d8dfeb .8px,transparent .8px);background-size:18px 18px;min-height:420px}.empty-service-columns>div{border-top:1px solid #e2e7ef;padding:20px}.empty-service-columns>div+div{border-left:1px solid #e2e7ef}.empty-service-columns span{display:flex;align-items:center;gap:8px;font-size:.9375rem;color:#758095}.empty-service-columns svg{width:22px;height:22px}
+.board-toolbar{position:relative;overflow:visible;z-index:6}.board-picker{border:0;margin:0;padding:0;position:relative}.board-picker summary{display:flex;align-items:center;gap:6px;padding:8px 11px;border-radius:9px;background:#eef5ff;color:#0068df;min-height:44px;font-size:.9375rem;list-style:none}.board-picker summary::-webkit-details-marker{display:none}.board-picker summary svg{width:19px;height:19px}.picker-content{position:absolute;top:52px;left:0;z-index:20;width:320px;max-height:560px;overflow:auto;padding:16px;background:#fff;border:1px solid #dbe2ee;border-radius:15px;box-shadow:0 12px 35px #24344d22}.picker-content>strong{display:block;font-size:1.0625rem;margin-bottom:12px}.pick-option{display:flex;gap:10px;align-items:center;min-height:48px;padding:7px 0;font-size:.9375rem}.pick-option svg{width:20px;height:20px;flex-shrink:0;color:#687eaa}.pick-option input[type=checkbox]{width:20px;min-width:20px;height:20px;min-height:20px;appearance:auto;-webkit-appearance:checkbox;accent-color:#007aff}.pick-option input:before{display:none}.pick-options{border-top:1px solid #eeeef4;border-bottom:1px solid #eeeef4;margin-bottom:9px}
+@media(max-width:1100px){.home-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.topbar{height:62px;padding:8px 14px;grid-template-columns:1fr auto}.topbar .profile{display:none}.top-brand{font-size:1.125rem}.top-links{gap:0}.top-links a{font-size:.8125rem;min-width:44px;padding:7px 8px}.home-metrics{gap:9px}.home-metrics>a{padding:13px;gap:7px}.home-metrics>a>span:not(.metric-icon){font-size:.875rem}.metric-icon{width:32px;height:32px}.metric-icon svg{width:21px;height:21px}.record-row{padding:13px 14px;gap:10px;flex-wrap:wrap}.record-row>.badge{margin-left:46px}.record-text{min-width:calc(100% - 90px)}.record-row .chevron{position:absolute;right:14px;top:28px}.record-row+.record-row:before{left:60px}.record-text strong{font-size:1rem}.record-row>.badge:empty{display:none}.client-hero{padding:16px}.service-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.service-choice-grid>a{flex-direction:column;align-items:flex-start;padding:16px;gap:12px;min-height:125px}.service-choice-grid strong{font-size:1rem}.empty-service-columns{min-height:320px}.picker-content{width:min(300px,calc(100vw - 50px));left:auto;right:-20px}.board-picker{position:static}.board-picker .picker-content{right:10px;top:66px}.client-tabs{display:none}}
+body:has(#client-home:target) .sidebar .internal-links,body:has(#requests:target) .sidebar .internal-links,body:has(#portal:target) .sidebar .internal-links,body:has(#upload:target) .sidebar .internal-links,body:has(#upload-prior:target) .sidebar .internal-links,body:has(#upload-charter:target) .sidebar .internal-links,body:has(#upload-registry:target) .sidebar .internal-links,body:has(#portal-pending:target) .sidebar .internal-links,body:has(#portal-filled:target) .sidebar .internal-links,body:has(#client-cases:target) .sidebar .internal-links,body:has(#client-case:target) .sidebar .internal-links,body:has(#apply:target) .sidebar .internal-links,body:has(#apply-period:target) .sidebar .internal-links,body:has(#apply-confirm:target) .sidebar .internal-links,body:has(#contracts:target) .sidebar .internal-links,body:has(#contract-detail:target) .sidebar .internal-links,body:has(#deliveries:target) .sidebar .internal-links,body:has(#membership:target) .sidebar .internal-links,body:has(#company-settings:target) .sidebar .internal-links{display:none}
+body:has(#client-home:target) .sidebar .client-links,body:has(#requests:target) .sidebar .client-links,body:has(#portal:target) .sidebar .client-links,body:has(#upload:target) .sidebar .client-links,body:has(#upload-prior:target) .sidebar .client-links,body:has(#upload-charter:target) .sidebar .client-links,body:has(#upload-registry:target) .sidebar .client-links,body:has(#portal-pending:target) .sidebar .client-links,body:has(#portal-filled:target) .sidebar .client-links,body:has(#client-cases:target) .sidebar .client-links,body:has(#client-case:target) .sidebar .client-links,body:has(#apply:target) .sidebar .client-links,body:has(#apply-period:target) .sidebar .client-links,body:has(#apply-confirm:target) .sidebar .client-links,body:has(#contracts:target) .sidebar .client-links,body:has(#contract-detail:target) .sidebar .client-links,body:has(#deliveries:target) .sidebar .client-links,body:has(#membership:target) .sidebar .client-links,body:has(#company-settings:target) .sidebar .client-links{display:block}
+body:has(#client-home:target) .internal-tabs,body:has(#requests:target) .internal-tabs,body:has(#portal:target) .internal-tabs,body:has(#upload:target) .internal-tabs,body:has(#upload-prior:target) .internal-tabs,body:has(#upload-charter:target) .internal-tabs,body:has(#upload-registry:target) .internal-tabs,body:has(#portal-pending:target) .internal-tabs,body:has(#portal-filled:target) .internal-tabs,body:has(#client-cases:target) .internal-tabs,body:has(#client-case:target) .internal-tabs,body:has(#apply:target) .internal-tabs,body:has(#apply-period:target) .internal-tabs,body:has(#apply-confirm:target) .internal-tabs,body:has(#contracts:target) .internal-tabs,body:has(#contract-detail:target) .internal-tabs,body:has(#deliveries:target) .internal-tabs,body:has(#membership:target) .internal-tabs,body:has(#company-settings:target) .internal-tabs{display:none}
+@media(max-width:760px){body:has(#client-home:target) .client-tabs,body:has(#requests:target) .client-tabs,body:has(#portal:target) .client-tabs,body:has(#upload:target) .client-tabs,body:has(#upload-prior:target) .client-tabs,body:has(#upload-charter:target) .client-tabs,body:has(#upload-registry:target) .client-tabs,body:has(#portal-pending:target) .client-tabs,body:has(#portal-filled:target) .client-tabs,body:has(#client-cases:target) .client-tabs,body:has(#client-case:target) .client-tabs,body:has(#apply:target) .client-tabs,body:has(#apply-period:target) .client-tabs,body:has(#apply-confirm:target) .client-tabs,body:has(#contracts:target) .client-tabs,body:has(#contract-detail:target) .client-tabs,body:has(#deliveries:target) .client-tabs,body:has(#membership:target) .client-tabs,body:has(#company-settings:target) .client-tabs{display:flex}}
+body:has(#customers:target) .sidebar a[href="#customers"],body:has(#customer:target) .sidebar a[href="#customers"],body:has(#customer-b:target) .sidebar a[href="#customers"],body:has(#customer-c:target) .sidebar a[href="#customers"],body:has(#customer-d:target) .sidebar a[href="#customers"],body:has(#review-documents:target) .sidebar a[href="#customers"]{background:#007aff;color:white}
+body:has(#customers:target) .sidebar a[href="#customers"] svg,body:has(#customer:target) .sidebar a[href="#customers"] svg,body:has(#customer-b:target) .sidebar a[href="#customers"] svg,body:has(#customer-c:target) .sidebar a[href="#customers"] svg,body:has(#customer-d:target) .sidebar a[href="#customers"] svg,body:has(#review-documents:target) .sidebar a[href="#customers"] svg{color:white}
+body:has(#cases:target) .sidebar a[href="#cases"],body:has(#case-a:target) .sidebar a[href="#cases"],body:has(#case-b:target) .sidebar a[href="#cases"],body:has(#case-c:target) .sidebar a[href="#cases"],body:has(#case-d:target) .sidebar a[href="#cases"]{background:#007aff;color:white}
+body:has(#cases:target) .sidebar a[href="#cases"] svg,body:has(#case-a:target) .sidebar a[href="#cases"] svg,body:has(#case-b:target) .sidebar a[href="#cases"] svg,body:has(#case-c:target) .sidebar a[href="#cases"] svg,body:has(#case-d:target) .sidebar a[href="#cases"] svg{color:white}
+body:has(#sales:target) .sidebar a[href="#sales"],body:has(#sale-e:target) .sidebar a[href="#sales"],body:has(#sale-f:target) .sidebar a[href="#sales"],body:has(#sale-new:target) .sidebar a[href="#sales"],body:has(#prospects:target) .sidebar a[href="#sales"],body:has(#followup:target) .sidebar a[href="#sales"]{background:#007aff;color:white}
+body:has(#sales:target) .sidebar a[href="#sales"] svg,body:has(#sale-e:target) .sidebar a[href="#sales"] svg,body:has(#sale-f:target) .sidebar a[href="#sales"] svg,body:has(#sale-new:target) .sidebar a[href="#sales"] svg,body:has(#prospects:target) .sidebar a[href="#sales"] svg,body:has(#followup:target) .sidebar a[href="#sales"] svg{color:white}
+body:has(#billing:target) .sidebar a[href="#billing"],body:has(#invoice-a:target) .sidebar a[href="#billing"],body:has(#invoice-b:target) .sidebar a[href="#billing"],body:has(#invoice-c:target) .sidebar a[href="#billing"]{background:#007aff;color:white}
+body:has(#billing:target) .sidebar a[href="#billing"] svg,body:has(#invoice-a:target) .sidebar a[href="#billing"] svg,body:has(#invoice-b:target) .sidebar a[href="#billing"] svg,body:has(#invoice-c:target) .sidebar a[href="#billing"] svg{color:white}
+body:has(#contacts:target) .sidebar a[href="#contacts"],body:has(#contact-a:target) .sidebar a[href="#contacts"]{background:#007aff;color:white}
+body:has(#contacts:target) .sidebar a[href="#contacts"] svg,body:has(#contact-a:target) .sidebar a[href="#contacts"] svg{color:white}
+body:has(#staff:target) .sidebar a[href="#staff"],body:has(#handoff:target) .sidebar a[href="#staff"]{background:#007aff;color:white}
+body:has(#staff:target) .sidebar a[href="#staff"] svg,body:has(#handoff:target) .sidebar a[href="#staff"] svg{color:white}
+body:has(#service-list:target) .sidebar a[href="#service-list"],body:has(#service:target) .sidebar a[href="#service-list"],body:has(#service-yearend:target) .sidebar a[href="#service-list"],body:has(#service-filings:target) .sidebar a[href="#service-list"],body:has(#service-interim:target) .sidebar a[href="#service-list"],body:has(#service-withholding:target) .sidebar a[href="#service-list"],body:has(#service-new:target) .sidebar a[href="#service-list"]{background:#007aff;color:white}
+body:has(#service-list:target) .sidebar a[href="#service-list"] svg,body:has(#service:target) .sidebar a[href="#service-list"] svg,body:has(#service-yearend:target) .sidebar a[href="#service-list"] svg,body:has(#service-filings:target) .sidebar a[href="#service-list"] svg,body:has(#service-interim:target) .sidebar a[href="#service-list"] svg,body:has(#service-withholding:target) .sidebar a[href="#service-list"] svg,body:has(#service-new:target) .sidebar a[href="#service-list"] svg{color:white}
+body:has(#client-home:target) .sidebar a[href="#client-home"]{background:#007aff;color:white}
+body:has(#client-home:target) .sidebar a[href="#client-home"] svg{color:white}
+body:has(#requests:target) .sidebar a[href="#requests"]{background:#007aff;color:white}
+body:has(#requests:target) .sidebar a[href="#requests"] svg{color:white}
+body:has(#portal:target) .sidebar a[href="#portal"],body:has(#upload:target) .sidebar a[href="#portal"],body:has(#upload-prior:target) .sidebar a[href="#portal"],body:has(#upload-charter:target) .sidebar a[href="#portal"],body:has(#upload-registry:target) .sidebar a[href="#portal"],body:has(#portal-pending:target) .sidebar a[href="#portal"],body:has(#portal-filled:target) .sidebar a[href="#portal"]{background:#007aff;color:white}
+body:has(#portal:target) .sidebar a[href="#portal"] svg,body:has(#upload:target) .sidebar a[href="#portal"] svg,body:has(#upload-prior:target) .sidebar a[href="#portal"] svg,body:has(#upload-charter:target) .sidebar a[href="#portal"] svg,body:has(#upload-registry:target) .sidebar a[href="#portal"] svg,body:has(#portal-pending:target) .sidebar a[href="#portal"] svg,body:has(#portal-filled:target) .sidebar a[href="#portal"] svg{color:white}
+body:has(#client-cases:target) .sidebar a[href="#client-cases"],body:has(#client-case:target) .sidebar a[href="#client-cases"]{background:#007aff;color:white}
+body:has(#client-cases:target) .sidebar a[href="#client-cases"] svg,body:has(#client-case:target) .sidebar a[href="#client-cases"] svg{color:white}
+body:has(#apply:target) .sidebar a[href="#apply"],body:has(#apply-period:target) .sidebar a[href="#apply"],body:has(#apply-confirm:target) .sidebar a[href="#apply"]{background:#007aff;color:white}
+body:has(#apply:target) .sidebar a[href="#apply"] svg,body:has(#apply-period:target) .sidebar a[href="#apply"] svg,body:has(#apply-confirm:target) .sidebar a[href="#apply"] svg{color:white}
+body:has(#contracts:target) .sidebar a[href="#contracts"],body:has(#contract-detail:target) .sidebar a[href="#contracts"]{background:#007aff;color:white}
+body:has(#contracts:target) .sidebar a[href="#contracts"] svg,body:has(#contract-detail:target) .sidebar a[href="#contracts"] svg{color:white}
+body:has(#deliveries:target) .sidebar a[href="#deliveries"]{background:#007aff;color:white}
+body:has(#deliveries:target) .sidebar a[href="#deliveries"] svg{color:white}
+body:has(#membership:target) .sidebar a[href="#membership"]{background:#007aff;color:white}
+body:has(#membership:target) .sidebar a[href="#membership"] svg{color:white}
+body:has(#company-settings:target) .sidebar a[href="#company-settings"]{background:#007aff;color:white}
+body:has(#company-settings:target) .sidebar a[href="#company-settings"] svg{color:white}
+
+body:has(#apply-yearend:target) .sidebar .internal-links{display:none}body:has(#apply-yearend:target) .sidebar .client-links{display:block}body:has(#apply-yearend:target) .internal-tabs{display:none}@media(max-width:760px){body:has(#apply-yearend:target) .client-tabs{display:flex}}body:has(#apply-filings:target) .sidebar .internal-links{display:none}body:has(#apply-filings:target) .sidebar .client-links{display:block}body:has(#apply-filings:target) .internal-tabs{display:none}@media(max-width:760px){body:has(#apply-filings:target) .client-tabs{display:flex}}body:has(#apply-interim:target) .sidebar .internal-links{display:none}body:has(#apply-interim:target) .sidebar .client-links{display:block}body:has(#apply-interim:target) .internal-tabs{display:none}@media(max-width:760px){body:has(#apply-interim:target) .client-tabs{display:flex}}body:has(#apply-withholding:target) .sidebar .internal-links{display:none}body:has(#apply-withholding:target) .sidebar .client-links{display:block}body:has(#apply-withholding:target) .internal-tabs{display:none}@media(max-width:760px){body:has(#apply-withholding:target) .client-tabs{display:flex}}body:has(#confirm-yearend:target) .sidebar .internal-links{display:none}body:has(#confirm-yearend:target) .sidebar .client-links{display:block}body:has(#confirm-yearend:target) .internal-tabs{display:none}@media(max-width:760px){body:has(#confirm-yearend:target) .client-tabs{display:flex}}body:has(#confirm-filings:target) .sidebar .internal-links{display:none}body:has(#confirm-filings:target) .sidebar .client-links{display:block}body:has(#confirm-filings:target) .internal-tabs{display:none}@media(max-width:760px){body:has(#confirm-filings:target) .client-tabs{display:flex}}body:has(#confirm-interim:target) .sidebar .internal-links{display:none}body:has(#confirm-interim:target) .sidebar .client-links{display:block}body:has(#confirm-interim:target) .internal-tabs{display:none}@media(max-width:760px){body:has(#confirm-interim:target) .client-tabs{display:flex}}body:has(#confirm-withholding:target) .sidebar .internal-links{display:none}body:has(#confirm-withholding:target) .sidebar .client-links{display:block}body:has(#confirm-withholding:target) .internal-tabs{display:none}@media(max-width:760px){body:has(#confirm-withholding:target) .client-tabs{display:flex}}body:has(#application-received:target) .sidebar .internal-links{display:none}body:has(#application-received:target) .sidebar .client-links{display:block}body:has(#application-received:target) .internal-tabs{display:none}@media(max-width:760px){body:has(#application-received:target) .client-tabs{display:flex}}
+.title-row{min-width:0}.title-row h1{overflow-wrap:anywhere}.page-head>div{min-width:0}.record-row .badge{max-width:100%}.record-text{overflow-wrap:anywhere}
+
+.client-top-links,.client-profile{display:none}
+body:has(#client-home:target) .internal-top-links,body:has(#client-home:target) .internal-profile{display:none}
+body:has(#client-home:target) .client-top-links{display:flex}
+body:has(#client-home:target) .client-profile{display:grid}
+body:has(#requests:target) .internal-top-links,body:has(#requests:target) .internal-profile{display:none}
+body:has(#requests:target) .client-top-links{display:flex}
+body:has(#requests:target) .client-profile{display:grid}
+body:has(#portal:target) .internal-top-links,body:has(#portal:target) .internal-profile{display:none}
+body:has(#portal:target) .client-top-links{display:flex}
+body:has(#portal:target) .client-profile{display:grid}
+body:has(#upload:target) .internal-top-links,body:has(#upload:target) .internal-profile{display:none}
+body:has(#upload:target) .client-top-links{display:flex}
+body:has(#upload:target) .client-profile{display:grid}
+body:has(#upload-prior:target) .internal-top-links,body:has(#upload-prior:target) .internal-profile{display:none}
+body:has(#upload-prior:target) .client-top-links{display:flex}
+body:has(#upload-prior:target) .client-profile{display:grid}
+body:has(#upload-charter:target) .internal-top-links,body:has(#upload-charter:target) .internal-profile{display:none}
+body:has(#upload-charter:target) .client-top-links{display:flex}
+body:has(#upload-charter:target) .client-profile{display:grid}
+body:has(#upload-registry:target) .internal-top-links,body:has(#upload-registry:target) .internal-profile{display:none}
+body:has(#upload-registry:target) .client-top-links{display:flex}
+body:has(#upload-registry:target) .client-profile{display:grid}
+body:has(#portal-pending:target) .internal-top-links,body:has(#portal-pending:target) .internal-profile{display:none}
+body:has(#portal-pending:target) .client-top-links{display:flex}
+body:has(#portal-pending:target) .client-profile{display:grid}
+body:has(#portal-filled:target) .internal-top-links,body:has(#portal-filled:target) .internal-profile{display:none}
+body:has(#portal-filled:target) .client-top-links{display:flex}
+body:has(#portal-filled:target) .client-profile{display:grid}
+body:has(#client-cases:target) .internal-top-links,body:has(#client-cases:target) .internal-profile{display:none}
+body:has(#client-cases:target) .client-top-links{display:flex}
+body:has(#client-cases:target) .client-profile{display:grid}
+body:has(#client-case:target) .internal-top-links,body:has(#client-case:target) .internal-profile{display:none}
+body:has(#client-case:target) .client-top-links{display:flex}
+body:has(#client-case:target) .client-profile{display:grid}
+body:has(#apply:target) .internal-top-links,body:has(#apply:target) .internal-profile{display:none}
+body:has(#apply:target) .client-top-links{display:flex}
+body:has(#apply:target) .client-profile{display:grid}
+body:has(#apply-period:target) .internal-top-links,body:has(#apply-period:target) .internal-profile{display:none}
+body:has(#apply-period:target) .client-top-links{display:flex}
+body:has(#apply-period:target) .client-profile{display:grid}
+body:has(#apply-confirm:target) .internal-top-links,body:has(#apply-confirm:target) .internal-profile{display:none}
+body:has(#apply-confirm:target) .client-top-links{display:flex}
+body:has(#apply-confirm:target) .client-profile{display:grid}
+body:has(#apply-yearend:target) .internal-top-links,body:has(#apply-yearend:target) .internal-profile{display:none}
+body:has(#apply-yearend:target) .client-top-links{display:flex}
+body:has(#apply-yearend:target) .client-profile{display:grid}
+body:has(#apply-filings:target) .internal-top-links,body:has(#apply-filings:target) .internal-profile{display:none}
+body:has(#apply-filings:target) .client-top-links{display:flex}
+body:has(#apply-filings:target) .client-profile{display:grid}
+body:has(#apply-interim:target) .internal-top-links,body:has(#apply-interim:target) .internal-profile{display:none}
+body:has(#apply-interim:target) .client-top-links{display:flex}
+body:has(#apply-interim:target) .client-profile{display:grid}
+body:has(#apply-withholding:target) .internal-top-links,body:has(#apply-withholding:target) .internal-profile{display:none}
+body:has(#apply-withholding:target) .client-top-links{display:flex}
+body:has(#apply-withholding:target) .client-profile{display:grid}
+body:has(#confirm-yearend:target) .internal-top-links,body:has(#confirm-yearend:target) .internal-profile{display:none}
+body:has(#confirm-yearend:target) .client-top-links{display:flex}
+body:has(#confirm-yearend:target) .client-profile{display:grid}
+body:has(#confirm-filings:target) .internal-top-links,body:has(#confirm-filings:target) .internal-profile{display:none}
+body:has(#confirm-filings:target) .client-top-links{display:flex}
+body:has(#confirm-filings:target) .client-profile{display:grid}
+body:has(#confirm-interim:target) .internal-top-links,body:has(#confirm-interim:target) .internal-profile{display:none}
+body:has(#confirm-interim:target) .client-top-links{display:flex}
+body:has(#confirm-interim:target) .client-profile{display:grid}
+body:has(#confirm-withholding:target) .internal-top-links,body:has(#confirm-withholding:target) .internal-profile{display:none}
+body:has(#confirm-withholding:target) .client-top-links{display:flex}
+body:has(#confirm-withholding:target) .client-profile{display:grid}
+body:has(#application-received:target) .internal-top-links,body:has(#application-received:target) .internal-profile{display:none}
+body:has(#application-received:target) .client-top-links{display:flex}
+body:has(#application-received:target) .client-profile{display:grid}
+body:has(#contracts:target) .internal-top-links,body:has(#contracts:target) .internal-profile{display:none}
+body:has(#contracts:target) .client-top-links{display:flex}
+body:has(#contracts:target) .client-profile{display:grid}
+body:has(#contract-detail:target) .internal-top-links,body:has(#contract-detail:target) .internal-profile{display:none}
+body:has(#contract-detail:target) .client-top-links{display:flex}
+body:has(#contract-detail:target) .client-profile{display:grid}
+body:has(#deliveries:target) .internal-top-links,body:has(#deliveries:target) .internal-profile{display:none}
+body:has(#deliveries:target) .client-top-links{display:flex}
+body:has(#deliveries:target) .client-profile{display:grid}
+body:has(#membership:target) .internal-top-links,body:has(#membership:target) .internal-profile{display:none}
+body:has(#membership:target) .client-top-links{display:flex}
+body:has(#membership:target) .client-profile{display:grid}
+body:has(#company-settings:target) .internal-top-links,body:has(#company-settings:target) .internal-profile{display:none}
+body:has(#company-settings:target) .client-top-links{display:flex}
+body:has(#company-settings:target) .client-profile{display:grid}
+@media(max-width:760px){body:has(#client-home:target) .client-profile,body:has(#requests:target) .client-profile,body:has(#portal:target) .client-profile,body:has(#upload:target) .client-profile,body:has(#upload-prior:target) .client-profile,body:has(#upload-charter:target) .client-profile,body:has(#upload-registry:target) .client-profile,body:has(#portal-pending:target) .client-profile,body:has(#portal-filled:target) .client-profile,body:has(#client-cases:target) .client-profile,body:has(#client-case:target) .client-profile,body:has(#apply:target) .client-profile,body:has(#apply-period:target) .client-profile,body:has(#apply-confirm:target) .client-profile,body:has(#apply-yearend:target) .client-profile,body:has(#apply-filings:target) .client-profile,body:has(#apply-interim:target) .client-profile,body:has(#apply-withholding:target) .client-profile,body:has(#confirm-yearend:target) .client-profile,body:has(#confirm-filings:target) .client-profile,body:has(#confirm-interim:target) .client-profile,body:has(#confirm-withholding:target) .client-profile,body:has(#application-received:target) .client-profile,body:has(#contracts:target) .client-profile,body:has(#contract-detail:target) .client-profile,body:has(#deliveries:target) .client-profile,body:has(#membership:target) .client-profile,body:has(#company-settings:target) .client-profile{display:none}}
+
+.badge.orange{background:#fff0da;color:#8b5300}
 </style>
 </head>
 <body>
 <aside class="sidebar">
 <div class="brand"><span class="brand-icon">S</span><span>SBxDX</span></div>
-<nav>
-<small>
-     確認入口
-    </small>
-<a href="#overview"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M3 10 10 4l7 6v8h-5v-5H8v5H3z"></path></svg>
-     ホーム
-    </a>
-<small>
-     日々の業務
-    </small>
-<a href="#tasks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="m4 10 4 4 8-9"></path></svg>
-     タスクを選ぶ
-    </a>
-<a href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M3 4h14v10H9l-4 3v-3H3z"></path></svg>
-     顧客・共有履歴
-    </a>
-<a href="#sales"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M3 17V9h4v8zm5 0V5h4v12zm5 0V2h4v15z"></path></svg>
-     営業・受注
-    </a>
-<a href="#billing"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M4 2h12v16l-3-2-3 2-3-2-3 2zM7 6h6M7 10h6"></path></svg>
-     請求・入金
-    </a>
-<a href="#staff"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8-1a2 2 0 1 0 0-4m-12 13v-2c0-5 8-5 8 0v2zm11 0h4v-2c0-2-1-3-3-3"></path></svg>
-     担当・引継ぎ
-    </a>
-<small>
-     業務の設定
-    </small>
-<a href="#masters"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M3 3h5v5H3zm9 0h5v5h-5zM3 12h5v5H3zm9 0h5v5h-5z"></path></svg>
-     業務マスター
-    </a>
-<a href="#definition"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M5 2h8l3 3v13H5zM8 8h5M8 11h5M8 14h3"></path></svg>
-     業務定義・変更
-    </a>
-<small>
-     顧客画面
-    </small>
-<a href="#portal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M10 13V2m-4 4 4-4 4 4M3 11v6h14v-6"></path></svg>
-     顧客ポータル
-    </a>
-</nav>
+<nav><div class="internal-links"><a href="#overview"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m3 10 9-8 9 8v11h-6v-7H9v7H3z"></path></svg><span>ホーム</span></a><a href="#tasks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg><span>タスク</span></a><a href="#customers"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg><span>顧客</span></a><a href="#cases"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg><span>受注サービス</span></a><a href="#sales"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 3v18h18M7 16v-5M12 16V7M17 16v-8"></path></svg><span>営業・受注</span></a><a href="#billing"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="3" width="18" x="3" y="3"></rect><path d="m8 7 4 5 4-5M12 12v6M8 12h8M8 15h8"></path></svg><span>請求・入金</span></a><a href="#contacts"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"></path></svg><span>連絡</span></a><a href="#staff"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"></path></svg><span>メンバー</span></a><a href="#masters"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" fill="white" r="2"></circle><circle cx="15" cy="12" fill="white" r="2"></circle><circle cx="8" cy="18" fill="white" r="2"></circle></svg><span>業務マスター</span></a><a href="#client-home"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v6h16v-6"></path></svg><span>ポータル</span></a></div><div class="client-links"><a href="#client-home"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m3 10 9-8 9 8v11h-6v-7H9v7H3z"></path></svg><span>ホーム</span></a><a href="#requests"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg><span>対応すること</span></a><a href="#portal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v6h16v-6"></path></svg><span>書類・情報</span></a><a href="#client-cases"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg><span>サービス</span></a><a href="#apply"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg><span>申し込む</span></a><a href="#contracts"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg><span>申込・契約</span></a><a href="#deliveries"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg><span>納品物</span></a><a href="#membership"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"></path></svg><span>会員情報</span></a><a href="#company-settings"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" fill="white" r="2"></circle><circle cx="15" cy="12" fill="white" r="2"></circle><circle cx="8" cy="18" fill="white" r="2"></circle></svg><span>会社・利用者</span></a></div></nav>
 </aside>
 <div class="main">
-<div class="topbar"><a class="back-home" href="#overview"><span aria-hidden="true">‹</span> ワークスペース</a>
-<div class="roles">
-<a href="#masters">
-      管理者
-     </a>
-<a href="#tasks">
-      パート
-     </a>
-<a href="#portal">
-      クライアント
-     </a>
-</div>
-<a aria-label="担当・引継ぎ" class="profile" href="#staff">田</a></div>
+<div class="topbar"><a class="top-brand" href="#overview">SBxDX</a><nav class="top-links internal-top-links"><a href="#tasks">タスク</a><a href="#customers">顧客</a><a href="#masters">設定</a><a href="#client-home">ポータル</a></nav><nav class="top-links client-top-links"><a href="#requests">対応</a><a href="#portal">提出</a><a href="#client-cases">サービス</a></nav><a aria-label="メンバー" class="profile internal-profile" href="#staff">田</a><a aria-label="会社・利用者" class="profile client-profile" href="#company-settings">田</a></div>
 <main class="content">
-<section class="screen" id="overview">
-<header class="page-head">
-<div>
-<div class="eyebrow">
-        ワークスペース
-       </div>
-<div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m3 10 9-8 9 8v11h-6v-7H9v7H3z"></path></svg></span><h1>
-        ホーム
-       </h1></div>
-</div>
-<div class="actions">
-</div>
-</header>
-<div class="two">
-<section class="panel">
-<h2><span class="section-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"></path></svg></span>
-        管理者
-       </h2>
-<div class="actions">
-<a class="button primary" href="#masters"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
-         業務マスター
-        </a>
-<a class="button" href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"></path><path d="M8 8h8M8 12h5"></path></svg>
-         顧客・共有履歴
-        </a>
-<a class="button" href="#sales"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m10 14 4-4M8 16l-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2 1 2-2a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0" transform="translate(1 -1)"></path></svg>
-         営業・受注
-        </a>
-</div>
-</section>
-<section class="panel">
-<h2><span class="section-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"></path></svg></span>
-        パート
-       </h2>
-<div class="actions">
-<a class="button primary" href="#tasks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
-         タスクを選ぶ
-        </a>
-<a class="button" href="#task"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg>
-         自分の作業
-        </a>
-</div>
-</section>
-<section class="panel">
-<h2><span class="section-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"></path></svg></span>
-        クライアント
-       </h2>
-<a class="button primary" href="#portal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m10 14 4-4M8 16l-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2 1 2-2a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0" transform="translate(1 -1)"></path></svg>
-        顧客ポータル
-       </a>
-</section>
-</div>
-<div class="settings-list"><a href="#sales"><strong>営業・受注</strong><span class="chevron">›</span></a><a href="#billing"><strong>請求・入金</strong><span class="chevron">›</span></a><a href="#staff"><strong>担当・引継ぎ</strong><span class="chevron">›</span></a><a href="#definition"><strong>業務定義・変更</strong><span class="chevron">›</span></a></div></section>
+<section class="screen" id="overview"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m3 10 9-8 9 8v11h-6v-7H9v7H3z"></path></svg></span><h1>ホーム</h1></div></div><div class="actions"><a class="button" href="#client-home"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v6h16v-6"></path></svg>ポータル</a></div></header><div class="home-metrics">
+<a href="#tasks-ready"><span class="metric-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg></span><span>着手可</span><strong>2<small>件</small></strong></a>
+<a href="#task"><span class="metric-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><span>作業中</span><strong>1<small>件</small></strong></a>
+<a href="#customer"><span class="metric-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12"></path></svg></span><span>顧客対応待ち</span><strong>1<small>件</small></strong></a>
+<a href="#billing"><span class="metric-icon green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="3" width="18" x="3" y="3"></rect><path d="m8 7 4 5 4-5M12 12v6M8 12h8M8 15h8"></path></svg></span><span>入金確認</span><strong>1<small>件</small></strong></a></div><div class="two"><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 11h18M8 15h2"></path></svg></span>納期が近い作業</h2><div class="record-list"><a class="record-row" href="#task-return"><span class="record-icon red"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><span class="record-text"><strong>開始残高登録</strong><span>A商事</span></span><span class="badge red">残り1日</span><span class="chevron">›</span></a><a class="record-row" href="#task-ready"><span class="record-icon red"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><span class="record-text"><strong>電子申告へ登録（e-Tax）</strong><span>Bフーズ</span></span><span class="badge red">残り1日</span><span class="chevron">›</span></a><a class="record-row" href="#task"><span class="record-icon amber"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><span class="record-text"><strong>OMSのCDB登録</strong><span>D物産・田中美咲</span></span><span class="badge amber">残り3日</span><span class="chevron">›</span></a></div></section><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"></path></svg></span>対応待ち</h2><div class="record-list"><a class="record-row" href="#customer"><span class="record-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12"></path></svg></span><span class="record-text"><strong>申告書の再提出</strong><span>A商事</span></span><span class="badge orange">顧客待ち</span><span class="chevron">›</span></a><a class="record-row" href="#customer"><span class="record-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"></path></svg></span><span class="record-text"><strong>届出状況の確認</strong><span>A商事</span></span><span class="badge purple">未対応</span><span class="chevron">›</span></a><a class="record-row" href="#invoice-b"><span class="record-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M9 15l6-6M8 16l-2 2a4 4 0 0 1-5-6l5-5a4 4 0 0 1 5 0M16 8l2-2a4 4 0 0 1 5 6l-5 5a4 4 0 0 1-5 0"></path></svg></span><span class="record-text"><strong>入金後の連携</strong><span>Bフーズ</span></span><span class="badge blue">確認待ち</span><span class="chevron">›</span></a></div></section></div><div class="record-list"><a class="record-row" href="#sales"><span class="record-icon gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 3v18h18M7 16v-5M12 16V7M17 16v-8"></path></svg></span><span class="record-text"><strong>営業・受注</strong><span></span></span><span class="chevron">›</span></a><a class="record-row" href="#billing"><span class="record-icon gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="3" width="18" x="3" y="3"></rect><path d="m8 7 4 5 4-5M12 12v6M8 12h8M8 15h8"></path></svg></span><span class="record-text"><strong>請求・入金</strong><span></span></span><span class="chevron">›</span></a><a class="record-row" href="#cases"><span class="record-icon gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><span class="record-text"><strong>受注サービス</strong><span></span></span><span class="chevron">›</span></a><a class="record-row" href="#staff"><span class="record-icon gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"></path></svg></span><span class="record-text"><strong>メンバー</strong><span></span></span><span class="chevron">›</span></a><a class="record-row" href="#contacts"><span class="record-icon gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"></path></svg></span><span class="record-text"><strong>連絡</strong><span></span></span><span class="chevron">›</span></a></div></section>
 <section class="screen" id="masters">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        管理者 / マスター
-       </div>
 <div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" fill="white" r="2"></circle><circle cx="15" cy="12" fill="white" r="2"></circle><circle cx="8" cy="18" fill="white" r="2"></circle></svg></span><h1>
         業務マスター
        </h1></div>
@@ -470,7 +510,7 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 </div>
 </header>
 <div class="settings-list">
-<a href="#service"><span class="setting-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><strong>サービス</strong><span class="row-count">決算</span><span class="chevron">›</span></a>
+<a href="#service-list"><span class="setting-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><strong>サービス</strong><span class="row-count">決算</span><span class="chevron">›</span></a>
 <a href="#documents"><span class="setting-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"></path></svg></span><strong>必要書類・情報</strong><span class="chevron">›</span></a>
 <a href="#work-master"><span class="setting-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><strong>作業</strong><span class="chevron">›</span></a>
 </div>
@@ -481,9 +521,6 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="empty">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        管理者 / 初回設定
-       </div>
 <div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></span><h1>
         新規登録
        </h1></div>
@@ -497,9 +534,7 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
         サービス
        </h2>
 <div class="empty">
-<strong>
-         登録はまだありません
-        </strong>
+<strong>未登録</strong>
 <a class="button primary" href="#service"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
          サービスを追加
         </a>
@@ -510,9 +545,7 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
         必要書類・情報
        </h2>
 <div class="empty">
-<strong>
-         登録はまだありません
-        </strong>
+<strong>未登録</strong>
 <a class="button primary" href="#document-edit"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
          書類・情報を追加
         </a>
@@ -523,9 +556,7 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
         作業
        </h2>
 <div class="empty">
-<strong>
-         登録はまだありません
-        </strong>
+<strong>未登録</strong>
 <a class="button primary" href="#work-edit"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
          作業を追加
         </a>
@@ -535,7 +566,7 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 </section>
 <section class="screen service-canvas-screen" id="service">
 <header class="page-head"><div><div class="eyebrow">サービス設定</div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><h1>決算</h1><span class="board-version">第2版</span></div></div><div class="actions"><a class="button" href="#changes">変更の反映</a><a class="button primary" href="#definition">保存</a></div></header>
-<div class="service-board"><input class="board-choice" id="board-base" name="board-node" type="radio"/><input class="board-choice" id="board-etax" name="board-node" type="radio"/><input class="board-choice" id="board-eltax" name="board-node" type="radio"/><input class="board-choice" id="board-returns" name="board-node" type="radio"/><input class="board-choice" id="board-filings" name="board-node" type="radio"/><input class="board-choice" id="board-software" name="board-node" type="radio"/><input checked="" class="board-choice" id="board-n1" name="board-node" type="radio"/><input class="board-choice" id="board-n2" name="board-node" type="radio"/><input class="board-choice" id="board-n3" name="board-node" type="radio"/><input class="board-choice" id="board-n6" name="board-node" type="radio"/><input class="board-choice" id="board-n7" name="board-node" type="radio"/><input class="board-choice" id="board-n4" name="board-node" type="radio"/><input class="board-choice" id="board-n5" name="board-node" type="radio"/><input class="board-choice" id="board-n8" name="board-node" type="radio"/><div class="board-toolbar"><div class="board-segments"><span class="selected">構成</span><a href="#definition">定義一覧</a></div><div class="board-tools"><a href="#document-edit"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>資料・情報</a><a href="#work-edit"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>作業</a></div><div class="wire-legend"><i></i>入力条件<i class="work-line"></i>前工程</div></div>
+<div class="service-board"><input class="board-choice" id="board-base" name="board-node" type="radio"/><input class="board-choice" id="board-etax" name="board-node" type="radio"/><input class="board-choice" id="board-eltax" name="board-node" type="radio"/><input class="board-choice" id="board-returns" name="board-node" type="radio"/><input class="board-choice" id="board-filings" name="board-node" type="radio"/><input class="board-choice" id="board-software" name="board-node" type="radio"/><input checked="" class="board-choice" id="board-n1" name="board-node" type="radio"/><input class="board-choice" id="board-n2" name="board-node" type="radio"/><input class="board-choice" id="board-n3" name="board-node" type="radio"/><input class="board-choice" id="board-n6" name="board-node" type="radio"/><input class="board-choice" id="board-n7" name="board-node" type="radio"/><input class="board-choice" id="board-n4" name="board-node" type="radio"/><input class="board-choice" id="board-n5" name="board-node" type="radio"/><input class="board-choice" id="board-n8" name="board-node" type="radio"/><div class="board-toolbar"><div class="board-segments"><span class="selected">構成</span><a href="#definition">定義一覧</a></div><details class="board-picker"><summary><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>作業</summary><div class="picker-content"><strong>作業</strong><div class="pick-options"><label class="pick-option"><input checked="" type="checkbox"/><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg><span>OMSのCDB登録</span></label><label class="pick-option"><input checked="" type="checkbox"/><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg><span>電子申告へ登録（e-Tax）</span></label><label class="pick-option"><input checked="" type="checkbox"/><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg><span>電子申告へ登録（eLTAX）</span></label><label class="pick-option"><input checked="" type="checkbox"/><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg><span>開始残高登録</span></label><label class="pick-option"><input checked="" type="checkbox"/><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg><span>会計ソフト設定</span></label><label class="pick-option"><input checked="" type="checkbox"/><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg><span>e-Tax開始届の提出</span></label><label class="pick-option"><input checked="" type="checkbox"/><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg><span>eLTAX開始届の提出</span></label><label class="pick-option"><input checked="" type="checkbox"/><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg><span>不足する届出の確認・提出</span></label></div><a class="button" href="#service-work-edit"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>新規登録</a></div></details><details class="board-picker"><summary><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>資料・情報</summary><div class="picker-content"><strong>資料・情報</strong><div class="pick-options"><label class="pick-option"><input checked="" type="checkbox"/><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg><span>定款</span></label><label class="pick-option"><input checked="" type="checkbox"/><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg><span>謄本</span></label><label class="pick-option"><input checked="" type="checkbox"/><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg><span>e-Tax情報</span></label><label class="pick-option"><input checked="" type="checkbox"/><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg><span>eLTAX情報</span></label><label class="pick-option"><input checked="" type="checkbox"/><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg><span>前期申告書</span></label><label class="pick-option"><input checked="" type="checkbox"/><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg><span>前々期申告書</span></label><label class="pick-option"><input checked="" type="checkbox"/><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg><span>届出状況</span></label><label class="pick-option"><input checked="" type="checkbox"/><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg><span>会計ソフトの有無</span></label></div><a class="button" href="#service-document-edit"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>新規登録</a></div></details><div class="wire-legend"><i></i>入力条件<i class="work-line"></i>前工程</div></div>
 <div class="board-layout"><div class="board-scroll"><div class="board-lanes"><span>資料・情報</span><span>作業</span><span>次の作業</span></div><div class="board-surface"><svg aria-label="資料・情報と作業の依存関係" class="board-wires" viewbox="0 0 988 1108"><defs><marker id="board-arrow" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4"><path d="M1 1 6 4 1 7" fill="none" stroke="context-stroke" stroke-width="1.4"></path></marker></defs><path class="board-edge edge-base edge-n1" d="M282 138 C320 138 324 138 362 138" marker-end="url(#board-arrow)"><title>確認完了</title></path><path class="board-edge edge-n1 edge-n2" d="M622 121 C663 121 662 78 702 78" marker-end="url(#board-arrow)"><title>前工程完了</title></path><path class="board-edge edge-n1 edge-n3" d="M622 153 C658 153 665 246 702 246" marker-end="url(#board-arrow)"><title>前工程完了</title></path><path class="board-edge edge-etax edge-n2" d="M282 290 C316 290 321 8 650 8 C680 8 680 92 702 92" marker-end="url(#board-arrow)"><title>取得済・情報確認完了</title></path><path class="board-edge edge-eltax edge-n3" d="M282 460 C316 460 323 170 654 170 C680 170 678 260 702 260" marker-end="url(#board-arrow)"><title>取得済・情報確認完了</title></path><path class="board-edge edge-etax edge-n6" d="M282 328 C321 328 322 360 362 360" marker-end="url(#board-arrow)"><title>未取得</title></path><path class="board-edge edge-eltax edge-n7" d="M282 490 C305 490 316 566 648 566 C685 566 675 482 702 482" marker-end="url(#board-arrow)"><title>未取得</title></path><path class="board-edge edge-returns edge-n4" d="M282 640 C320 640 324 650 362 650" marker-end="url(#board-arrow)"><title>確認完了</title></path><path class="board-edge edge-returns edge-n5" d="M282 674 C315 674 324 736 658 736 C682 736 677 650 702 650" marker-end="url(#board-arrow)"><title>確認完了</title></path><path class="board-edge edge-filings edge-n8" d="M282 818 C320 818 324 818 362 818" marker-end="url(#board-arrow)"><title>未提出・不明</title></path><path class="board-edge edge-software edge-n5" d="M282 986 C310 986 320 1080 656 1080 C690 1080 680 680 702 680" marker-end="url(#board-arrow)"><title>ソフトなし</title></path></svg><label class="board-node input" data-node="base" for="board-base" style="left:22px;top:82px">
 <span class="port in"></span><span class="port out"></span>
 <span class="node-top"><span class="node-symbol"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><span class="node-category">資料</span><span aria-hidden="true" class="drag-grip">⠿</span></span>
@@ -597,9 +628,6 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="documents">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        管理者 / 必要書類・情報
-       </div>
 <div class="title-row"><span class="page-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><h1>
         必要書類・情報
        </h1></div>
@@ -720,9 +748,6 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="document-edit">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        管理者 / 書類・情報の追加
-       </div>
 <div class="title-row"><span class="page-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><h1>
         書類・情報を登録
        </h1></div>
@@ -797,9 +822,6 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="work-master">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        管理者 / 作業マスター
-       </div>
 <div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><h1>
         作業と着手条件
        </h1></div>
@@ -874,9 +896,7 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg></span>
           会計ソフト設定・期首残高登録
          </td>
-<td>
-          オプション
-         </td>
+<td>サービスで設定</td>
 <td>
           申告書の確認完了＋ソフトなし
          </td>
@@ -921,9 +941,6 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="work-edit">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        管理者 / 作業設定
-       </div>
 <div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><h1>
         作業を登録
        </h1></div>
@@ -942,20 +959,6 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <label class="field">
         作業名
         <input type="text" value="電子申告開始届の提出（e-Tax）"/>
-</label>
-<label class="field">
-        区分
-        <select>
-<option>
-          レギュラー
-         </option>
-<option>
-          オプション
-         </option>
-<option>
-          イレギュラー
-         </option>
-</select>
 </label>
 </div>
 <label class="field">
@@ -1062,9 +1065,6 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="definition">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        管理者 / 業務定義
-       </div>
 <div class="title-row"><span class="page-icon teal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="6" rx="1" width="6" x="3" y="3"></rect><rect height="6" rx="1" width="6" x="15" y="15"></rect><path d="M9 6h9v9m-4-4 4 4 4-4"></path></svg></span><h1>
         現在の業務定義
        </h1></div>
@@ -1085,9 +1085,6 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <th>
           必要書類・情報
          </th>
-<th>
-          その他の条件
-         </th>
 </tr>
 </thead>
 <tbody>
@@ -1098,9 +1095,6 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <td>
           定款＋謄本の確認完了
          </td>
-<td>
-          作成時点の定義を案件に保持
-         </td>
 </tr>
 <tr>
 <td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg></span>
@@ -1108,9 +1102,6 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
          </td>
 <td>
           e-Tax情報の確認完了＋CDB登録完了
-         </td>
-<td>
-          作成時点の定義を案件に保持
          </td>
 </tr>
 <tr>
@@ -1120,9 +1111,6 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <td>
           eLTAX情報の確認完了＋CDB登録完了
          </td>
-<td>
-          作成時点の定義を案件に保持
-         </td>
 </tr>
 <tr>
 <td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg></span>
@@ -1130,9 +1118,6 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
          </td>
 <td>
           前期2期分の申告書の確認完了
-         </td>
-<td>
-          作成時点の定義を案件に保持
          </td>
 </tr>
 </tbody>
@@ -1142,9 +1127,6 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="changes">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        管理者 / 定義の変更
-       </div>
 <div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg></span><h1>
         進行中案件への反映
        </h1></div>
@@ -1208,9 +1190,6 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="tasks">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        パート / 田中美咲
-       </div>
 <div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><h1>
         タスクを選ぶ
        </h1></div>
@@ -1346,9 +1325,6 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="tasks-ready">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        パート / 田中美咲
-       </div>
 <div class="title-row"><span class="page-icon green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg></span><h1>
         着手できるタスク
        </h1></div>
@@ -1401,9 +1377,7 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="task-ready">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        パート / 未確保 / Bフーズ
-       </div>
+<div class="eyebrow">Bフーズ</div>
 <div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M8 21h8M12 17v4"></path></svg></span><h1>
         電子申告へ登録（e-Tax）
        </h1></div>
@@ -1452,9 +1426,7 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="task">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        パート / 田中美咲 / D物産
-       </div>
+<div class="eyebrow">D物産</div>
 <div class="title-row"><span class="page-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M8 21h8M12 17v4"></path></svg></span><h1>
         OMSのCDB登録
        </h1></div>
@@ -1526,7 +1498,7 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
            未指定
           </option>
 <option>
-           管理者
+           運営担当
           </option>
 <option>
            田中美咲
@@ -1553,9 +1525,6 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="task-done">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        パート / 完了状態
-       </div>
 <div class="title-row"><span class="page-icon green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg></span><h1>
         作業完了
        </h1></div>
@@ -1584,9 +1553,7 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="return-compose">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        パート / 気づきの共有 / D物産 / 定款
-       </div>
+<div class="eyebrow">D物産 / 定款</div>
 <div class="title-row"><span class="page-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12"></path></svg></span><h1>
         顧客へ再提出を依頼
        </h1></div>
@@ -1610,9 +1577,7 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="task-return">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        パート / 差し戻し状態 / A商事
-       </div>
+<div class="eyebrow">A商事</div>
 <div class="title-row"><span class="page-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12"></path></svg></span><h1>
         開始残高登録
        </h1></div>
@@ -1644,9 +1609,6 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="customer">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        社内 / A商事
-       </div>
 <div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span><h1>
         A商事
        </h1></div>
@@ -1725,7 +1687,7 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <p>
         提出状況の回答を受けて、必要な作業を判断します。
        </p>
-<div class="meta"><span class="relation-tag">社内共有</span><span class="relation-tag">届出状況</span><span class="relation-tag">管理者確認待ち</span></div>
+<div class="meta"><span class="relation-tag">社内共有</span><span class="relation-tag">届出状況</span><span class="relation-tag">運営の確認待ち</span></div>
 </article>
 </section>
 <section class="panel">
@@ -1793,9 +1755,6 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="customer-d">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        社内 / D物産
-       </div>
 <div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span><h1>
         D物産の共有・対応履歴
        </h1></div>
@@ -1848,9 +1807,6 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="case-work">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        管理者 / A商事
-       </div>
 <div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></span><h1>
         案件に作業を追加
        </h1></div>
@@ -1913,9 +1869,6 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="review-documents">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        社内 / 資料の確認
-       </div>
 <div class="title-row"><span class="page-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><h1>
         A商事の資料・情報
        </h1></div>
@@ -1955,7 +1908,7 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <a class="button" href="#tasks-ready"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
          確認完了
         </a>
-<a class="button" href="#return-compose"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"></path><path d="M8 8h8M8 12h5"></path></svg>
+<a class="button" href="#return-a"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"></path><path d="M8 8h8M8 12h5"></path></svg>
          不備を共有・再提出依頼
         </a>
 </div>
@@ -1965,9 +1918,7 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="portal">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        クライアント / A商事
-       </div>
+<div class="eyebrow">A商事</div>
 <div class="title-row"><span class="page-icon teal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v6h16v-6"></path></svg></span><h1>
         資料と情報の提出
        </h1></div>
@@ -2063,7 +2014,7 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
             </span>
 </td>
 <td>
-<a class="button" href="#upload"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v6h16v-6"></path></svg>
+<a class="button" href="#upload-prior"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v6h16v-6"></path></svg>
              提出
             </a>
 </td>
@@ -2124,9 +2075,7 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="upload">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        クライアント / 資料提出 / A商事 / 前期申告書
-       </div>
+<div class="eyebrow">A商事</div>
 <div class="title-row"><span class="page-icon teal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v6h16v-6"></path></svg></span><h1>
         前期の決算申告書を再提出
        </h1></div>
@@ -2158,9 +2107,7 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="portal-pending">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        クライアント / 提出後
-       </div>
+<div class="eyebrow">A商事</div>
 <div class="title-row"><span class="page-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><h1>
         提出を受け付けました
        </h1></div>
@@ -2186,9 +2133,7 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="portal-filled">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        クライアント / 情報入力後
-       </div>
+<div class="eyebrow">A商事</div>
 <div class="title-row"><span class="page-icon green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg></span><h1>
         情報を受け付けました
        </h1></div>
@@ -2211,280 +2156,14 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
       </p>
 </section>
 </section>
-<section class="screen" id="sales">
-<header class="page-head">
-<div>
-<div class="eyebrow">
-        管理者 / 営業・受注
-       </div>
-<div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 3v18h18M7 16v-5M12 16V7M17 16v-8"></path></svg></span><h1>
-        見込み客から受注まで
-       </h1></div>
-</div>
-<div class="actions">
-<a class="button" href="#billing"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m10 14 4-4M8 16l-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2 1 2-2a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0" transform="translate(1 -1)"></path></svg>
-        請求・入金
-       </a>
-</div>
-</header>
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>
-          顧客
-         </th>
-<th>
-          段階
-         </th>
-<th>
-          次の対応
-         </th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" fill="white" r="2"></circle><circle cx="15" cy="12" fill="white" r="2"></circle><circle cx="8" cy="18" fill="white" r="2"></circle></svg></span>
-          E設計
-         </td>
-<td>
-          問い合わせ
-         </td>
-<td>
-          面談日を調整
-         </td>
-</tr>
-<tr>
-<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" fill="white" r="2"></circle><circle cx="15" cy="12" fill="white" r="2"></circle><circle cx="8" cy="18" fill="white" r="2"></circle></svg></span>
-          F商会
-         </td>
-<td>
-          見積・契約確認
-         </td>
-<td>
-          必要サインを確認
-         </td>
-</tr>
-<tr>
-<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span>
-          A商事
-         </td>
-<td>
-          受注済み
-         </td>
-<td>
-<a class="button" href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg>
-           資料・作業へ
-          </a>
-</td>
-</tr>
-<tr>
-<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span>
-          G物産
-         </td>
-<td>
-          失注・見込み保持
-         </td>
-<td>
-          定期メールの対象として管理
-         </td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<section class="screen" id="billing">
-<header class="page-head">
-<div>
-<div class="eyebrow">
-        管理者 / 請求・入金
-       </div>
-<div class="title-row"><span class="page-icon green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="3" width="18" x="3" y="3"></rect><path d="m8 7 4 5 4-5M12 12v6M8 12h8M8 15h8"></path></svg></span><h1>
-        受注から入金・連携まで
-       </h1></div>
-</div>
-<div class="actions">
-<a class="button" href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
-        顧客へ
-       </a>
-</div>
-</header>
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>
-          顧客
-         </th>
-<th>
-          請求
-         </th>
-<th>
-          入金状況
-         </th>
-<th>
-          次の対応
-         </th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span>
-          A商事
-         </td>
-<td>
-          請求済み
-         </td>
-<td>
-          一部入金・残額あり
-         </td>
-<td>
-          残額の入金確認
-         </td>
-</tr>
-<tr>
-<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span>
-          Bフーズ
-         </td>
-<td>
-          請求済み
-         </td>
-<td>
-          全額入金済み
-         </td>
-<td>
-          TaxSys等の連携確認
-         </td>
-</tr>
-<tr>
-<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span>
-          C工業
-         </td>
-<td>
-          金額未確定
-         </td>
-<td>
-          未入金
-         </td>
-<td>
-          請求内容の確定
-         </td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<section class="screen" id="staff">
-<header class="page-head">
-<div>
-<div class="eyebrow">
-        管理者 / 担当・引継ぎ
-       </div>
-<div class="title-row"><span class="page-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"></path></svg></span><h1>
-        パート4名と管理者
-       </h1></div>
-</div>
-<div class="actions">
-</div>
-</header>
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>
-          担当
-         </th>
-<th>
-          勤務状態
-         </th>
-<th>
-          対応
-         </th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><span class="person-avatar">田</span>
-          田中美咲
-         </td>
-<td>
-          在席
-         </td>
-<td>
-          確保した作業を担当
-         </td>
-</tr>
-<tr>
-<td><span class="person-avatar">佐</span>
-          佐藤健太
-         </td>
-<td>
-          休み
-         </td>
-<td>
-          未完了作業の引継ぎを確認
-         </td>
-</tr>
-<tr>
-<td><span class="person-avatar">加</span>
-          加藤由衣
-         </td>
-<td>
-          在席
-         </td>
-<td>
-          着手可能な作業を選択
-         </td>
-</tr>
-<tr>
-<td><span class="person-avatar">山</span>
-          山本葵
-         </td>
-<td>
-          在席
-         </td>
-<td>
-          着手可能な作業を選択
-         </td>
-</tr>
-<tr>
-<td><span class="person-avatar">管</span>
-          管理者
-         </td>
-<td>
-          在席
-         </td>
-<td>
-          定義・進捗・引継ぎを管理
-         </td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<section class="screen" id="taxsys">
-<header class="page-head">
-<div>
-<div class="eyebrow">
-        社内 / 顧客別の入口
-       </div>
-<div class="title-row"><span class="page-icon teal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M8 21h8M12 17v4"></path></svg></span><h1>
-        A商事のTaxSys
-       </h1></div>
-</div>
-<div class="actions">
-<a class="button" href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
-        顧客へ戻る
-       </a>
-</div>
-</header>
-</section>
+<section class="screen" id="sales"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 3v18h18M7 16v-5M12 16V7M17 16v-8"></path></svg></span><h1>営業・受注</h1></div></div><div class="actions"><a class="button primary" href="#sale-new"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>問い合わせ登録</a></div></header><div class="tabs"><a class="button primary" href="#sales">進行中</a><a class="button" href="#prospects">見込み</a></div><div class="record-list"><a class="record-row" href="#sale-e"><span class="record-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"></path></svg></span><span class="record-text"><strong>E設計</strong><span>問い合わせ</span></span><span class="badge blue">面談調整</span><span class="chevron">›</span></a><a class="record-row" href="#sale-f"><span class="record-icon amber"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><span class="record-text"><strong>F商会</strong><span>見積・契約</span></span><span class="badge amber">署名待ち</span><span class="chevron">›</span></a><a class="record-row" href="#case-a"><span class="record-icon green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><span class="record-text"><strong>A商事</strong><span>決算</span></span><span class="badge green">受注</span><span class="chevron">›</span></a></div></section>
+<section class="screen" id="billing"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="3" width="18" x="3" y="3"></rect><path d="m8 7 4 5 4-5M12 12v6M8 12h8M8 15h8"></path></svg></span><h1>請求・入金</h1></div></div><div class="actions"></div></header><div class="record-list"><a class="record-row" href="#invoice-a"><span class="record-icon amber"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="3" width="18" x="3" y="3"></rect><path d="m8 7 4 5 4-5M12 12v6M8 12h8M8 15h8"></path></svg></span><span class="record-text"><strong>A商事 / 決算</strong><span>請求済み・残額あり</span></span><span class="badge amber">一部入金</span><span class="chevron">›</span></a><a class="record-row" href="#invoice-b"><span class="record-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="3" width="18" x="3" y="3"></rect><path d="m8 7 4 5 4-5M12 12v6M8 12h8M8 15h8"></path></svg></span><span class="record-text"><strong>Bフーズ / 決算</strong><span>全額入金済み</span></span><span class="badge blue">連携確認</span><span class="chevron">›</span></a><a class="record-row" href="#invoice-c"><span class="record-icon gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="3" width="18" x="3" y="3"></rect><path d="m8 7 4 5 4-5M12 12v6M8 12h8M8 15h8"></path></svg></span><span class="record-text"><strong>C工業 / 年末調整</strong><span>金額未確定</span></span><span class="badge gray">下書き</span><span class="chevron">›</span></a></div></section>
+<section class="screen" id="staff"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"></path></svg></span><h1>メンバー</h1></div></div><div class="actions"></div></header><div class="record-list"><a class="record-row" href="#handoff"><span class="record-icon green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"></path></svg></span><span class="record-text"><strong>田中美咲</strong><span>確保中 1件</span></span><span class="badge green">在席</span><span class="chevron">›</span></a><a class="record-row" href="#handoff"><span class="record-icon amber"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"></path></svg></span><span class="record-text"><strong>佐藤健太</strong><span>引継ぎ対象を確認</span></span><span class="badge amber">休み</span><span class="chevron">›</span></a><a class="record-row" href="#handoff"><span class="record-icon green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"></path></svg></span><span class="record-text"><strong>加藤由衣</strong><span></span></span><span class="badge green">在席</span><span class="chevron">›</span></a><a class="record-row" href="#handoff"><span class="record-icon green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"></path></svg></span><span class="record-text"><strong>山本葵</strong><span></span></span><span class="badge green">在席</span><span class="chevron">›</span></a><a class="record-row" href="#handoff"><span class="record-icon green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"></path></svg></span><span class="record-text"><strong>運営担当</strong><span></span></span><span class="badge green">在席</span><span class="chevron">›</span></a></div></section>
+<section class="screen" id="taxsys"><header class="page-head"><div><h1>TaxSys</h1></div></header><section class="panel"><label class="field">A商事の顧客別URL<input type="url"/></label><a class="button primary" href="#customer">保存</a></section></section>
 <section class="screen" id="task-b">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        パート / 田中美咲 / Bフーズ
-       </div>
+<div class="eyebrow">Bフーズ</div>
 <div class="title-row"><span class="page-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M8 21h8M12 17v4"></path></svg></span><h1>
         電子申告へ登録（e-Tax）
        </h1></div>
@@ -2511,9 +2190,6 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="customer-b">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        社内 / Bフーズ
-       </div>
 <div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span><h1>
         Bフーズの共有・対応履歴
        </h1></div>
@@ -2552,9 +2228,7 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="task-c-ready">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        パート / 未確保 / C工業
-       </div>
+<div class="eyebrow">C工業</div>
 <div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><h1>
         電子申告開始届の提出（e-Tax）
        </h1></div>
@@ -2577,9 +2251,7 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="task-c">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        パート / 田中美咲 / C工業
-       </div>
+<div class="eyebrow">C工業</div>
 <div class="title-row"><span class="page-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><h1>
         電子申告開始届の提出（e-Tax）
        </h1></div>
@@ -2603,9 +2275,7 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
 <section class="screen" id="task-waiting">
 <header class="page-head">
 <div>
-<div class="eyebrow">
-        パート / 資料・情報待ち / A商事
-       </div>
+<div class="eyebrow">A商事</div>
 <div class="title-row"><span class="page-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><h1>
         電子申告へ登録（eLTAX）
        </h1></div>
@@ -2625,7 +2295,199 @@ body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{
       </a>
 </section>
 </section>
-</main>
+<section class="screen" id="customers"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span><h1>顧客</h1></div></div><div class="actions"></div></header><div class="record-list"><a class="record-row" href="#customer"><span class="record-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span><span class="record-text"><strong>A商事</strong><span>決算</span></span><span class="badge orange">再提出待ち</span><span class="chevron">›</span></a><a class="record-row" href="#customer-b"><span class="record-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span><span class="record-text"><strong>Bフーズ</strong><span>決算</span></span><span class="badge blue">進行中</span><span class="chevron">›</span></a><a class="record-row" href="#customer-c"><span class="record-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span><span class="record-text"><strong>C工業</strong><span>年末調整</span></span><span class="badge blue">進行中</span><span class="chevron">›</span></a><a class="record-row" href="#customer-d"><span class="record-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span><span class="record-text"><strong>D物産</strong><span>決算</span></span><span class="badge blue">進行中</span><span class="chevron">›</span></a></div></section><section class="screen" id="customer-c"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span><h1>C工業</h1></div></div><div class="actions"></div></header><div class="two"><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span>サービス</h2><div class="record-list"><a class="record-row" href="#case-c"><span class="record-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><span class="record-text"><strong>年末調整</strong><span>2026年分</span></span><span class="badge blue">進行中</span><span class="chevron">›</span></a></div></section><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span>作業</h2><div class="record-list"><a class="record-row" href="#task-c-ready"><span class="record-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><span class="record-text"><strong>e-Tax開始届の提出</strong><span>取得状況：未取得</span></span><span class="badge blue">着手可</span><span class="chevron">›</span></a></div></section></div><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"></path></svg></span>共有・対応履歴</h2><label class="field">内容<textarea rows="3"></textarea></label><a class="button" href="#customer-c"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"></path></svg>社内共有</a></section></section><section class="screen" id="cases"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><h1>受注サービス</h1></div></div><div class="actions"><a class="button" href="#case-work"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>サービスを追加</a></div></header><div class="record-list"><a class="record-row" href="#case-a"><span class="record-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><span class="record-text"><strong>A商事 / 決算</strong><span>2026年8月期</span></span><span class="badge blue">進行中</span><span class="chevron">›</span></a><a class="record-row" href="#case-b"><span class="record-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><span class="record-text"><strong>Bフーズ / 決算</strong><span>2026年8月期</span></span><span class="badge blue">進行中</span><span class="chevron">›</span></a><a class="record-row" href="#case-c"><span class="record-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><span class="record-text"><strong>C工業 / 年末調整</strong><span>2026年分</span></span><span class="badge blue">進行中</span><span class="chevron">›</span></a><a class="record-row" href="#case-d"><span class="record-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><span class="record-text"><strong>D物産 / 決算</strong><span>2026年8月期</span></span><span class="badge blue">進行中</span><span class="chevron">›</span></a></div></section><section class="screen" id="case-a"><header class="page-head"><div><div class="eyebrow">A商事</div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><h1>決算</h1></div></div><div class="actions"><a class="button" href="#case-work"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>作業を追加</a></div></header><div class="two"><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span>案件</h2><dl class="data-pairs"><dt>対象期</dt><dd>2026年8月期</dd><dt>契約</dt><dd>署名済み</dd><dt>状態</dt><dd><span class="badge blue">進行中</span></dd></dl></section><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span>作業・資料</h2><div class="record-list"><a class="record-row" href="#customer"><span class="record-icon gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"></path></svg></span><span class="record-text"><strong>顧客の共有・対応履歴</strong><span>A商事</span></span><span class="chevron">›</span></a><a class="record-row" href="#review-documents"><span class="record-icon gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><span class="record-text"><strong>資料・情報</strong><span>A商事</span></span><span class="chevron">›</span></a></div></section></div></section><section class="screen" id="case-b"><header class="page-head"><div><div class="eyebrow">Bフーズ</div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><h1>決算</h1></div></div><div class="actions"><a class="button" href="#case-work"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>作業を追加</a></div></header><div class="two"><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span>案件</h2><dl class="data-pairs"><dt>対象期</dt><dd>2026年8月期</dd><dt>契約</dt><dd>署名済み</dd><dt>状態</dt><dd><span class="badge blue">進行中</span></dd></dl></section><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span>作業・資料</h2><div class="record-list"><a class="record-row" href="#customer-b"><span class="record-icon gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"></path></svg></span><span class="record-text"><strong>顧客の共有・対応履歴</strong><span>Bフーズ</span></span><span class="chevron">›</span></a><a class="record-row" href="#customer-b"><span class="record-icon gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><span class="record-text"><strong>資料・情報</strong><span>Bフーズ</span></span><span class="chevron">›</span></a></div></section></div></section><section class="screen" id="case-c"><header class="page-head"><div><div class="eyebrow">C工業</div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><h1>年末調整</h1></div></div><div class="actions"><a class="button" href="#case-work"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>作業を追加</a></div></header><div class="two"><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span>案件</h2><dl class="data-pairs"><dt>対象期</dt><dd>2026年分</dd><dt>契約</dt><dd>署名済み</dd><dt>状態</dt><dd><span class="badge blue">進行中</span></dd></dl></section><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span>作業・資料</h2><div class="record-list"><a class="record-row" href="#customer-c"><span class="record-icon gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"></path></svg></span><span class="record-text"><strong>顧客の共有・対応履歴</strong><span>C工業</span></span><span class="chevron">›</span></a><a class="record-row" href="#customer-c"><span class="record-icon gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><span class="record-text"><strong>資料・情報</strong><span>C工業</span></span><span class="chevron">›</span></a></div></section></div></section><section class="screen" id="case-d"><header class="page-head"><div><div class="eyebrow">D物産</div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><h1>決算</h1></div></div><div class="actions"><a class="button" href="#case-work"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>作業を追加</a></div></header><div class="two"><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span>案件</h2><dl class="data-pairs"><dt>対象期</dt><dd>2026年8月期</dd><dt>契約</dt><dd>署名済み</dd><dt>状態</dt><dd><span class="badge blue">進行中</span></dd></dl></section><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span>作業・資料</h2><div class="record-list"><a class="record-row" href="#customer-d"><span class="record-icon gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"></path></svg></span><span class="record-text"><strong>顧客の共有・対応履歴</strong><span>D物産</span></span><span class="chevron">›</span></a><a class="record-row" href="#customer-d"><span class="record-icon gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><span class="record-text"><strong>資料・情報</strong><span>D物産</span></span><span class="chevron">›</span></a></div></section></div></section><section class="screen" id="service-list"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><h1>サービス</h1></div></div><div class="actions"><a class="button primary" href="#service-new"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>追加</a></div></header><div class="record-list"><a class="record-row" href="#service"><span class="record-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><span class="record-text"><strong>決算</strong><span></span></span><span class="badge blue">構成済み</span><span class="chevron">›</span></a><a class="record-row" href="#service-yearend"><span class="record-icon gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><span class="record-text"><strong>年末調整</strong><span></span></span><span class="badge gray">未設定</span><span class="chevron">›</span></a><a class="record-row" href="#service-filings"><span class="record-icon gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><span class="record-text"><strong>届出</strong><span></span></span><span class="badge gray">未設定</span><span class="chevron">›</span></a><a class="record-row" href="#service-interim"><span class="record-icon gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><span class="record-text"><strong>中間納付</strong><span></span></span><span class="badge gray">未設定</span><span class="chevron">›</span></a><a class="record-row" href="#service-withholding"><span class="record-icon gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><span class="record-text"><strong>源泉所得税</strong><span></span></span><span class="badge gray">未設定</span><span class="chevron">›</span></a></div></section><section class="screen" id="service-yearend"><header class="page-head"><div><div class="eyebrow">サービス設定</div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><h1>年末調整</h1></div></div><div class="actions"><a class="button" href="#service-list">一覧</a><a class="button primary" href="#service-yearend">保存</a></div></header><div class="empty-service-board"><div class="board-tools"><a class="button" href="#documents"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>資料・情報</a><a class="button" href="#work-master"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>作業</a></div><div class="empty-service-columns"><div><span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg>資料・情報</span></div><div><span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg>作業</span></div></div></div></section><section class="screen" id="service-filings"><header class="page-head"><div><div class="eyebrow">サービス設定</div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><h1>届出</h1></div></div><div class="actions"><a class="button" href="#service-list">一覧</a><a class="button primary" href="#service-filings">保存</a></div></header><div class="empty-service-board"><div class="board-tools"><a class="button" href="#documents"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>資料・情報</a><a class="button" href="#work-master"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>作業</a></div><div class="empty-service-columns"><div><span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg>資料・情報</span></div><div><span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg>作業</span></div></div></div></section><section class="screen" id="service-interim"><header class="page-head"><div><div class="eyebrow">サービス設定</div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><h1>中間納付</h1></div></div><div class="actions"><a class="button" href="#service-list">一覧</a><a class="button primary" href="#service-interim">保存</a></div></header><div class="empty-service-board"><div class="board-tools"><a class="button" href="#documents"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>資料・情報</a><a class="button" href="#work-master"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>作業</a></div><div class="empty-service-columns"><div><span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg>資料・情報</span></div><div><span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg>作業</span></div></div></div></section><section class="screen" id="service-withholding"><header class="page-head"><div><div class="eyebrow">サービス設定</div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><h1>源泉所得税</h1></div></div><div class="actions"><a class="button" href="#service-list">一覧</a><a class="button primary" href="#service-withholding">保存</a></div></header><div class="empty-service-board"><div class="board-tools"><a class="button" href="#documents"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>資料・情報</a><a class="button" href="#work-master"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>作業</a></div><div class="empty-service-columns"><div><span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg>資料・情報</span></div><div><span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg>作業</span></div></div></div></section><section class="screen" id="service-new"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><h1>サービスを追加</h1></div></div><div class="actions"></div></header><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span>基本情報</h2><label class="field">サービス名<input type="text" value=""/></label><label class="field">状態<select><option>有効</option><option>無効</option></select></label><a class="button primary" href="#service-list"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>登録</a></section></section><section class="screen" id="sale-e"><header class="page-head"><div><div class="eyebrow">問い合わせ</div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 3v18h18M7 16v-5M12 16V7M17 16v-8"></path></svg></span><h1>E設計</h1></div></div><div class="actions"></div></header><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"></path></svg></span>問い合わせ</h2><label class="field">会社名<input type="text" value="E設計"/></label><label class="field">連絡先<input type="text" value="info@example.jp"/></label><label class="field">段階<select><option>問い合わせ</option><option>面談予定</option><option>面談完了</option><option>見積・契約</option><option>受注</option><option>失注</option></select></label><label class="field">次の対応日<input type="date" value=""/></label><label class="field">内容<textarea rows="3"></textarea></label><a class="button primary" href="#sales"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>保存</a></section></section><section class="screen" id="sale-f"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 3v18h18M7 16v-5M12 16V7M17 16v-8"></path></svg></span><h1>F商会</h1></div></div><div class="actions"></div></header><div class="two"><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span>見積・契約</h2><span class="badge amber">署名待ち</span><label class="field">サービス<input type="text" value="決算"/></label><label class="field">見積金額<input type="number" value=""/></label><a class="button primary" href="#cases"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>受注を確定</a></section><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 11h18M8 15h2"></path></svg></span>次の対応</h2><label class="field">対応日<input type="date" value=""/></label><label class="field">内容<textarea rows="3"></textarea></label><a class="button" href="#sales">保存</a></section></div></section><section class="screen" id="sale-new"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></span><h1>問い合わせ登録</h1></div></div><div class="actions"></div></header><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"></path></svg></span>問い合わせ</h2><label class="field">会社名<input type="text" value=""/></label><label class="field">担当者名<input type="text" value=""/></label><label class="field">メールアドレス<input type="email" value=""/></label><label class="field">内容<textarea rows="3"></textarea></label><a class="button primary" href="#sales"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>登録</a></section></section><section class="screen" id="prospects"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"></path></svg></span><h1>見込み</h1></div></div><div class="actions"><a class="button" href="#sales">営業・受注</a></div></header><div class="record-list"><a class="record-row" href="#followup"><span class="record-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span><span class="record-text"><strong>G物産</strong><span>失注・見込み保持</span></span><span class="badge blue">配信対象</span><span class="chevron">›</span></a></div></section><section class="screen" id="followup"><header class="page-head"><div><div class="eyebrow">見込み</div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"></path></svg></span><h1>G物産</h1></div></div><div class="actions"></div></header><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"></path></svg></span>定期メール</h2><label class="field">配信<select><option>有効</option><option>停止</option></select></label><label class="field">周期<select><option>30日ごと</option><option>60日ごと</option><option>90日ごと</option></select></label><label class="field">次回配信日<input type="date" value=""/></label><label class="field">件名<input type="text" value=""/></label><label class="field">本文<textarea rows="3"></textarea></label><a class="button primary" href="#prospects"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>保存</a></section></section><section class="screen" id="invoice-a"><header class="page-head"><div><div class="eyebrow">A商事</div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="3" width="18" x="3" y="3"></rect><path d="m8 7 4 5 4-5M12 12v6M8 12h8M8 15h8"></path></svg></span><h1>請求・入金</h1></div></div><div class="actions"></div></header><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="3" width="18" x="3" y="3"></rect><path d="m8 7 4 5 4-5M12 12v6M8 12h8M8 15h8"></path></svg></span>請求</h2><span class="badge amber">一部入金</span><div class="form-grid"><label class="field">請求金額<input type="number" value=""/></label><label class="field">支払期限<input type="date" value=""/></label></div><a class="button primary" href="#billing"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>請求内容を保存</a></section><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 11h18M8 15h2"></path></svg></span>入金</h2><div class="form-grid"><label class="field">入金日<input type="date" value=""/></label><label class="field">入金額<input type="number" value=""/></label></div><a class="button" href="#billing"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>入金を記録</a></section></section><section class="screen" id="invoice-b"><header class="page-head"><div><div class="eyebrow">Bフーズ</div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="3" width="18" x="3" y="3"></rect><path d="m8 7 4 5 4-5M12 12v6M8 12h8M8 15h8"></path></svg></span><h1>請求・入金</h1></div></div><div class="actions"></div></header><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="3" width="18" x="3" y="3"></rect><path d="m8 7 4 5 4-5M12 12v6M8 12h8M8 15h8"></path></svg></span>請求</h2><span class="badge green">全額入金</span><div class="form-grid"><label class="field">請求金額<input type="number" value=""/></label><label class="field">支払期限<input type="date" value=""/></label></div><a class="button primary" href="#billing"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>請求内容を保存</a></section><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 11h18M8 15h2"></path></svg></span>入金</h2><div class="form-grid"><label class="field">入金日<input type="date" value=""/></label><label class="field">入金額<input type="number" value=""/></label></div><a class="button" href="#billing"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>入金を記録</a></section><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M9 15l6-6M8 16l-2 2a4 4 0 0 1-5-6l5-5a4 4 0 0 1 5 0M16 8l2-2a4 4 0 0 1 5 6l-5 5a4 4 0 0 1-5 0"></path></svg></span>外部連携</h2><div class="record-list"><a class="record-row" href="#taxsys"><span class="record-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M9 15l6-6M8 16l-2 2a4 4 0 0 1-5-6l5-5a4 4 0 0 1 5 0M16 8l2-2a4 4 0 0 1 5 6l-5 5a4 4 0 0 1-5 0"></path></svg></span><span class="record-text"><strong>TaxSys</strong><span>入金確認済み</span></span><span class="badge blue">確認待ち</span><span class="chevron">›</span></a></div></section></section><section class="screen" id="invoice-c"><header class="page-head"><div><div class="eyebrow">C工業</div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="3" width="18" x="3" y="3"></rect><path d="m8 7 4 5 4-5M12 12v6M8 12h8M8 15h8"></path></svg></span><h1>請求・入金</h1></div></div><div class="actions"></div></header><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="3" width="18" x="3" y="3"></rect><path d="m8 7 4 5 4-5M12 12v6M8 12h8M8 15h8"></path></svg></span>請求</h2><span class="badge gray">下書き</span><div class="form-grid"><label class="field">請求金額<input type="number" value=""/></label><label class="field">支払期限<input type="date" value=""/></label></div><a class="button primary" href="#billing"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>請求内容を保存</a></section></section><section class="screen" id="handoff"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"></path></svg></span><h1>担当の引継ぎ</h1></div></div><div class="actions"></div></header><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"></path></svg></span>対象</h2><label class="field">元の担当<select><option>佐藤健太</option><option>田中美咲</option><option>加藤由衣</option><option>山本葵</option></select></label><label class="field">引継ぎ先<select><option>田中美咲</option><option>加藤由衣</option><option>山本葵</option></select></label><div class="record-list"><a class="record-row" href="#tasks"><span class="record-icon gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><span class="record-text"><strong>未完了の作業</strong><span>引継ぎ対象</span></span><span class="chevron">›</span></a></div><a class="button primary" href="#staff"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>引き継ぐ</a></section></section><section class="screen" id="contacts"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"></path></svg></span><h1>連絡</h1></div></div><div class="actions"></div></header><div class="record-list"><a class="record-row" href="#contact-a"><span class="record-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"></path></svg></span><span class="record-text"><strong>A商事</strong><span>申告書の再提出</span></span><span class="badge orange">顧客待ち</span><span class="chevron">›</span></a><a class="record-row" href="#followup"><span class="record-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"></path></svg></span><span class="record-text"><strong>G物産</strong><span>フォロー配信</span></span><span class="badge blue">配信設定</span><span class="chevron">›</span></a></div></section><section class="screen" id="contact-a"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"></path></svg></span><h1>A商事</h1></div></div><div class="actions"></div></header><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"></path></svg></span>再提出の依頼</h2><div class="message incoming">前期分の申告書を再提出してください。</div><label class="field">返信<textarea rows="3"></textarea></label><a class="button primary" href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"></path></svg>送信</a></section></section><section class="screen" id="client-home"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m3 10 9-8 9 8v11h-6v-7H9v7H3z"></path></svg></span><h1>ホーム</h1></div></div><div class="actions"><a class="button" href="#apply"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>サービスを申し込む</a></div></header><div class="client-hero"><span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span><strong>A商事</strong><span class="badge blue">決算</span></div><div class="two"><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span>対応すること</h2><div class="record-list"><a class="record-row" href="#upload"><span class="record-icon red"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><span class="record-text"><strong>前期の決算申告書</strong><span>対象年度の修正</span></span><span class="badge red">要再提出</span><span class="chevron">›</span></a><a class="record-row" href="#portal"><span class="record-icon amber"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"></path></svg></span><span class="record-text"><strong>e-Tax取得状況</strong><span>未入力</span></span><span class="badge amber">入力待ち</span><span class="chevron">›</span></a></div></section><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span>サービス</h2><div class="record-list"><a class="record-row" href="#client-case"><span class="record-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><span class="record-text"><strong>決算</strong><span>2026年8月期</span></span><span class="badge blue">進行中</span><span class="chevron">›</span></a></div></section></div></section><section class="screen" id="requests"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><h1>対応すること</h1></div></div><div class="actions"></div></header><div class="record-list"><a class="record-row" href="#upload"><span class="record-icon red"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><span class="record-text"><strong>前期の決算申告書</strong><span>前期分の再提出をお願いします。</span></span><span class="badge red">要再提出</span><span class="chevron">›</span></a><a class="record-row" href="#portal"><span class="record-icon amber"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"></path></svg></span><span class="record-text"><strong>e-Tax取得状況</strong><span></span></span><span class="badge amber">入力待ち</span><span class="chevron">›</span></a></div></section><section class="screen" id="client-cases"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><h1>サービス</h1></div></div><div class="actions"><a class="button primary" href="#apply"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>申し込む</a></div></header><div class="record-list"><a class="record-row" href="#client-case"><span class="record-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><span class="record-text"><strong>決算</strong><span>2026年8月期</span></span><span class="badge blue">進行中</span><span class="chevron">›</span></a></div></section><section class="screen" id="client-case"><header class="page-head"><div><div class="eyebrow">A商事</div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><h1>決算</h1></div></div><div class="actions"></div></header><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span>2026年8月期</h2><div class="case-progress"><span class="completed"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>契約</span><i></i><span class="current"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v6h16v-6"></path></svg>資料</span><i></i><span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg>作業</span><i></i><span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg>納品</span></div></section><div class="record-list"><a class="record-row" href="#portal"><span class="record-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v6h16v-6"></path></svg></span><span class="record-text"><strong>書類・情報の提出</strong><span>再提出 1件</span></span><span class="badge orange">対応待ち</span><span class="chevron">›</span></a><a class="record-row" href="#contracts"><span class="record-icon gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><span class="record-text"><strong>申込・契約</strong><span>署名済み</span></span><span class="chevron">›</span></a><a class="record-row" href="#deliveries"><span class="record-icon gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><span class="record-text"><strong>納品物</strong><span></span></span><span class="chevron">›</span></a></div></section><section class="screen" id="apply"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></span><h1>サービスを申し込む</h1></div></div><div class="actions"></div></header><div class="service-choice-grid"><a href="#apply-period"><span class="choice-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><strong>決算</strong></a><a href="#apply-yearend"><span class="choice-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><strong>年末調整</strong></a><a href="#apply-filings"><span class="choice-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><strong>届出</strong></a><a href="#apply-interim"><span class="choice-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><strong>中間納付</strong></a><a href="#apply-withholding"><span class="choice-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><strong>源泉所得税</strong></a></div></section><section class="screen" id="apply-period"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><h1>決算</h1></div></div><div class="actions"></div></header><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 11h18M8 15h2"></path></svg></span>対象期</h2><div class="form-grid"><label class="field">年<input type="number" value="2026"/></label><label class="field">決算月<select><option>1月</option><option>2月</option><option>3月</option><option>4月</option><option>5月</option><option>6月</option><option>7月</option><option selected="">8月</option><option>9月</option><option>10月</option><option>11月</option><option>12月</option></select></label></div><a class="button primary" href="#apply-confirm"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>申込内容を確認</a></section></section><section class="screen" id="apply-confirm"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><h1>申込内容</h1></div></div><div class="actions"><a class="button" href="#apply-period">戻る</a></div></header><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span>決算</h2><dl class="data-pairs"><dt>対象期</dt><dd>2026年8月期</dd><dt>会社</dt><dd>A商事</dd><dt>連絡先</dt><dd>田中</dd></dl><a class="button primary" href="#application-received"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>申し込む</a></section></section><section class="screen" id="contracts"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><h1>申込・契約</h1></div></div><div class="actions"></div></header><div class="record-list"><a class="record-row" href="#contract-detail"><span class="record-icon green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><span class="record-text"><strong>決算 / 2026年8月期</strong><span>契約書・規定</span></span><span class="badge green">署名済み</span><span class="chevron">›</span></a></div></section><section class="screen" id="contract-detail"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><h1>決算の契約</h1></div></div><div class="actions"><a class="button" href="#contracts">一覧</a></div></header><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span>契約書・規定</h2><span class="badge green">署名済み</span><dl class="data-pairs"><dt>会社</dt><dd>A商事</dd><dt>サービス</dt><dd>決算</dd><dt>対象期</dt><dd>2026年8月期</dd></dl></section></section><section class="screen" id="deliveries"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><h1>納品物</h1></div></div><div class="actions"></div></header><div class="record-list"><div class="empty-delivery"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg><strong>納品物はありません</strong></div></div></section><section class="screen" id="membership"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"></path></svg></span><h1>会員情報</h1></div></div><div class="actions"></div></header><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 11h18M8 15h2"></path></svg></span>年会費</h2><span class="badge green">会員</span><dl class="data-pairs"><dt>会社</dt><dd>A商事</dd><dt>状態</dt><dd>継続中</dd></dl></section></section><section class="screen" id="company-settings"><header class="page-head"><div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" fill="white" r="2"></circle><circle cx="15" cy="12" fill="white" r="2"></circle><circle cx="8" cy="18" fill="white" r="2"></circle></svg></span><h1>会社・利用者</h1></div></div><div class="actions"></div></header><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span>会社情報</h2><label class="field">会社名<input type="text" value="A商事"/></label><label class="field">担当者名<input type="text" value="田中"/></label><label class="field">メールアドレス<input type="email" value=""/></label><a class="button primary" href="#client-home"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>保存</a></section></section><section class="screen" id="upload-prior"><header class="page-head"><div><div class="eyebrow">A商事</div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><h1>前々期の決算申告書</h1></div></div><div class="actions"></div></header><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v6h16v-6"></path></svg></span>ファイル</h2><label class="field">前々期の決算申告書<input type="file"/></label><a class="button primary" href="#portal-pending"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v6h16v-6"></path></svg>提出</a></section></section><section class="screen" id="upload-charter"><header class="page-head"><div><div class="eyebrow">A商事</div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><h1>定款</h1></div></div><div class="actions"></div></header><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v6h16v-6"></path></svg></span>ファイル</h2><label class="field">定款<input type="file"/></label><a class="button primary" href="#portal-pending"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v6h16v-6"></path></svg>提出</a></section></section><section class="screen" id="upload-registry"><header class="page-head"><div><div class="eyebrow">A商事</div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><h1>謄本</h1></div></div><div class="actions"></div></header><section class="panel"><h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v6h16v-6"></path></svg></span>ファイル</h2><label class="field">謄本<input type="file"/></label><a class="button primary" href="#portal-pending"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v6h16v-6"></path></svg>提出</a></section></section><section class="screen" id="apply-yearend"><header class="page-head"><div><h1>年末調整</h1></div></header><section class="panel"><label class="field">対象年<input type="number" value="2026"/></label><a class="button primary" href="#confirm-yearend">申込内容を確認</a></section></section><section class="screen" id="confirm-yearend"><header class="page-head"><div><h1>申込内容</h1></div></header><section class="panel"><h2>年末調整</h2><dl class="data-pairs"><dt>対象年</dt><dd>2026年</dd><dt>会社</dt><dd>A商事</dd></dl><div class="actions"><a class="button" href="#apply-yearend">戻る</a><a class="button primary" href="#application-received">申し込む</a></div></section></section><section class="screen" id="apply-filings"><header class="page-head"><div><h1>届出</h1></div></header><section class="panel"><label class="field">対象年<input type="number" value="2026"/></label><a class="button primary" href="#confirm-filings">申込内容を確認</a></section></section><section class="screen" id="confirm-filings"><header class="page-head"><div><h1>申込内容</h1></div></header><section class="panel"><h2>届出</h2><dl class="data-pairs"><dt>対象年</dt><dd>2026年</dd><dt>会社</dt><dd>A商事</dd></dl><div class="actions"><a class="button" href="#apply-filings">戻る</a><a class="button primary" href="#application-received">申し込む</a></div></section></section><section class="screen" id="apply-interim"><header class="page-head"><div><h1>中間納付</h1></div></header><section class="panel"><label class="field">対象年<input type="number" value="2026"/></label><a class="button primary" href="#confirm-interim">申込内容を確認</a></section></section><section class="screen" id="confirm-interim"><header class="page-head"><div><h1>申込内容</h1></div></header><section class="panel"><h2>中間納付</h2><dl class="data-pairs"><dt>対象年</dt><dd>2026年</dd><dt>会社</dt><dd>A商事</dd></dl><div class="actions"><a class="button" href="#apply-interim">戻る</a><a class="button primary" href="#application-received">申し込む</a></div></section></section><section class="screen" id="apply-withholding"><header class="page-head"><div><h1>源泉所得税</h1></div></header><section class="panel"><label class="field">対象年<input type="number" value="2026"/></label><a class="button primary" href="#confirm-withholding">申込内容を確認</a></section></section><section class="screen" id="confirm-withholding"><header class="page-head"><div><h1>申込内容</h1></div></header><section class="panel"><h2>源泉所得税</h2><dl class="data-pairs"><dt>対象年</dt><dd>2026年</dd><dt>会社</dt><dd>A商事</dd></dl><div class="actions"><a class="button" href="#apply-withholding">戻る</a><a class="button primary" href="#application-received">申し込む</a></div></section></section><section class="screen" id="application-received"><header class="page-head"><div><h1>申込</h1></div></header><section class="panel"><span class="badge blue">受付済み</span><div class="actions"><a class="button" href="#client-home">ホーム</a></div></section></section><section class="screen" id="return-a"><header class="page-head"><div><h1>再提出を依頼</h1></div></header><section class="panel"><label class="field">理由<textarea rows="4">前期の申告書の対象年度が異なります。前期分を再提出してください。</textarea></label><a class="button primary" href="#customer">再提出を依頼</a></section></section><section class="screen" id="service-document-edit">
+<header class="page-head">
+<div>
+<div class="title-row"><span class="page-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><h1>書類・情報を追加</h1></div>
 </div>
-<nav aria-label="メインメニュー" class="tabbar"><a href="#tasks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="m4 10 4 4 8-9"></path></svg><span>タスク</span></a><a href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M3 4h14v10H9l-4 3v-3H3z"></path></svg><span>顧客</span></a><a href="#masters"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M3 3h5v5H3zm9 0h5v5h-5zM3 12h5v5H3zm9 0h5v5h-5z"></path></svg><span>設定</span></a><a href="#portal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M10 13V2m-4 4 4-4 4 4M3 11v6h14v-6"></path></svg><span>ポータル</span></a><a href="#overview"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M3 10 10 4l7 6v8h-5v-5H8v5H3z"></path></svg><span>その他</span></a></nav></body>
+<div class="actions">
+<a class="button primary" href="#service"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg>
+        登録
+       </a>
+</div>
+</header>
+<section class="panel">
+<h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" fill="white" r="2"></circle><circle cx="15" cy="12" fill="white" r="2"></circle><circle cx="8" cy="18" fill="white" r="2"></circle></svg></span>
+       項目と入手方法
+      </h2>
+<div class="form-grid">
+<label class="field">
+        項目名
+        <input type="text" value="e-Tax取得状況"/>
+</label>
+<label class="field">
+        入手方法
+        <select>
+<option>
+          選択式の情報入力
+         </option>
+<option>
+          ファイル提出
+         </option>
+<option>
+          テキスト入力
+         </option>
+</select>
+</label>
+<label class="field">
+        入力・提出
+        <select>
+<option>
+          必須
+         </option>
+<option>
+          任意
+         </option>
+</select>
+</label>
+<label class="field">
+        選択肢
+        <input type="text" value="取得済 / 未取得"/>
+</label>
+</div>
+</section>
+<section class="panel">
+<h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" fill="white" r="2"></circle><circle cx="15" cy="12" fill="white" r="2"></circle><circle cx="8" cy="18" fill="white" r="2"></circle></svg></span>
+       リマインド
+      </h2>
+<label class="check">
+<input checked="" type="checkbox"/>
+       未入力・未提出の場合にリマインドする
+      </label>
+</section>
+<section class="panel">
+<h2><span class="section-icon teal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="6" rx="1" width="6" x="3" y="3"></rect><rect height="6" rx="1" width="6" x="15" y="15"></rect><path d="M9 6h9v9m-4-4 4 4 4-4"></path></svg></span>
+       作業との紐付け
+      </h2>
+<p>
+       電子申告開始届の提出（e-Tax）
+      </p>
+<a class="button" href="#work-edit"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
+       紐付け設定へ
+      </a>
+</section>
+<a class="button" href="#service">決算の設定へ戻る</a></section><section class="screen" id="service-work-edit">
+<header class="page-head">
+<div>
+<div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><h1>作業を追加</h1></div>
+</div>
+<div class="actions">
+<a class="button primary" href="#service"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg>
+        保存
+       </a>
+</div>
+</header>
+<section class="panel">
+<h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg></span>
+       基本設定
+      </h2>
+<div class="form-grid">
+<label class="field">
+        作業名
+        <input type="text" value="電子申告開始届の提出（e-Tax）"/>
+</label>
+</div>
+<label class="field">
+       手順
+       <textarea rows="3">未取得であることを確認し、電子申告開始届を提出する。</textarea>
+</label>
+</section>
+<section class="panel">
+<h2><span class="section-icon teal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="6" rx="1" width="6" x="3" y="3"></rect><rect height="6" rx="1" width="6" x="15" y="15"></rect><path d="M9 6h9v9m-4-4 4 4 4-4"></path></svg></span>
+       紐付けと着手トリガー
+      </h2>
+<div class="form-grid">
+<label class="field">
+        条件の種類
+        <select>
+<option>
+          入力情報の回答
+         </option>
+<option>
+          書類の確認完了
+         </option>
+<option>
+          サービス開始
+         </option>
+<option>
+          前工程の完了
+         </option>
+<option>
+          日付
+         </option>
+<option>
+          手動開始
+         </option>
+</select>
+</label>
+<label class="field">
+        必要な情報
+        <select>
+<option>
+          e-Tax取得状況
+         </option>
+<option>
+          eLTAX取得状況
+         </option>
+<option>
+          届出状況
+         </option>
+</select>
+</label>
+<label class="field">
+        回答の条件
+        <select>
+<option>
+          未取得
+         </option>
+<option>
+          取得済
+         </option>
+</select>
+</label>
+<label class="field">
+        複数条件の扱い
+        <select>
+<option>
+          設定した条件をすべて満たす
+         </option>
+</select>
+</label>
+</div>
+<details>
+<summary>
+        条件を追加する場合
+       </summary>
+<label class="field">
+        追加する条件
+        <select>
+<option>
+          前工程の完了
+         </option>
+<option>
+          書類の確認完了
+         </option>
+</select>
+</label>
+</details>
+</section>
+<section class="panel">
+<h2><span class="section-icon green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg></span>
+       完了条件
+      </h2>
+<label class="field">
+       完了時の入力
+       <select>
+<option>
+         実施結果・メモを必須にする
+        </option>
+<option>
+         成果物の添付を必須にする
+        </option>
+</select>
+</label>
+</section>
+<a class="button" href="#service">決算の設定へ戻る</a></section></main>
+</div>
+<nav aria-label="メインメニュー" class="tabbar internal-tabs"><a href="#overview"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m3 10 9-8 9 8v11h-6v-7H9v7H3z"></path></svg><span>ホーム</span></a><a href="#tasks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg><span>タスク</span></a><a href="#customers"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg><span>顧客</span></a><a href="#masters"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" fill="white" r="2"></circle><circle cx="15" cy="12" fill="white" r="2"></circle><circle cx="8" cy="18" fill="white" r="2"></circle></svg><span>設定</span></a><a href="#client-home"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v6h16v-6"></path></svg><span>ポータル</span></a></nav><nav aria-label="メインメニュー" class="tabbar client-tabs"><a href="#client-home"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m3 10 9-8 9 8v11h-6v-7H9v7H3z"></path></svg><span>ホーム</span></a><a href="#requests"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg><span>対応</span></a><a href="#portal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v6h16v-6"></path></svg><span>提出</span></a><a href="#client-cases"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg><span>サービス</span></a><a href="#company-settings"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" fill="white" r="2"></circle><circle cx="15" cy="12" fill="white" r="2"></circle><circle cx="8" cy="18" fill="white" r="2"></circle></svg><span>設定</span></a></nav></body>
 </html>
