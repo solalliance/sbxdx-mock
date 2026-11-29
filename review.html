@@ -206,6 +206,138 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 .stats .panel{position:relative}.stats .panel h2{font-size:.9375rem}.stats .section-icon{width:32px;height:32px}.stats strong{padding-left:42px}.stats p{padding-left:42px}.task-top .badge:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:middle}
 #portal .panel:has(.badge.red),#task-return .panel:has(.badge.red){border:1px solid #f4d9d4;background:#fffdfc}
 @media(max-width:760px){.title-row{gap:10px;align-items:center}.page-icon{width:38px;height:38px;border-radius:12px}.page-icon svg{width:24px;height:24px}.title-row h1{font-size:2.125rem}.panel>h2{gap:9px}.section-icon{width:28px;height:28px}.section-icon svg{width:19px;height:19px}.event{padding-left:39px}.event:first-of-type{padding-left:39px}.event-icon{width:28px;height:28px}.event-icon svg{width:18px;height:18px}.event .between{gap:7px}.event .badge{font-size:.8125rem}.stats strong,.stats p{padding-left:37px}.button{gap:6px}}
+
+
+/* Service configuration board. CSS-only selection and highlighted connections. */
+body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{margin-left:0}body:has(#service:target) .content{max-width:none;padding:22px 24px 30px}
+.service-canvas-screen .page-head{margin-bottom:20px}.board-version{font-size:.8125rem;color:#737381;background:#e7e7ef;border-radius:6px;padding:4px 8px;white-space:nowrap}.service-board{position:relative;border:1px solid #e1e2ea;border-radius:18px;background:white;overflow:hidden;box-shadow:0 5px 20px #25254d04}
+.board-choice{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;opacity:0;pointer-events:none;padding:0!important}
+.board-toolbar{display:flex;align-items:center;gap:18px;padding:12px 16px;border-bottom:1px solid #e9e9ef;background:#fff;flex-wrap:wrap}.board-segments{display:flex;gap:3px;align-items:center;background:#eeeef4;border-radius:9px;padding:3px;font-size:.9375rem}.board-segments>*{padding:8px 13px;border-radius:7px}.board-segments .selected{background:#fff;box-shadow:0 1px 3px #0001;font-weight:600}.board-tools{display:flex;gap:7px}.board-tools a{display:flex;align-items:center;gap:6px;font-size:.9375rem;color:#0069dc;padding:9px 10px;background:#eff5ff;border-radius:9px;min-height:44px}.board-tools svg{width:18px;height:18px}.wire-legend{margin-left:auto;display:flex;align-items:center;gap:7px;color:#6f7180;font-size:.8125rem}.wire-legend i{width:18px;height:2px;background:#a6bacd;display:inline-block}.wire-legend .work-line{background:#ac8ac9;margin-left:8px}
+.board-layout{display:grid;grid-template-columns:minmax(0,1fr) 292px;align-items:stretch}.board-scroll{overflow:auto;min-width:0;background-color:#f8f9fc;background-image:radial-gradient(#d9dee8 .8px,transparent .8px);background-size:18px 18px;max-height:calc(100vh - 265px);min-height:540px}.board-lanes{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:340px 340px 308px;width:988px;background:#f7f8fbe8;border-bottom:1px solid #e3e7ef;backdrop-filter:blur(12px)}.board-lanes span{padding:13px 22px;font-size:.8125rem;font-weight:600;color:#68758b}.board-surface{position:relative;width:988px;height:926px}.board-wires{position:absolute;inset:0;width:988px;height:926px;overflow:visible;pointer-events:none}.board-edge{fill:none;stroke:#bccbd9;stroke-width:1.8;transition:stroke .12s,stroke-width .12s}.edge-n1.edge-n2,.edge-n1.edge-n3{stroke:#b79bce}
+.board-node{position:absolute;width:260px;min-height:122px;padding:12px 14px;display:flex;flex-direction:column;border:1px solid #dde3ed;border-radius:13px;background:#fff;box-shadow:0 3px 8px #34425907;cursor:pointer;gap:7px}.board-node.work{border-color:#dcdff0}.node-top{display:flex;align-items:center;gap:8px}.node-symbol{display:grid;place-items:center;width:28px;height:28px;background:#fff0de;color:#ae650d;border-radius:8px;flex-shrink:0}.node-symbol svg{width:19px;height:19px}.work .node-symbol{background:#e8edff;color:#4665ba}.node-category{font-size:.8125rem;color:#6b7182}.node-category.option{background:#f0e8fa;color:#8754aa;padding:2px 6px;border-radius:5px}.drag-grip{margin-left:auto;color:#a8aebb;font-size:21px;line-height:1}.board-node strong{font-size:1rem;line-height:1.45;font-weight:650}.node-tags{display:flex;gap:5px;flex-wrap:wrap}.node-tags span{font-size:.75rem;color:#757d8b;background:#f4f6fa;padding:2px 6px;border-radius:5px}.node-condition{font-size:.8125rem;line-height:1.45;color:#6f7786}.port{position:absolute;top:51px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid #abbccd;z-index:2}.port.in{left:-5px}.port.out{right:-5px}.board-node.input .port.in{display:none}
+.board-inspector{background:white;border-left:1px solid #e3e6ed;padding:18px;min-width:0;max-height:calc(100vh - 265px);overflow:auto}.inspector-title{font-size:.8125rem;color:#7b8290;padding-bottom:16px;border-bottom:1px solid #eeeef3;margin-bottom:18px}.node-detail{display:none}.detail-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#eaf0ff;color:#5271c3;margin-bottom:12px}.detail-icon.input{background:#fff0de;color:#ae650d}.detail-icon svg{width:25px;height:25px}.node-detail h2{font-size:1.125rem;line-height:1.5;margin:0 0 7px}.node-kind{font-size:.8125rem;color:#737b89;margin-bottom:20px}.node-detail .field{font-size:.875rem}.node-detail h3{font-size:.875rem;color:#657080;margin:20px 0 9px}.node-detail select{font-size:.9375rem}.condition-pill{background:#eff4ff;border-radius:9px;padding:10px;display:flex;gap:8px;align-items:flex-start;font-size:.9375rem;line-height:1.6;color:#3c5b92}.condition-pill svg{width:19px;height:19px;flex-shrink:0;margin-top:2px}.detail-links{border:1px solid #e8ebf1;border-radius:9px;overflow:hidden}.detail-links label{display:flex;align-items:center;gap:8px;padding:11px 10px;font-size:.875rem;min-height:44px;cursor:pointer}.detail-links label+label{border-top:1px solid #edf0f4}.detail-links svg{width:17px;height:17px;flex-shrink:0;color:#6b83b1}.detail-links label>span:last-child{margin-left:auto;color:#9ca7b7}.answer-chips{display:flex;gap:7px;margin-top:16px}.answer-chips span{font-size:.8125rem;background:#f2f4f8;color:#687285;border-radius:6px;padding:5px 9px}
+@media(max-width:1000px){.board-layout{grid-template-columns:minmax(0,1fr) 260px}.board-inspector{padding:15px}}
+@media(max-width:760px){body:has(#service:target) .content{padding:20px 12px 105px}.service-canvas-screen .page-head .actions{margin-top:13px}.board-layout{grid-template-columns:1fr}.board-scroll{min-height:500px;max-height:60vh}.board-inspector{border-left:0;border-top:1px solid #e3e6ed;max-height:none}.board-toolbar{gap:9px;padding:10px}.board-tools a{font-size:.8125rem;padding:9px}.wire-legend{margin-left:0;width:100%}.board-version{font-size:.75rem}.board-segments{font-size:.875rem}.board-inspector .inspector-title{margin-bottom:13px}.node-detail h2{font-size:1.125rem}.board-inspector .detail-icon{float:left;margin-right:12px}.node-kind{margin-bottom:24px}}
+.service-board:has(#board-base:checked) [data-node="base"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-base:checked) [data-detail="base"]{display:block}
+.service-board:has(#board-base:checked) .edge-base{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-base:focus-visible) [data-node="base"]{outline:3px solid #007aff;outline-offset:4px}
+.service-board:has(#board-etax:checked) [data-node="etax"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-etax:checked) [data-detail="etax"]{display:block}
+.service-board:has(#board-etax:checked) .edge-etax{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-etax:focus-visible) [data-node="etax"]{outline:3px solid #007aff;outline-offset:4px}
+.service-board:has(#board-eltax:checked) [data-node="eltax"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-eltax:checked) [data-detail="eltax"]{display:block}
+.service-board:has(#board-eltax:checked) .edge-eltax{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-eltax:focus-visible) [data-node="eltax"]{outline:3px solid #007aff;outline-offset:4px}
+.service-board:has(#board-returns:checked) [data-node="returns"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-returns:checked) [data-detail="returns"]{display:block}
+.service-board:has(#board-returns:checked) .edge-returns{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-returns:focus-visible) [data-node="returns"]{outline:3px solid #007aff;outline-offset:4px}
+.service-board:has(#board-filings:checked) [data-node="filings"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-filings:checked) [data-detail="filings"]{display:block}
+.service-board:has(#board-filings:checked) .edge-filings{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-filings:focus-visible) [data-node="filings"]{outline:3px solid #007aff;outline-offset:4px}
+.service-board:has(#board-n1:checked) [data-node="n1"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-n1:checked) [data-detail="n1"]{display:block}
+.service-board:has(#board-n1:checked) .edge-n1{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-n1:focus-visible) [data-node="n1"]{outline:3px solid #007aff;outline-offset:4px}
+.service-board:has(#board-n2:checked) [data-node="n2"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-n2:checked) [data-detail="n2"]{display:block}
+.service-board:has(#board-n2:checked) .edge-n2{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-n2:focus-visible) [data-node="n2"]{outline:3px solid #007aff;outline-offset:4px}
+.service-board:has(#board-n3:checked) [data-node="n3"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-n3:checked) [data-detail="n3"]{display:block}
+.service-board:has(#board-n3:checked) .edge-n3{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-n3:focus-visible) [data-node="n3"]{outline:3px solid #007aff;outline-offset:4px}
+.service-board:has(#board-n6:checked) [data-node="n6"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-n6:checked) [data-detail="n6"]{display:block}
+.service-board:has(#board-n6:checked) .edge-n6{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-n6:focus-visible) [data-node="n6"]{outline:3px solid #007aff;outline-offset:4px}
+.service-board:has(#board-n7:checked) [data-node="n7"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-n7:checked) [data-detail="n7"]{display:block}
+.service-board:has(#board-n7:checked) .edge-n7{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-n7:focus-visible) [data-node="n7"]{outline:3px solid #007aff;outline-offset:4px}
+.service-board:has(#board-n4:checked) [data-node="n4"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-n4:checked) [data-detail="n4"]{display:block}
+.service-board:has(#board-n4:checked) .edge-n4{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-n4:focus-visible) [data-node="n4"]{outline:3px solid #007aff;outline-offset:4px}
+.service-board:has(#board-n5:checked) [data-node="n5"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-n5:checked) [data-detail="n5"]{display:block}
+.service-board:has(#board-n5:checked) .edge-n5{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-n5:focus-visible) [data-node="n5"]{outline:3px solid #007aff;outline-offset:4px}
+.service-board:has(#board-n8:checked) [data-node="n8"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-n8:checked) [data-detail="n8"]{display:block}
+.service-board:has(#board-n8:checked) .edge-n8{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-n8:focus-visible) [data-node="n8"]{outline:3px solid #007aff;outline-offset:4px}
+
+
+/* Service configuration board. CSS-only selection and highlighted connections. */
+body:has(#service:target) .sidebar{display:none}body:has(#service:target) .main{margin-left:0}body:has(#service:target) .content{max-width:none;padding:22px 24px 30px}
+.service-canvas-screen .page-head{margin-bottom:20px}.board-version{font-size:.8125rem;color:#737381;background:#e7e7ef;border-radius:6px;padding:4px 8px;white-space:nowrap}.service-board{position:relative;border:1px solid #e1e2ea;border-radius:18px;background:white;overflow:hidden;box-shadow:0 5px 20px #25254d04}
+.board-choice{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;opacity:0;pointer-events:none;padding:0!important}
+.board-toolbar{display:flex;align-items:center;gap:18px;padding:12px 16px;border-bottom:1px solid #e9e9ef;background:#fff;flex-wrap:wrap}.board-segments{display:flex;gap:3px;align-items:center;background:#eeeef4;border-radius:9px;padding:3px;font-size:.9375rem}.board-segments>*{padding:8px 13px;border-radius:7px}.board-segments .selected{background:#fff;box-shadow:0 1px 3px #0001;font-weight:600}.board-tools{display:flex;gap:7px}.board-tools a{display:flex;align-items:center;gap:6px;font-size:.9375rem;color:#0069dc;padding:9px 10px;background:#eff5ff;border-radius:9px;min-height:44px}.board-tools svg{width:18px;height:18px}.wire-legend{margin-left:auto;display:flex;align-items:center;gap:7px;color:#6f7180;font-size:.8125rem}.wire-legend i{width:18px;height:2px;background:#a6bacd;display:inline-block}.wire-legend .work-line{background:#ac8ac9;margin-left:8px}
+.board-layout{display:grid;grid-template-columns:minmax(0,1fr) 292px;align-items:stretch}.board-scroll{overflow:auto;min-width:0;background-color:#f8f9fc;background-image:radial-gradient(#d9dee8 .8px,transparent .8px);background-size:18px 18px;max-height:calc(100vh - 265px);min-height:540px}.board-lanes{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:340px 340px 308px;width:988px;background:#f7f8fbe8;border-bottom:1px solid #e3e7ef;backdrop-filter:blur(12px)}.board-lanes span{padding:13px 22px;font-size:.8125rem;font-weight:600;color:#68758b}.board-surface{position:relative;width:988px;height:1108px}.board-wires{position:absolute;inset:0;width:988px;height:1108px;overflow:visible;pointer-events:none}.board-edge{fill:none;stroke:#bccbd9;stroke-width:1.8;transition:stroke .12s,stroke-width .12s}.edge-n1.edge-n2,.edge-n1.edge-n3{stroke:#b79bce}
+.board-node{position:absolute;width:260px;min-height:122px;padding:12px 14px;display:flex;flex-direction:column;border:1px solid #dde3ed;border-radius:13px;background:#fff;box-shadow:0 3px 8px #34425907;cursor:pointer;gap:7px}.board-node.work{border-color:#dcdff0}.node-top{display:flex;align-items:center;gap:8px}.node-symbol{display:grid;place-items:center;width:28px;height:28px;background:#fff0de;color:#ae650d;border-radius:8px;flex-shrink:0}.node-symbol svg{width:19px;height:19px}.work .node-symbol{background:#e8edff;color:#4665ba}.node-category{font-size:.8125rem;color:#6b7182}.node-category.option{background:#f0e8fa;color:#8754aa;padding:2px 6px;border-radius:5px}.drag-grip{margin-left:auto;color:#a8aebb;font-size:21px;line-height:1}.board-node strong{font-size:1rem;line-height:1.45;font-weight:650}.node-tags{display:flex;gap:5px;flex-wrap:wrap}.node-tags span{font-size:.75rem;color:#757d8b;background:#f4f6fa;padding:2px 6px;border-radius:5px}.node-condition{font-size:.8125rem;line-height:1.45;color:#6f7786}.port{position:absolute;top:51px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid #abbccd;z-index:2}.port.in{left:-5px}.port.out{right:-5px}.board-node.input .port.in{display:none}
+.board-inspector{background:white;border-left:1px solid #e3e6ed;padding:18px;min-width:0;max-height:calc(100vh - 265px);overflow:auto}.inspector-title{font-size:.8125rem;color:#7b8290;padding-bottom:16px;border-bottom:1px solid #eeeef3;margin-bottom:18px}.node-detail{display:none}.detail-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#eaf0ff;color:#5271c3;margin-bottom:12px}.detail-icon.input{background:#fff0de;color:#ae650d}.detail-icon svg{width:25px;height:25px}.node-detail h2{font-size:1.125rem;line-height:1.5;margin:0 0 7px}.node-kind{font-size:.8125rem;color:#737b89;margin-bottom:20px}.node-detail .field{font-size:.875rem}.node-detail h3{font-size:.875rem;color:#657080;margin:20px 0 9px}.node-detail select{font-size:.9375rem}.condition-pill{background:#eff4ff;border-radius:9px;padding:10px;display:flex;gap:8px;align-items:flex-start;font-size:.9375rem;line-height:1.6;color:#3c5b92}.condition-pill svg{width:19px;height:19px;flex-shrink:0;margin-top:2px}.detail-links{border:1px solid #e8ebf1;border-radius:9px;overflow:hidden}.detail-links label{display:flex;align-items:center;gap:8px;padding:11px 10px;font-size:.875rem;min-height:44px;cursor:pointer}.detail-links label+label{border-top:1px solid #edf0f4}.detail-links svg{width:17px;height:17px;flex-shrink:0;color:#6b83b1}.detail-links label>span:last-child{margin-left:auto;color:#9ca7b7}.answer-chips{display:flex;gap:7px;margin-top:16px}.answer-chips span{font-size:.8125rem;background:#f2f4f8;color:#687285;border-radius:6px;padding:5px 9px}
+@media(max-width:1000px){.board-layout{grid-template-columns:minmax(0,1fr) 260px}.board-inspector{padding:15px}}
+@media(max-width:760px){body:has(#service:target) .content{padding:20px 12px 105px}.service-canvas-screen .page-head .actions{margin-top:13px}.board-layout{grid-template-columns:1fr}.board-scroll{min-height:500px;max-height:60vh}.board-inspector{border-left:0;border-top:1px solid #e3e6ed;max-height:none}.board-toolbar{gap:9px;padding:10px}.board-tools a{font-size:.8125rem;padding:9px}.wire-legend{margin-left:0;width:100%}.board-version{font-size:.75rem}.board-segments{font-size:.875rem}.board-inspector .inspector-title{margin-bottom:13px}.node-detail h2{font-size:1.125rem}.board-inspector .detail-icon{float:left;margin-right:12px}.node-kind{margin-bottom:24px}}
+.service-board:has(#board-base:checked) [data-node="base"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-base:checked) [data-detail="base"]{display:block}
+.service-board:has(#board-base:checked) .edge-base{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-base:focus-visible) [data-node="base"]{outline:3px solid #007aff;outline-offset:4px}
+.service-board:has(#board-etax:checked) [data-node="etax"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-etax:checked) [data-detail="etax"]{display:block}
+.service-board:has(#board-etax:checked) .edge-etax{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-etax:focus-visible) [data-node="etax"]{outline:3px solid #007aff;outline-offset:4px}
+.service-board:has(#board-eltax:checked) [data-node="eltax"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-eltax:checked) [data-detail="eltax"]{display:block}
+.service-board:has(#board-eltax:checked) .edge-eltax{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-eltax:focus-visible) [data-node="eltax"]{outline:3px solid #007aff;outline-offset:4px}
+.service-board:has(#board-returns:checked) [data-node="returns"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-returns:checked) [data-detail="returns"]{display:block}
+.service-board:has(#board-returns:checked) .edge-returns{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-returns:focus-visible) [data-node="returns"]{outline:3px solid #007aff;outline-offset:4px}
+.service-board:has(#board-filings:checked) [data-node="filings"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-filings:checked) [data-detail="filings"]{display:block}
+.service-board:has(#board-filings:checked) .edge-filings{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-filings:focus-visible) [data-node="filings"]{outline:3px solid #007aff;outline-offset:4px}
+.service-board:has(#board-software:checked) [data-node="software"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-software:checked) [data-detail="software"]{display:block}
+.service-board:has(#board-software:checked) .edge-software{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-software:focus-visible) [data-node="software"]{outline:3px solid #007aff;outline-offset:4px}
+.service-board:has(#board-n1:checked) [data-node="n1"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-n1:checked) [data-detail="n1"]{display:block}
+.service-board:has(#board-n1:checked) .edge-n1{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-n1:focus-visible) [data-node="n1"]{outline:3px solid #007aff;outline-offset:4px}
+.service-board:has(#board-n2:checked) [data-node="n2"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-n2:checked) [data-detail="n2"]{display:block}
+.service-board:has(#board-n2:checked) .edge-n2{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-n2:focus-visible) [data-node="n2"]{outline:3px solid #007aff;outline-offset:4px}
+.service-board:has(#board-n3:checked) [data-node="n3"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-n3:checked) [data-detail="n3"]{display:block}
+.service-board:has(#board-n3:checked) .edge-n3{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-n3:focus-visible) [data-node="n3"]{outline:3px solid #007aff;outline-offset:4px}
+.service-board:has(#board-n6:checked) [data-node="n6"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-n6:checked) [data-detail="n6"]{display:block}
+.service-board:has(#board-n6:checked) .edge-n6{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-n6:focus-visible) [data-node="n6"]{outline:3px solid #007aff;outline-offset:4px}
+.service-board:has(#board-n7:checked) [data-node="n7"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-n7:checked) [data-detail="n7"]{display:block}
+.service-board:has(#board-n7:checked) .edge-n7{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-n7:focus-visible) [data-node="n7"]{outline:3px solid #007aff;outline-offset:4px}
+.service-board:has(#board-n4:checked) [data-node="n4"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-n4:checked) [data-detail="n4"]{display:block}
+.service-board:has(#board-n4:checked) .edge-n4{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-n4:focus-visible) [data-node="n4"]{outline:3px solid #007aff;outline-offset:4px}
+.service-board:has(#board-n5:checked) [data-node="n5"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-n5:checked) [data-detail="n5"]{display:block}
+.service-board:has(#board-n5:checked) .edge-n5{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-n5:focus-visible) [data-node="n5"]{outline:3px solid #007aff;outline-offset:4px}
+.service-board:has(#board-n8:checked) [data-node="n8"]{border-color:#007aff;box-shadow:0 0 0 2px #007aff22,0 4px 12px #007aff12}
+.service-board:has(#board-n8:checked) [data-detail="n8"]{display:block}
+.service-board:has(#board-n8:checked) .edge-n8{stroke:#007aff;stroke-width:2.5}
+.service-board:has(#board-n8:focus-visible) [data-node="n8"]{outline:3px solid #007aff;outline-offset:4px}
 </style>
 </head>
 <body>
@@ -401,129 +533,66 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 </section>
 </div>
 </section>
-<section class="screen" id="service">
-<header class="page-head">
-<div>
-<div class="eyebrow">
-        管理者 / サービス設定
-       </div>
-<div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><h1>
-        決算
-       </h1></div>
-</div>
-<div class="actions">
-<a class="button primary" href="#definition"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg>
-        保存
-       </a>
-</div>
-</header>
-<section class="panel">
-<h2><span class="section-icon teal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7h.01"></path></svg></span>
-       基本情報
-      </h2>
-<div class="form-grid">
-<label class="field">
-        サービス名
-        <input type="text" value="決算"/>
-</label>
-<label class="field">
-        状態
-        <select>
-<option>
-          有効
-         </option>
-<option>
-          無効
-         </option>
-</select>
-</label>
-</div>
-</section>
-<section class="panel">
-<h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span>
-       標準作業とオプション
-      </h2>
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>
-           区分
-          </th>
-<th>
-           作業
-          </th>
-<th>
-           追加方法
-          </th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<span class="badge blue">
-            レギュラー
-           </span>
-</td>
-<td>
-           新規顧客登録の共通準備
-          </td>
-<td>
-           初回の案件作成時に用意
-          </td>
-</tr>
-<tr>
-<td>
-<span class="badge purple">
-            オプション
-           </span>
-</td>
-<td>
-           会計ソフト設定
-          </td>
-<td>
-           必要な案件で選択
-          </td>
-</tr>
-<tr>
-<td>
-<span class="badge gray">
-            イレギュラー
-           </span>
-</td>
-<td>
-           案件ごとの個別対応
-          </td>
-<td>
-           案件画面から追加
-          </td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<section class="panel">
-<h2><span class="section-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span>
-       必要な書類・入力情報
-      </h2>
-<div class="tags">
-<span class="badge gray">
-        定款
-       </span>
-<span class="badge gray">
-        謄本
-       </span>
-<span class="badge gray">
-        過年度申告書
-       </span>
-<span class="badge gray">
-        e-Tax取得状況
-       </span>
-</div>
-<a class="button" href="#documents"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
-       書類・情報を確認
-      </a>
-</section>
+<section class="screen service-canvas-screen" id="service">
+<header class="page-head"><div><div class="eyebrow">サービス設定</div><div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><h1>決算</h1><span class="board-version">第2版</span></div></div><div class="actions"><a class="button" href="#changes">変更の反映</a><a class="button primary" href="#definition">保存</a></div></header>
+<div class="service-board"><input class="board-choice" id="board-base" name="board-node" type="radio"/><input class="board-choice" id="board-etax" name="board-node" type="radio"/><input class="board-choice" id="board-eltax" name="board-node" type="radio"/><input class="board-choice" id="board-returns" name="board-node" type="radio"/><input class="board-choice" id="board-filings" name="board-node" type="radio"/><input class="board-choice" id="board-software" name="board-node" type="radio"/><input checked="" class="board-choice" id="board-n1" name="board-node" type="radio"/><input class="board-choice" id="board-n2" name="board-node" type="radio"/><input class="board-choice" id="board-n3" name="board-node" type="radio"/><input class="board-choice" id="board-n6" name="board-node" type="radio"/><input class="board-choice" id="board-n7" name="board-node" type="radio"/><input class="board-choice" id="board-n4" name="board-node" type="radio"/><input class="board-choice" id="board-n5" name="board-node" type="radio"/><input class="board-choice" id="board-n8" name="board-node" type="radio"/><div class="board-toolbar"><div class="board-segments"><span class="selected">構成</span><a href="#definition">定義一覧</a></div><div class="board-tools"><a href="#document-edit"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>資料・情報</a><a href="#work-edit"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>作業</a></div><div class="wire-legend"><i></i>入力条件<i class="work-line"></i>前工程</div></div>
+<div class="board-layout"><div class="board-scroll"><div class="board-lanes"><span>資料・情報</span><span>作業</span><span>次の作業</span></div><div class="board-surface"><svg aria-label="資料・情報と作業の依存関係" class="board-wires" viewbox="0 0 988 1108"><defs><marker id="board-arrow" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4"><path d="M1 1 6 4 1 7" fill="none" stroke="context-stroke" stroke-width="1.4"></path></marker></defs><path class="board-edge edge-base edge-n1" d="M282 138 C320 138 324 138 362 138" marker-end="url(#board-arrow)"><title>確認完了</title></path><path class="board-edge edge-n1 edge-n2" d="M622 121 C663 121 662 78 702 78" marker-end="url(#board-arrow)"><title>前工程完了</title></path><path class="board-edge edge-n1 edge-n3" d="M622 153 C658 153 665 246 702 246" marker-end="url(#board-arrow)"><title>前工程完了</title></path><path class="board-edge edge-etax edge-n2" d="M282 290 C316 290 321 8 650 8 C680 8 680 92 702 92" marker-end="url(#board-arrow)"><title>取得済・情報確認完了</title></path><path class="board-edge edge-eltax edge-n3" d="M282 460 C316 460 323 170 654 170 C680 170 678 260 702 260" marker-end="url(#board-arrow)"><title>取得済・情報確認完了</title></path><path class="board-edge edge-etax edge-n6" d="M282 328 C321 328 322 360 362 360" marker-end="url(#board-arrow)"><title>未取得</title></path><path class="board-edge edge-eltax edge-n7" d="M282 490 C305 490 316 566 648 566 C685 566 675 482 702 482" marker-end="url(#board-arrow)"><title>未取得</title></path><path class="board-edge edge-returns edge-n4" d="M282 640 C320 640 324 650 362 650" marker-end="url(#board-arrow)"><title>確認完了</title></path><path class="board-edge edge-returns edge-n5" d="M282 674 C315 674 324 736 658 736 C682 736 677 650 702 650" marker-end="url(#board-arrow)"><title>確認完了</title></path><path class="board-edge edge-filings edge-n8" d="M282 818 C320 818 324 818 362 818" marker-end="url(#board-arrow)"><title>未提出・不明</title></path><path class="board-edge edge-software edge-n5" d="M282 986 C310 986 320 1080 656 1080 C690 1080 680 680 702 680" marker-end="url(#board-arrow)"><title>ソフトなし</title></path></svg><label class="board-node input" data-node="base" for="board-base" style="left:22px;top:82px">
+<span class="port in"></span><span class="port out"></span>
+<span class="node-top"><span class="node-symbol"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><span class="node-category">資料</span><span aria-hidden="true" class="drag-grip">⠿</span></span>
+<strong>定款・謄本</strong><span class="node-tags"><span>定款</span><span>謄本</span></span><span class="node-condition">確認完了・両方必須</span>
+</label><label class="board-node input" data-node="etax" for="board-etax" style="left:22px;top:258px">
+<span class="port in"></span><span class="port out"></span>
+<span class="node-top"><span class="node-symbol"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7h.01M12 11v6"></path></svg></span><span class="node-category">情報・資料</span><span aria-hidden="true" class="drag-grip">⠿</span></span>
+<strong>e-Tax</strong><span class="node-tags"><span>取得状況</span><span>ログイン情報</span></span><span class="node-condition">未入力・未提出はリマインド</span>
+</label><label class="board-node input" data-node="eltax" for="board-eltax" style="left:22px;top:426px">
+<span class="port in"></span><span class="port out"></span>
+<span class="node-top"><span class="node-symbol"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7h.01M12 11v6"></path></svg></span><span class="node-category">情報・資料</span><span aria-hidden="true" class="drag-grip">⠿</span></span>
+<strong>eLTAX</strong><span class="node-tags"><span>取得状況</span><span>ログイン情報</span></span><span class="node-condition">未入力・未提出はリマインド</span>
+</label><label class="board-node input" data-node="returns" for="board-returns" style="left:22px;top:594px">
+<span class="port in"></span><span class="port out"></span>
+<span class="node-top"><span class="node-symbol"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><span class="node-category">資料</span><span aria-hidden="true" class="drag-grip">⠿</span></span>
+<strong>過年度の申告書</strong><span class="node-tags"><span>前期</span><span>前々期</span></span><span class="node-condition">確認完了・2期分</span>
+</label><label class="board-node input" data-node="filings" for="board-filings" style="left:22px;top:762px">
+<span class="port in"></span><span class="port out"></span>
+<span class="node-top"><span class="node-symbol"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7h.01M12 11v6"></path></svg></span><span class="node-category">情報</span><span aria-hidden="true" class="drag-grip">⠿</span></span>
+<strong>届出状況</strong><span class="node-tags"><span>提出済</span><span>未提出・不明</span></span><span class="node-condition">回答に応じて判定</span>
+</label><label class="board-node input" data-node="software" for="board-software" style="left:22px;top:930px">
+<span class="port in"></span><span class="port out"></span>
+<span class="node-top"><span class="node-symbol"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7h.01M12 11v6"></path></svg></span><span class="node-category">情報</span><span aria-hidden="true" class="drag-grip">⠿</span></span>
+<strong>会計ソフトの有無</strong><span class="node-tags"><span>あり</span><span>なし</span></span><span class="node-condition">回答に応じて判定</span>
+</label><label class="board-node work" data-node="n1" for="board-n1" style="left:362px;top:82px">
+<span class="port in"></span><span class="port out"></span>
+<span class="node-top"><span class="node-symbol"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><span class="node-category">レギュラー</span><span aria-hidden="true" class="drag-grip">⠿</span></span>
+<strong>OMSのCDB登録</strong><span class="node-tags"><span>TKC OMS</span></span><span class="node-condition">定款・謄本の確認完了</span>
+</label><label class="board-node work" data-node="n2" for="board-n2" style="left:702px;top:22px">
+<span class="port in"></span><span class="port out"></span>
+<span class="node-top"><span class="node-symbol"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><span class="node-category">レギュラー</span><span aria-hidden="true" class="drag-grip">⠿</span></span>
+<strong>電子申告へ登録（e-Tax）</strong><span class="node-tags"><span>TKC 電子申告</span></span><span class="node-condition">情報確認 ＋ CDB登録完了</span>
+</label><label class="board-node work" data-node="n3" for="board-n3" style="left:702px;top:190px">
+<span class="port in"></span><span class="port out"></span>
+<span class="node-top"><span class="node-symbol"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><span class="node-category">レギュラー</span><span aria-hidden="true" class="drag-grip">⠿</span></span>
+<strong>電子申告へ登録（eLTAX）</strong><span class="node-tags"><span>TKC 電子申告</span></span><span class="node-condition">情報確認 ＋ CDB登録完了</span>
+</label><label class="board-node work" data-node="n6" for="board-n6" style="left:362px;top:304px">
+<span class="port in"></span><span class="port out"></span>
+<span class="node-top"><span class="node-symbol"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><span class="node-category">レギュラー</span><span aria-hidden="true" class="drag-grip">⠿</span></span>
+<strong>e-Tax開始届の提出</strong><span class="node-tags"><span>TKC 電子申告</span></span><span class="node-condition">取得状況が「未取得」</span>
+</label><label class="board-node work" data-node="n7" for="board-n7" style="left:702px;top:426px">
+<span class="port in"></span><span class="port out"></span>
+<span class="node-top"><span class="node-symbol"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><span class="node-category">レギュラー</span><span aria-hidden="true" class="drag-grip">⠿</span></span>
+<strong>eLTAX開始届の提出</strong><span class="node-tags"><span>TKC 電子申告</span></span><span class="node-condition">取得状況が「未取得」</span>
+</label><label class="board-node work" data-node="n4" for="board-n4" style="left:362px;top:594px">
+<span class="port in"></span><span class="port out"></span>
+<span class="node-top"><span class="node-symbol"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><span class="node-category">レギュラー</span><span aria-hidden="true" class="drag-grip">⠿</span></span>
+<strong>開始残高登録</strong><span class="node-tags"><span>TKC TPS1000</span></span><span class="node-condition">前期2期分の確認完了</span>
+</label><label class="board-node work" data-node="n5" for="board-n5" style="left:702px;top:594px">
+<span class="port in"></span><span class="port out"></span>
+<span class="node-top"><span class="node-symbol"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><span class="node-category option">オプション</span><span aria-hidden="true" class="drag-grip">⠿</span></span>
+<strong>会計ソフト設定</strong><span class="node-tags"><span>MF記帳代行</span></span><span class="node-condition">前期2期分 ＋ ソフトなし</span>
+</label><label class="board-node work" data-node="n8" for="board-n8" style="left:362px;top:762px">
+<span class="port in"></span><span class="port out"></span>
+<span class="node-top"><span class="node-symbol"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><span class="node-category">レギュラー</span><span aria-hidden="true" class="drag-grip">⠿</span></span>
+<strong>不足する届出の確認・提出</strong><span class="node-tags"><span>TKC eDMS</span></span><span class="node-condition">届出が未提出・不明</span>
+</label></div></div><aside class="board-inspector"><div class="inspector-title">選択中のブロック</div><div class="node-detail" data-detail="base"><div class="detail-icon input"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></div><h2>定款・謄本</h2><div class="node-kind">資料</div><label class="field">入手方法<select><option>ファイル提出</option></select></label><label class="check"><input checked="" type="checkbox"/>リマインド</label><h3>紐付く作業</h3><div class="detail-links"><label for="board-n1"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg><span>OMSのCDB登録</span><span>›</span></label></div></div><div class="node-detail" data-detail="etax"><div class="detail-icon input"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7h.01M12 11v6"></path></svg></div><h2>e-Tax</h2><div class="node-kind">情報・資料</div><label class="field">入手方法<select><option>情報入力・資料提出</option></select></label><label class="check"><input checked="" type="checkbox"/>リマインド</label><h3>紐付く作業</h3><div class="detail-links"><label for="board-n2"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg><span>電子申告へ登録（e-Tax）</span><span>›</span></label><label for="board-n6"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg><span>e-Tax開始届の提出</span><span>›</span></label></div><div class="answer-chips"><span>取得済</span><span>未取得</span></div></div><div class="node-detail" data-detail="eltax"><div class="detail-icon input"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7h.01M12 11v6"></path></svg></div><h2>eLTAX</h2><div class="node-kind">情報・資料</div><label class="field">入手方法<select><option>情報入力・資料提出</option></select></label><label class="check"><input checked="" type="checkbox"/>リマインド</label><h3>紐付く作業</h3><div class="detail-links"><label for="board-n3"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg><span>電子申告へ登録（eLTAX）</span><span>›</span></label><label for="board-n7"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg><span>eLTAX開始届の提出</span><span>›</span></label></div><div class="answer-chips"><span>取得済</span><span>未取得</span></div></div><div class="node-detail" data-detail="returns"><div class="detail-icon input"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></div><h2>過年度の申告書</h2><div class="node-kind">資料</div><label class="field">入手方法<select><option>ファイル提出</option></select></label><label class="check"><input checked="" type="checkbox"/>リマインド</label><h3>紐付く作業</h3><div class="detail-links"><label for="board-n4"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg><span>開始残高登録</span><span>›</span></label><label for="board-n5"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg><span>会計ソフト設定</span><span>›</span></label></div></div><div class="node-detail" data-detail="filings"><div class="detail-icon input"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7h.01M12 11v6"></path></svg></div><h2>届出状況</h2><div class="node-kind">情報</div><label class="field">入手方法<select><option>選択式の情報入力</option></select></label><label class="check"><input checked="" type="checkbox"/>リマインド</label><h3>紐付く作業</h3><div class="detail-links"><label for="board-n8"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg><span>不足する届出の確認・提出</span><span>›</span></label></div></div><div class="node-detail" data-detail="software"><div class="detail-icon input"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7h.01M12 11v6"></path></svg></div><h2>会計ソフトの有無</h2><div class="node-kind">情報</div><label class="field">入手方法<select><option>選択式の情報入力</option></select></label><label class="check"><input checked="" type="checkbox"/>リマインド</label><h3>紐付く作業</h3><div class="detail-links"><label for="board-n5"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg><span>会計ソフト設定</span><span>›</span></label></div></div><div class="node-detail" data-detail="n1"><div class="detail-icon work"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></div><h2>OMSのCDB登録</h2><div class="node-kind">レギュラー</div><label class="field">このサービスでの区分<select><option>レギュラー</option><option>オプション</option></select></label><h3>着手条件</h3><div class="condition-pill"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 6h7v7h11M7 2l4 4-4 4m10-1 4 4-4 4"></path></svg>定款・謄本の確認完了</div><h3>接続元</h3><div class="detail-links"><label for="board-base"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg><span>定款・謄本</span><span>›</span></label></div></div><div class="node-detail" data-detail="n2"><div class="detail-icon work"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></div><h2>電子申告へ登録（e-Tax）</h2><div class="node-kind">レギュラー</div><label class="field">このサービスでの区分<select><option>レギュラー</option><option>オプション</option></select></label><h3>着手条件</h3><div class="condition-pill"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 6h7v7h11M7 2l4 4-4 4m10-1 4 4-4 4"></path></svg>情報確認 ＋ CDB登録完了</div><h3>接続元</h3><div class="detail-links"><label for="board-n1"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg><span>OMSのCDB登録</span><span>›</span></label><label for="board-etax"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg><span>e-Tax</span><span>›</span></label></div></div><div class="node-detail" data-detail="n3"><div class="detail-icon work"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></div><h2>電子申告へ登録（eLTAX）</h2><div class="node-kind">レギュラー</div><label class="field">このサービスでの区分<select><option>レギュラー</option><option>オプション</option></select></label><h3>着手条件</h3><div class="condition-pill"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 6h7v7h11M7 2l4 4-4 4m10-1 4 4-4 4"></path></svg>情報確認 ＋ CDB登録完了</div><h3>接続元</h3><div class="detail-links"><label for="board-n1"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg><span>OMSのCDB登録</span><span>›</span></label><label for="board-eltax"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg><span>eLTAX</span><span>›</span></label></div></div><div class="node-detail" data-detail="n6"><div class="detail-icon work"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></div><h2>e-Tax開始届の提出</h2><div class="node-kind">レギュラー</div><label class="field">このサービスでの区分<select><option>レギュラー</option><option>オプション</option></select></label><h3>着手条件</h3><div class="condition-pill"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 6h7v7h11M7 2l4 4-4 4m10-1 4 4-4 4"></path></svg>取得状況が「未取得」</div><h3>接続元</h3><div class="detail-links"><label for="board-etax"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg><span>e-Tax</span><span>›</span></label></div></div><div class="node-detail" data-detail="n7"><div class="detail-icon work"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></div><h2>eLTAX開始届の提出</h2><div class="node-kind">レギュラー</div><label class="field">このサービスでの区分<select><option>レギュラー</option><option>オプション</option></select></label><h3>着手条件</h3><div class="condition-pill"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 6h7v7h11M7 2l4 4-4 4m10-1 4 4-4 4"></path></svg>取得状況が「未取得」</div><h3>接続元</h3><div class="detail-links"><label for="board-eltax"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg><span>eLTAX</span><span>›</span></label></div></div><div class="node-detail" data-detail="n4"><div class="detail-icon work"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></div><h2>開始残高登録</h2><div class="node-kind">レギュラー</div><label class="field">このサービスでの区分<select><option>レギュラー</option><option>オプション</option></select></label><h3>着手条件</h3><div class="condition-pill"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 6h7v7h11M7 2l4 4-4 4m10-1 4 4-4 4"></path></svg>前期2期分の確認完了</div><h3>接続元</h3><div class="detail-links"><label for="board-returns"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg><span>過年度の申告書</span><span>›</span></label></div></div><div class="node-detail" data-detail="n5"><div class="detail-icon work"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></div><h2>会計ソフト設定</h2><div class="node-kind">オプション</div><label class="field">このサービスでの区分<select><option>オプション</option><option>レギュラー</option></select></label><h3>着手条件</h3><div class="condition-pill"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 6h7v7h11M7 2l4 4-4 4m10-1 4 4-4 4"></path></svg>前期2期分 ＋ ソフトなし</div><h3>接続元</h3><div class="detail-links"><label for="board-returns"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg><span>過年度の申告書</span><span>›</span></label><label for="board-software"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg><span>会計ソフトの有無</span><span>›</span></label></div><label class="field">追加条件<select><option>会計ソフトがない</option></select></label></div><div class="node-detail" data-detail="n8"><div class="detail-icon work"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></div><h2>不足する届出の確認・提出</h2><div class="node-kind">レギュラー</div><label class="field">このサービスでの区分<select><option>レギュラー</option><option>オプション</option></select></label><h3>着手条件</h3><div class="condition-pill"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 6h7v7h11M7 2l4 4-4 4m10-1 4 4-4 4"></path></svg>届出が未提出・不明</div><h3>接続元</h3><div class="detail-links"><label for="board-filings"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg><span>届出状況</span><span>›</span></label></div></div></aside></div></div>
 </section>
 <section class="screen" id="documents">
 <header class="page-head">
