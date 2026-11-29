@@ -123,57 +123,88 @@ body:has(#upload:target) .sidebar a[href="#portal"] svg{color:white}
 body:has(#portal-pending:target) .sidebar a[href="#portal"] svg{color:white}
 body:has(#portal-filled:target) .sidebar a[href="#portal"] svg{color:white}
 body:has(#portal:target) .roles a[href="#portal"],body:has(#upload:target) .roles a[href="#portal"],body:has(#portal-pending:target) .roles a[href="#portal"],body:has(#portal-filled:target) .roles a[href="#portal"]{background:white;color:#1c1c1e;box-shadow:0 1px 3px #00000016;font-weight:600}
+
+
+/* iOS composition: translucent navigation, large titles and inset groups. */
+:root{--bg:#f2f2f7;--ink:#151518;--muted:#85858e;--line:#e8e8ed}
+body{letter-spacing:-.15px}.main{min-height:100vh}
+.sidebar{width:218px;background:#ececf2b8;border-right:1px solid #dedee64d;padding:27px 12px}
+.brand{display:flex;align-items:center;gap:10px;font-size:23px;letter-spacing:-.6px;padding:0 12px;margin-bottom:32px}
+.brand-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;color:white;background:linear-gradient(145deg,#369bff,#0067ef);font-size:21px;font-weight:650;box-shadow:0 3px 8px #007aff26}
+.sidebar small{font-size:10px;color:#93939c;margin-top:23px}.sidebar a{font-size:12px;min-height:37px;margin:3px 0;border-radius:10px}
+.main{margin-left:218px}.topbar{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:1fr auto 1fr;gap:15px;height:64px;background:#f7f7fbbf;backdrop-filter:blur(28px) saturate(160%);-webkit-backdrop-filter:blur(28px) saturate(160%);padding:10px 28px;border-bottom:1px solid #ffffff99}
+.back-home{display:inline-flex;gap:7px;align-items:center;justify-self:start;font-size:12px;color:#007aff;white-space:nowrap}.back-home>span{font-size:29px;line-height:1;font-weight:300}
+.topbar .roles{width:280px;background:#dedee780;border:1px solid #ffffff65;padding:3px;border-radius:10px}.roles a{font-size:11px;line-height:1.5;padding:5px 10px;border-radius:7px}
+.profile{justify-self:end;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e1e9f7;color:#5f779b;font-size:12px;font-weight:600;border:2px solid white}
+.content{padding:28px 30px 40px;max-width:1580px}.screen{scroll-margin-top:90px}.page-head{align-items:flex-end;margin-bottom:22px;gap:14px}.page-head .eyebrow{font-size:11px;color:#8e8e93;margin-bottom:7px}.page-head h1{font-size:34px;font-weight:750;letter-spacing:-1.3px}.page-head .actions{padding-bottom:2px}.page-head .actions .button{background:#e5ebf680;color:#007aff;border-radius:30px;padding:8px 14px;font-weight:600}
+.tabs{padding:3px;border:1px solid #dedee766;box-shadow:inset 0 1px 1px #00000002;border-radius:10px;background:#e3e3ebaa;margin-bottom:18px}.tabs .button{font-size:11px;padding:5px 15px;border-radius:7px}.tabs .primary{box-shadow:0 2px 5px #00000012,0 0 1px #0000000a!important}
+.task-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.task-card,.task-card.blue,.task-card.purple,.task-card.green{background:#fff;border:1px solid #e9e9ef;border-radius:20px;box-shadow:0 3px 10px #26264d04;padding:14px;aspect-ratio:1;gap:8px}
+.task-card.gray{background:#fbfbfd}.task-card>div{display:flex;flex-direction:column;align-items:flex-start;min-height:0}.task-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:5px;margin-bottom:10px}.task-icon{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:16px;font-weight:600}
+.task-icon.blue{background:#007aff;color:white}.task-icon.purple{background:#af52de;color:white}.task-icon.green{background:#34c759;color:white}.task-icon.gray{background:#e9e9ef;color:#a0a0aa}
+.task-top .badge{background:transparent;padding:0;color:#8e8e93;font-size:10px;white-space:nowrap}.task-top .badge.blue{color:#007aff}.task-top .badge.purple{color:#a145c5}.task-top .badge.green{color:#299e4b}
+.task-card h3{font-size:14px;line-height:1.45;font-weight:650;letter-spacing:-.4px;margin:0 0 5px}.task-card .company{font-size:11px;margin:0 0 9px;color:#8e8e93}.task-card .button{align-self:flex-start;font-size:10px;border-radius:20px;padding:5px 10px;min-height:26px;background:#f1f5ff;color:#007aff;font-weight:650}.task-card .badge{border-radius:5px}
+.panel{border-radius:17px;box-shadow:0 1px 0 #00000002;padding:18px}.panel>h2{font-size:13px;font-weight:650;letter-spacing:-.2px;color:#5e5e66;margin-bottom:15px}
+.stats .panel{padding:16px 18px}.stats .panel h2{font-size:11px;color:#8e8e93;margin-bottom:7px}.stats strong{font-size:22px;font-weight:700}.stats p{margin:6px 0 0;font-size:11px}
+.settings-list{background:white;border-radius:16px;overflow:hidden;margin-bottom:16px;box-shadow:0 1px 0 #00000002}.settings-list>a{display:flex;align-items:center;gap:12px;min-height:58px;padding:12px 17px;position:relative}.settings-list>a:not(:last-child):after{content:"";position:absolute;bottom:0;left:60px;right:0;height:1px;background:#e9e9ee}.settings-list>a:hover{background:#f9f9fc}.settings-list strong{font-weight:500;font-size:14px}.setting-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:7px;font-size:18px;font-weight:500;color:white}.setting-icon.blue{background:#007aff}.setting-icon.orange{background:#ff9500}.setting-icon.purple{background:#af52de}.row-count{margin-left:auto;color:#8e8e93;font-size:12px}.chevron{color:#c4c4ca;font-size:23px;font-weight:300;margin-left:auto;line-height:1}.row-count+.chevron{margin-left:0}
+.form-grid{gap:0 18px}.field{font-size:11px;color:#85858f;margin-bottom:15px}input,select,textarea{background:#f5f5f9;border:1px solid #ededf2;border-radius:10px;font-size:13px;min-height:37px}textarea{line-height:1.65}select{padding-right:25px}.check{justify-content:space-between;flex-direction:row-reverse;min-height:36px}input[type=checkbox]{appearance:none;-webkit-appearance:none;width:38px;min-width:38px;height:23px;min-height:23px;border-radius:20px;background:#e5e5ea;border:0;position:relative;padding:0;cursor:pointer}input[type=checkbox]:before{content:"";position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;background:white;box-shadow:0 1px 3px #0003}input[type=checkbox]:checked{background:#34c759}input[type=checkbox]:checked:before{left:17px}
+.event{padding:15px 0;border-color:#ededf2}.event h3{font-size:13px;font-weight:600}.event p{font-size:12px;color:#63636b}.event .meta{font-size:10px;color:#9898a1}.table-wrap{border-radius:17px}th{font-size:10px;background:#fafafd;color:#92929b}td{font-size:12px;border-color:#ededf2}.button{border-radius:10px}details{border-top:1px solid #f0f0f4;padding-top:10px}summary{font-size:11px}
+.tabbar{display:none}
+@media(max-width:760px){.sidebar{display:none}.main{margin-left:0}.topbar{height:59px;padding:10px 16px;grid-template-columns:auto 1fr auto;gap:10px}.back-home{font-size:0;gap:0}.back-home>span{font-size:31px}.topbar .roles{width:100%;max-width:310px;justify-self:center}.roles a{font-size:11px;padding:5px 7px}.profile{width:29px;height:29px;font-size:11px}.content{padding:21px 16px 100px}.page-head{margin-bottom:18px}.page-head h1{font-size:32px;letter-spacing:-1.2px}.page-head .eyebrow{font-size:10px;margin-bottom:6px}.page-head .actions{margin-top:12px}.page-head .actions .button{padding:6px 11px;min-height:28px;font-size:10px}.task-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.task-card,.task-card.blue,.task-card.purple,.task-card.green{padding:12px;border-radius:18px;gap:5px}.task-top{margin-bottom:8px}.task-icon{width:25px;height:25px;border-radius:8px;font-size:15px}.task-card h3{font-size:12px;line-height:1.4;margin-bottom:4px}.task-card .company{font-size:10px;margin-bottom:6px}.task-card .badge{font-size:9px}.task-top .badge{font-size:9px}.task-card .button{font-size:9px;min-height:23px;padding:4px 8px}.tabs{margin-bottom:15px}.tabs .button{padding:5px 13px;font-size:11px}.panel{padding:16px;border-radius:16px}.settings-list{border-radius:15px}.settings-list>a{min-height:56px;padding:12px 15px}.form-grid{gap:0}.tabbar{display:flex;position:fixed;bottom:12px;left:12px;right:12px;z-index:20;gap:3px;padding:7px;background:#fafafbd9;border:1px solid #ffffffb3;border-radius:27px;backdrop-filter:blur(30px) saturate(160%);-webkit-backdrop-filter:blur(30px) saturate(160%);box-shadow:0 5px 25px #22223812,0 0 1px #ffffff;transform:translateZ(0)}.tabbar a{display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:44px;border-radius:20px;color:#8e8e93;font-size:9px;font-weight:500}.tabbar svg{width:19px;height:19px}.screen{scroll-margin-top:80px}.two{gap:12px}.stats{gap:9px}}
+body:has(#tasks:target) .tabbar a[href="#tasks"],body:has(#tasks-ready:target) .tabbar a[href="#tasks"],body:has(#task:target) .tabbar a[href="#tasks"],body:has(#task-ready:target) .tabbar a[href="#tasks"],body:has(#task-b:target) .tabbar a[href="#tasks"],body:has(#task-c:target) .tabbar a[href="#tasks"],body:has(#task-c-ready:target) .tabbar a[href="#tasks"],body:has(#task-waiting:target) .tabbar a[href="#tasks"],body:has(#task-return:target) .tabbar a[href="#tasks"],body:has(#task-done:target) .tabbar a[href="#tasks"],body:has(#return-compose:target) .tabbar a[href="#tasks"]{background:#e3edff;color:#007aff}
+body:has(#customer:target) .tabbar a[href="#customer"],body:has(#customer-d:target) .tabbar a[href="#customer"],body:has(#customer-b:target) .tabbar a[href="#customer"],body:has(#case-work:target) .tabbar a[href="#customer"],body:has(#review-documents:target) .tabbar a[href="#customer"],body:has(#taxsys:target) .tabbar a[href="#customer"]{background:#e3edff;color:#007aff}
+body:has(#masters:target) .tabbar a[href="#masters"],body:has(#empty:target) .tabbar a[href="#masters"],body:has(#service:target) .tabbar a[href="#masters"],body:has(#documents:target) .tabbar a[href="#masters"],body:has(#document-edit:target) .tabbar a[href="#masters"],body:has(#work-master:target) .tabbar a[href="#masters"],body:has(#work-edit:target) .tabbar a[href="#masters"],body:has(#definition:target) .tabbar a[href="#masters"],body:has(#changes:target) .tabbar a[href="#masters"]{background:#e3edff;color:#007aff}
+body:has(#portal:target) .tabbar a[href="#portal"],body:has(#upload:target) .tabbar a[href="#portal"],body:has(#portal-pending:target) .tabbar a[href="#portal"],body:has(#portal-filled:target) .tabbar a[href="#portal"]{background:#e3edff;color:#007aff}
+body:has(#overview:target) .tabbar a[href="#overview"],body:has(#sales:target) .tabbar a[href="#overview"],body:has(#billing:target) .tabbar a[href="#overview"],body:has(#staff:target) .tabbar a[href="#overview"]{background:#e3edff;color:#007aff}
 </style>
 </head>
 <body>
 <aside class="sidebar">
-<div class="brand">
-    SBxDX
-   </div>
+<div class="brand"><span class="brand-icon">S</span><span>SBxDX</span></div>
 <nav>
 <small>
      確認入口
     </small>
-<a href="#overview"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M3 10 10 4l7 6v8h-5v-5H8v5H3z"></path></svg>
+<a href="#overview"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><path d="M3 10 10 4l7 6v8h-5v-5H8v5H3z"></path></svg>
      ホーム
     </a>
 <small>
      日々の業務
     </small>
-<a href="#tasks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="m4 10 4 4 8-9"></path></svg>
+<a href="#tasks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><path d="m4 10 4 4 8-9"></path></svg>
      タスクを選ぶ
     </a>
-<a href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M3 4h14v10H9l-4 3v-3H3z"></path></svg>
+<a href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><path d="M3 4h14v10H9l-4 3v-3H3z"></path></svg>
      顧客・共有履歴
     </a>
-<a href="#sales"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M3 17V9h4v8zm5 0V5h4v12zm5 0V2h4v15z"></path></svg>
+<a href="#sales"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><path d="M3 17V9h4v8zm5 0V5h4v12zm5 0V2h4v15z"></path></svg>
      営業・受注
     </a>
-<a href="#billing"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M4 2h12v16l-3-2-3 2-3-2-3 2zM7 6h6M7 10h6"></path></svg>
+<a href="#billing"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><path d="M4 2h12v16l-3-2-3 2-3-2-3 2zM7 6h6M7 10h6"></path></svg>
      請求・入金
     </a>
-<a href="#staff"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8-1a2 2 0 1 0 0-4m-12 13v-2c0-5 8-5 8 0v2zm11 0h4v-2c0-2-1-3-3-3"></path></svg>
+<a href="#staff"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><path d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8-1a2 2 0 1 0 0-4m-12 13v-2c0-5 8-5 8 0v2zm11 0h4v-2c0-2-1-3-3-3"></path></svg>
      担当・引継ぎ
     </a>
 <small>
      業務の設定
     </small>
-<a href="#masters"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M3 3h5v5H3zm9 0h5v5h-5zM3 12h5v5H3zm9 0h5v5h-5z"></path></svg>
+<a href="#masters"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><path d="M3 3h5v5H3zm9 0h5v5h-5zM3 12h5v5H3zm9 0h5v5h-5z"></path></svg>
      業務マスター
     </a>
-<a href="#definition"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M5 2h8l3 3v13H5zM8 8h5M8 11h5M8 14h3"></path></svg>
+<a href="#definition"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><path d="M5 2h8l3 3v13H5zM8 8h5M8 11h5M8 14h3"></path></svg>
      業務定義・変更
     </a>
 <small>
      顧客画面
     </small>
-<a href="#portal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M10 13V2m-4 4 4-4 4 4M3 11v6h14v-6"></path></svg>
+<a href="#portal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><path d="M10 13V2m-4 4 4-4 4 4M3 11v6h14v-6"></path></svg>
      顧客ポータル
     </a>
 </nav>
 </aside>
 <div class="main">
-<div class="topbar">
+<div class="topbar"><a class="back-home" href="#overview"><span aria-hidden="true">‹</span> ワークスペース</a>
 <div class="roles">
 <a href="#masters">
       管理者
@@ -185,7 +216,7 @@ body:has(#portal:target) .roles a[href="#portal"],body:has(#upload:target) .role
       クライアント
      </a>
 </div>
-</div>
+<a aria-label="担当・引継ぎ" class="profile" href="#staff">田</a></div>
 <main class="content">
 <section class="screen" id="overview">
 <header class="page-head">
@@ -239,7 +270,7 @@ body:has(#portal:target) .roles a[href="#portal"],body:has(#upload:target) .role
        </a>
 </section>
 </div>
-</section>
+<div class="settings-list"><a href="#sales"><strong>営業・受注</strong><span class="chevron">›</span></a><a href="#billing"><strong>請求・入金</strong><span class="chevron">›</span></a><a href="#staff"><strong>担当・引継ぎ</strong><span class="chevron">›</span></a><a href="#definition"><strong>業務定義・変更</strong><span class="chevron">›</span></a></div></section>
 <section class="screen" id="masters">
 <header class="page-head">
 <div>
@@ -256,50 +287,10 @@ body:has(#portal:target) .roles a[href="#portal"],body:has(#upload:target) .role
        </a>
 </div>
 </header>
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>
-          登録するもの
-         </th>
-<th>
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-          サービス
-         </td>
-<td>
-<a class="button" href="#service">
-           開く
-          </a>
-</td>
-</tr>
-<tr>
-<td>
-          必要書類・情報
-         </td>
-<td>
-<a class="button" href="#documents">
-           開く
-          </a>
-</td>
-</tr>
-<tr>
-<td>
-          作業
-         </td>
-<td>
-<a class="button" href="#work-master">
-           開く
-          </a>
-</td>
-</tr>
-</tbody>
-</table>
+<div class="settings-list">
+<a href="#service"><span class="setting-icon blue">S</span><strong>サービス</strong><span class="row-count">決算</span><span class="chevron">›</span></a>
+<a href="#documents"><span class="setting-icon orange">≡</span><strong>必要書類・情報</strong><span class="chevron">›</span></a>
+<a href="#work-master"><span class="setting-icon purple">✓</span><strong>作業</strong><span class="chevron">›</span></a>
 </div>
 <a class="button" href="#empty">
       新規登録
@@ -1124,10 +1115,10 @@ body:has(#portal:target) .roles a[href="#portal"],body:has(#upload:target) .role
 </div>
 <div class="task-grid">
 <article class="task-card gray">
-<div>
-<span class="badge gray">
+<div><div class="task-top"><span class="task-icon gray">−</span><span class="badge gray">
          差し戻し
-        </span>
+        </span></div>
+
 <h3>
          開始残高登録
         </h3>
@@ -1143,10 +1134,10 @@ body:has(#portal:target) .roles a[href="#portal"],body:has(#upload:target) .role
        </a>
 </article>
 <article class="task-card blue">
-<div>
-<span class="badge blue">
+<div><div class="task-top"><span class="task-icon blue">↗</span><span class="badge blue">
          着手可
-        </span>
+        </span></div>
+
 <h3>
          電子申告へ登録（e-Tax）
         </h3>
@@ -1162,10 +1153,10 @@ body:has(#portal:target) .roles a[href="#portal"],body:has(#upload:target) .role
        </a>
 </article>
 <article class="task-card purple">
-<div>
-<span class="badge purple">
+<div><div class="task-top"><span class="task-icon purple">✓</span><span class="badge purple">
          確保済み
-        </span>
+        </span></div>
+
 <h3>
          OMSのCDB登録
         </h3>
@@ -1181,10 +1172,10 @@ body:has(#portal:target) .roles a[href="#portal"],body:has(#upload:target) .role
        </a>
 </article>
 <article class="task-card blue">
-<div>
-<span class="badge blue">
+<div><div class="task-top"><span class="task-icon blue">↗</span><span class="badge blue">
          着手可
-        </span>
+        </span></div>
+
 <h3>
          電子申告開始届の提出（e-Tax）
         </h3>
@@ -1200,10 +1191,10 @@ body:has(#portal:target) .roles a[href="#portal"],body:has(#upload:target) .role
        </a>
 </article>
 <article class="task-card gray">
-<div>
-<span class="badge gray">
+<div><div class="task-top"><span class="task-icon gray">−</span><span class="badge gray">
          資料・情報待ち
-        </span>
+        </span></div>
+
 <h3>
          電子申告へ登録（eLTAX）
         </h3>
@@ -1219,10 +1210,10 @@ body:has(#portal:target) .roles a[href="#portal"],body:has(#upload:target) .role
        </a>
 </article>
 <article class="task-card green">
-<div>
-<span class="badge green">
+<div><div class="task-top"><span class="task-icon green">✓</span><span class="badge green">
          完了
-        </span>
+        </span></div>
+
 <h3>
          OMSのCDB登録
         </h3>
@@ -1257,10 +1248,10 @@ body:has(#portal:target) .roles a[href="#portal"],body:has(#upload:target) .role
 </header>
 <div class="task-grid">
 <article class="task-card blue">
-<div>
-<span class="badge blue">
+<div><div class="task-top"><span class="task-icon blue">↗</span><span class="badge blue">
          着手可
-        </span>
+        </span></div>
+
 <h3>
          電子申告へ登録（e-Tax）
         </h3>
@@ -1276,10 +1267,10 @@ body:has(#portal:target) .roles a[href="#portal"],body:has(#upload:target) .role
        </a>
 </article>
 <article class="task-card blue">
-<div>
-<span class="badge blue">
+<div><div class="task-top"><span class="task-icon blue">↗</span><span class="badge blue">
          着手可
-        </span>
+        </span></div>
+
 <h3>
          電子申告開始届の提出（e-Tax）
         </h3>
@@ -2539,5 +2530,5 @@ body:has(#portal:target) .roles a[href="#portal"],body:has(#upload:target) .role
 </section>
 </main>
 </div>
-</body>
+<nav aria-label="メインメニュー" class="tabbar"><a href="#tasks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="m4 10 4 4 8-9"></path></svg><span>タスク</span></a><a href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M3 4h14v10H9l-4 3v-3H3z"></path></svg><span>顧客</span></a><a href="#masters"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M3 3h5v5H3zm9 0h5v5h-5zM3 12h5v5H3zm9 0h5v5h-5z"></path></svg><span>設定</span></a><a href="#portal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M10 13V2m-4 4 4-4 4 4M3 11v6h14v-6"></path></svg><span>ポータル</span></a><a href="#overview"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M3 10 10 4l7 6v8h-5v-5H8v5H3z"></path></svg><span>その他</span></a></nav></body>
 </html>
