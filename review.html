@@ -191,6 +191,21 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 .roles a{white-space:nowrap}.topbar .roles{width:370px}
 @media(max-width:760px){.topbar .roles{width:100%}.task-card,.task-card.blue,.task-card.purple,.task-card.green{aspect-ratio:auto;min-width:0;width:100%;min-height:258px}.task-card h3{overflow-wrap:anywhere}}
 @media(max-width:360px){.task-card,.task-card.blue,.task-card.purple,.task-card.green{min-height:245px}}
+
+
+/* Object cues, status markers and related-record chips */
+.title-row{display:flex;align-items:center;gap:12px;min-width:0}.page-icon{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border-radius:14px;box-shadow:inset 0 1px 0 #ffffff55}.page-icon svg{width:27px;height:27px}
+.page-icon.blue,.section-icon.blue{background:#e4efff;color:#0063d7}.page-icon.orange,.section-icon.orange{background:#fff0da;color:#b86600}.page-icon.purple,.section-icon.purple{background:#efe6fb;color:#8645b5}.page-icon.teal,.section-icon.teal{background:#dff3f1;color:#227c76}.page-icon.green,.section-icon.green{background:#e2f4e8;color:#2a7b46}
+.panel>h2{display:flex;align-items:center;gap:10px}.section-icon{display:inline-grid;place-items:center;flex-shrink:0;width:30px;height:30px;border-radius:9px}.section-icon svg{width:20px;height:20px}
+.button{gap:7px}.button>svg{width:18px;height:18px;flex-shrink:0}
+.event{position:relative;padding-left:45px}.event:first-of-type{padding-left:45px}.event-icon{position:absolute;left:0;top:15px;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#f0f0f6;color:#687082}.event:first-of-type .event-icon{top:0}
+.event-icon.orange{background:#fff0da;color:#b86600}.event-icon.purple{background:#efe6fb;color:#8645b5}.event-icon.green{background:#e2f4e8;color:#2a7b46}.event-icon svg{width:20px;height:20px}
+.relation-tag{display:inline-block;padding:3px 7px;margin:3px 5px 0 0;border-radius:6px;background:#f2f3f8;color:#626578;font-size:.8125rem}
+.cell-icon{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:7px;vertical-align:middle;margin-right:9px;flex-shrink:0;background:#eff3fb;color:#54779d}.cell-icon svg{width:18px;height:18px}.cell-icon.orange{background:#fff0da;color:#b86600}.cell-icon.teal{background:#dff3f1;color:#227c76}.cell-icon.green{background:#e2f4e8;color:#2a7b46}
+.person-avatar{display:inline-grid;place-items:center;width:30px;height:30px;background:#eae4f7;color:#7954a6;border-radius:50%;margin-right:10px;font-size:.875rem;font-weight:600}.field-icon{display:none}
+.stats .panel{position:relative}.stats .panel h2{font-size:.9375rem}.stats .section-icon{width:32px;height:32px}.stats strong{padding-left:42px}.stats p{padding-left:42px}.task-top .badge:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:middle}
+#portal .panel:has(.badge.red),#task-return .panel:has(.badge.red){border:1px solid #f4d9d4;background:#fffdfc}
+@media(max-width:760px){.title-row{gap:10px;align-items:center}.page-icon{width:38px;height:38px;border-radius:12px}.page-icon svg{width:24px;height:24px}.title-row h1{font-size:2.125rem}.panel>h2{gap:9px}.section-icon{width:28px;height:28px}.section-icon svg{width:19px;height:19px}.event{padding-left:39px}.event:first-of-type{padding-left:39px}.event-icon{width:28px;height:28px}.event-icon svg{width:18px;height:18px}.event .between{gap:7px}.event .badge{font-size:.8125rem}.stats strong,.stats p{padding-left:37px}.button{gap:6px}}
 </style>
 </head>
 <body>
@@ -200,40 +215,40 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <small>
      確認入口
     </small>
-<a href="#overview"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><path d="M3 10 10 4l7 6v8h-5v-5H8v5H3z"></path></svg>
+<a href="#overview"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M3 10 10 4l7 6v8h-5v-5H8v5H3z"></path></svg>
      ホーム
     </a>
 <small>
      日々の業務
     </small>
-<a href="#tasks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><path d="m4 10 4 4 8-9"></path></svg>
+<a href="#tasks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="m4 10 4 4 8-9"></path></svg>
      タスクを選ぶ
     </a>
-<a href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><path d="M3 4h14v10H9l-4 3v-3H3z"></path></svg>
+<a href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M3 4h14v10H9l-4 3v-3H3z"></path></svg>
      顧客・共有履歴
     </a>
-<a href="#sales"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><path d="M3 17V9h4v8zm5 0V5h4v12zm5 0V2h4v15z"></path></svg>
+<a href="#sales"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M3 17V9h4v8zm5 0V5h4v12zm5 0V2h4v15z"></path></svg>
      営業・受注
     </a>
-<a href="#billing"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><path d="M4 2h12v16l-3-2-3 2-3-2-3 2zM7 6h6M7 10h6"></path></svg>
+<a href="#billing"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M4 2h12v16l-3-2-3 2-3-2-3 2zM7 6h6M7 10h6"></path></svg>
      請求・入金
     </a>
-<a href="#staff"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><path d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8-1a2 2 0 1 0 0-4m-12 13v-2c0-5 8-5 8 0v2zm11 0h4v-2c0-2-1-3-3-3"></path></svg>
+<a href="#staff"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8-1a2 2 0 1 0 0-4m-12 13v-2c0-5 8-5 8 0v2zm11 0h4v-2c0-2-1-3-3-3"></path></svg>
      担当・引継ぎ
     </a>
 <small>
      業務の設定
     </small>
-<a href="#masters"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><path d="M3 3h5v5H3zm9 0h5v5h-5zM3 12h5v5H3zm9 0h5v5h-5z"></path></svg>
+<a href="#masters"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M3 3h5v5H3zm9 0h5v5h-5zM3 12h5v5H3zm9 0h5v5h-5z"></path></svg>
      業務マスター
     </a>
-<a href="#definition"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><path d="M5 2h8l3 3v13H5zM8 8h5M8 11h5M8 14h3"></path></svg>
+<a href="#definition"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M5 2h8l3 3v13H5zM8 8h5M8 11h5M8 14h3"></path></svg>
      業務定義・変更
     </a>
 <small>
      顧客画面
     </small>
-<a href="#portal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><path d="M10 13V2m-4 4 4-4 4 4M3 11v6h14v-6"></path></svg>
+<a href="#portal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M10 13V2m-4 4 4-4 4 4M3 11v6h14v-6"></path></svg>
      顧客ポータル
     </a>
 </nav>
@@ -259,48 +274,48 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         ワークスペース
        </div>
-<h1>
+<div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m3 10 9-8 9 8v11h-6v-7H9v7H3z"></path></svg></span><h1>
         ホーム
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
 </div>
 </header>
 <div class="two">
 <section class="panel">
-<h2>
+<h2><span class="section-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"></path></svg></span>
         管理者
        </h2>
 <div class="actions">
-<a class="button primary" href="#masters">
+<a class="button primary" href="#masters"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
          業務マスター
         </a>
-<a class="button" href="#customer">
+<a class="button" href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"></path><path d="M8 8h8M8 12h5"></path></svg>
          顧客・共有履歴
         </a>
-<a class="button" href="#sales">
+<a class="button" href="#sales"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m10 14 4-4M8 16l-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2 1 2-2a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0" transform="translate(1 -1)"></path></svg>
          営業・受注
         </a>
 </div>
 </section>
 <section class="panel">
-<h2>
+<h2><span class="section-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"></path></svg></span>
         パート
        </h2>
 <div class="actions">
-<a class="button primary" href="#tasks">
+<a class="button primary" href="#tasks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
          タスクを選ぶ
         </a>
-<a class="button" href="#task">
+<a class="button" href="#task"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg>
          自分の作業
         </a>
 </div>
 </section>
 <section class="panel">
-<h2>
+<h2><span class="section-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"></path></svg></span>
         クライアント
        </h2>
-<a class="button primary" href="#portal">
+<a class="button primary" href="#portal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m10 14 4-4M8 16l-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2 1 2-2a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0" transform="translate(1 -1)"></path></svg>
         顧客ポータル
        </a>
 </section>
@@ -312,22 +327,22 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         管理者 / マスター
        </div>
-<h1>
+<div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" fill="white" r="2"></circle><circle cx="15" cy="12" fill="white" r="2"></circle><circle cx="8" cy="18" fill="white" r="2"></circle></svg></span><h1>
         業務マスター
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
-<a class="button" href="#definition">
+<a class="button" href="#definition"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
         業務定義
        </a>
 </div>
 </header>
 <div class="settings-list">
-<a href="#service"><span class="setting-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><strong>サービス</strong><span class="row-count">決算</span><span class="chevron">›</span></a>
-<a href="#documents"><span class="setting-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"></path></svg></span><strong>必要書類・情報</strong><span class="chevron">›</span></a>
-<a href="#work-master"><span class="setting-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><strong>作業</strong><span class="chevron">›</span></a>
+<a href="#service"><span class="setting-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><strong>サービス</strong><span class="row-count">決算</span><span class="chevron">›</span></a>
+<a href="#documents"><span class="setting-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"></path></svg></span><strong>必要書類・情報</strong><span class="chevron">›</span></a>
+<a href="#work-master"><span class="setting-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><strong>作業</strong><span class="chevron">›</span></a>
 </div>
-<a class="button" href="#empty">
+<a class="button" href="#empty"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
       新規登録
      </a>
 </section>
@@ -337,49 +352,49 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         管理者 / 初回設定
        </div>
-<h1>
+<div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></span><h1>
         新規登録
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
 </div>
 </header>
 <div class="two">
 <section class="panel">
-<h2>
+<h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span>
         サービス
        </h2>
 <div class="empty">
 <strong>
          登録はまだありません
         </strong>
-<a class="button primary" href="#service">
+<a class="button primary" href="#service"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
          サービスを追加
         </a>
 </div>
 </section>
 <section class="panel">
-<h2>
+<h2><span class="section-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span>
         必要書類・情報
        </h2>
 <div class="empty">
 <strong>
          登録はまだありません
         </strong>
-<a class="button primary" href="#document-edit">
+<a class="button primary" href="#document-edit"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
          書類・情報を追加
         </a>
 </div>
 </section>
 <section class="panel">
-<h2>
+<h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span>
         作業
        </h2>
 <div class="empty">
 <strong>
          登録はまだありません
         </strong>
-<a class="button primary" href="#work-edit">
+<a class="button primary" href="#work-edit"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
          作業を追加
         </a>
 </div>
@@ -392,18 +407,18 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         管理者 / サービス設定
        </div>
-<h1>
+<div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span><h1>
         決算
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
-<a class="button primary" href="#definition">
+<a class="button primary" href="#definition"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg>
         保存
        </a>
 </div>
 </header>
 <section class="panel">
-<h2>
+<h2><span class="section-icon teal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7h.01"></path></svg></span>
        基本情報
       </h2>
 <div class="form-grid">
@@ -425,7 +440,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 </div>
 </section>
 <section class="panel">
-<h2>
+<h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span>
        標準作業とオプション
       </h2>
 <div class="table-wrap">
@@ -488,7 +503,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 </div>
 </section>
 <section class="panel">
-<h2>
+<h2><span class="section-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span>
        必要な書類・入力情報
       </h2>
 <div class="tags">
@@ -505,7 +520,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
         e-Tax取得状況
        </span>
 </div>
-<a class="button" href="#documents">
+<a class="button" href="#documents"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
        書類・情報を確認
       </a>
 </section>
@@ -516,12 +531,12 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         管理者 / 必要書類・情報
        </div>
-<h1>
+<div class="title-row"><span class="page-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><h1>
         必要書類・情報
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
-<a class="button primary" href="#document-edit">
+<a class="button primary" href="#document-edit"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
         書類・情報を追加
        </a>
 </div>
@@ -546,7 +561,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 </thead>
 <tbody>
 <tr>
-<td>
+<td><span class="cell-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span>
           定款
          </td>
 <td>
@@ -560,7 +575,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </td>
 </tr>
 <tr>
-<td>
+<td><span class="cell-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span>
           謄本
          </td>
 <td>
@@ -574,7 +589,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </td>
 </tr>
 <tr>
-<td>
+<td><span class="cell-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span>
           前期・前々期の決算申告書
          </td>
 <td>
@@ -588,7 +603,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </td>
 </tr>
 <tr>
-<td>
+<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" fill="white" r="2"></circle><circle cx="15" cy="12" fill="white" r="2"></circle><circle cx="8" cy="18" fill="white" r="2"></circle></svg></span>
           e-Tax取得状況
          </td>
 <td>
@@ -602,7 +617,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </td>
 </tr>
 <tr>
-<td>
+<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" fill="white" r="2"></circle><circle cx="15" cy="12" fill="white" r="2"></circle><circle cx="8" cy="18" fill="white" r="2"></circle></svg></span>
           eLTAX取得状況
          </td>
 <td>
@@ -616,7 +631,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </td>
 </tr>
 <tr>
-<td>
+<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" fill="white" r="2"></circle><circle cx="15" cy="12" fill="white" r="2"></circle><circle cx="8" cy="18" fill="white" r="2"></circle></svg></span>
           届出状況
          </td>
 <td>
@@ -639,18 +654,18 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         管理者 / 書類・情報の追加
        </div>
-<h1>
+<div class="title-row"><span class="page-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><h1>
         書類・情報を登録
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
-<a class="button primary" href="#documents">
+<a class="button primary" href="#documents"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg>
         登録
        </a>
 </div>
 </header>
 <section class="panel">
-<h2>
+<h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" fill="white" r="2"></circle><circle cx="15" cy="12" fill="white" r="2"></circle><circle cx="8" cy="18" fill="white" r="2"></circle></svg></span>
        項目と入手方法
       </h2>
 <div class="form-grid">
@@ -690,7 +705,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 </div>
 </section>
 <section class="panel">
-<h2>
+<h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" fill="white" r="2"></circle><circle cx="15" cy="12" fill="white" r="2"></circle><circle cx="8" cy="18" fill="white" r="2"></circle></svg></span>
        リマインド
       </h2>
 <label class="check">
@@ -699,13 +714,13 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
       </label>
 </section>
 <section class="panel">
-<h2>
+<h2><span class="section-icon teal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="6" rx="1" width="6" x="3" y="3"></rect><rect height="6" rx="1" width="6" x="15" y="15"></rect><path d="M9 6h9v9m-4-4 4 4 4-4"></path></svg></span>
        作業との紐付け
       </h2>
 <p>
        電子申告開始届の提出（e-Tax）
       </p>
-<a class="button" href="#work-edit">
+<a class="button" href="#work-edit"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
        紐付け設定へ
       </a>
 </section>
@@ -716,12 +731,12 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         管理者 / 作業マスター
        </div>
-<h1>
+<div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><h1>
         作業と着手条件
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
-<a class="button primary" href="#work-edit">
+<a class="button primary" href="#work-edit"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
         作業を追加
        </a>
 </div>
@@ -743,7 +758,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 </thead>
 <tbody>
 <tr>
-<td>
+<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg></span>
           OMSのCDB登録
          </td>
 <td>
@@ -754,7 +769,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </td>
 </tr>
 <tr>
-<td>
+<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg></span>
           電子申告へ登録（e-Tax）
          </td>
 <td>
@@ -765,7 +780,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </td>
 </tr>
 <tr>
-<td>
+<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg></span>
           電子申告へ登録（eLTAX）
          </td>
 <td>
@@ -776,7 +791,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </td>
 </tr>
 <tr>
-<td>
+<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg></span>
           開始残高登録
          </td>
 <td>
@@ -787,7 +802,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </td>
 </tr>
 <tr>
-<td>
+<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg></span>
           会計ソフト設定・期首残高登録
          </td>
 <td>
@@ -798,7 +813,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </td>
 </tr>
 <tr>
-<td>
+<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" fill="white" r="2"></circle><circle cx="15" cy="12" fill="white" r="2"></circle><circle cx="8" cy="18" fill="white" r="2"></circle></svg></span>
           電子申告開始届の提出（e-Tax）
          </td>
 <td>
@@ -809,7 +824,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </td>
 </tr>
 <tr>
-<td>
+<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" fill="white" r="2"></circle><circle cx="15" cy="12" fill="white" r="2"></circle><circle cx="8" cy="18" fill="white" r="2"></circle></svg></span>
           電子申告開始届の提出（eLTAX）
          </td>
 <td>
@@ -820,7 +835,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </td>
 </tr>
 <tr>
-<td>
+<td><span class="cell-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12"></path></svg></span>
           不足する届出の洗い出し・提出
          </td>
 <td>
@@ -840,18 +855,18 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         管理者 / 作業設定
        </div>
-<h1>
+<div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><h1>
         作業を登録
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
-<a class="button primary" href="#definition">
+<a class="button primary" href="#definition"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg>
         保存
        </a>
 </div>
 </header>
 <section class="panel">
-<h2>
+<h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg></span>
        基本設定
       </h2>
 <div class="form-grid">
@@ -880,7 +895,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 </label>
 </section>
 <section class="panel">
-<h2>
+<h2><span class="section-icon teal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="6" rx="1" width="6" x="3" y="3"></rect><rect height="6" rx="1" width="6" x="15" y="15"></rect><path d="M9 6h9v9m-4-4 4 4 4-4"></path></svg></span>
        紐付けと着手トリガー
       </h2>
 <div class="form-grid">
@@ -959,7 +974,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 </details>
 </section>
 <section class="panel">
-<h2>
+<h2><span class="section-icon green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg></span>
        完了条件
       </h2>
 <label class="field">
@@ -981,12 +996,12 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         管理者 / 業務定義
        </div>
-<h1>
+<div class="title-row"><span class="page-icon teal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="6" rx="1" width="6" x="3" y="3"></rect><rect height="6" rx="1" width="6" x="15" y="15"></rect><path d="M9 6h9v9m-4-4 4 4 4-4"></path></svg></span><h1>
         現在の業務定義
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
-<a class="button" href="#masters">
+<a class="button" href="#masters"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
         マスターへ
        </a>
 </div>
@@ -1008,7 +1023,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 </thead>
 <tbody>
 <tr>
-<td>
+<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg></span>
           OMSのCDB登録
          </td>
 <td>
@@ -1019,7 +1034,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </td>
 </tr>
 <tr>
-<td>
+<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg></span>
           電子申告へ登録（e-Tax）
          </td>
 <td>
@@ -1030,7 +1045,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </td>
 </tr>
 <tr>
-<td>
+<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg></span>
           電子申告へ登録（eLTAX）
          </td>
 <td>
@@ -1041,7 +1056,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </td>
 </tr>
 <tr>
-<td>
+<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg></span>
           開始残高登録
          </td>
 <td>
@@ -1061,12 +1076,12 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         管理者 / 定義の変更
        </div>
-<h1>
+<div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg></span><h1>
         進行中案件への反映
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
-<a class="button primary" href="#customer">
+<a class="button primary" href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg>
         反映
        </a>
 </div>
@@ -1113,7 +1128,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 </table>
 </div>
 <section class="panel">
-<h2>
+<h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" fill="white" r="2"></circle><circle cx="15" cy="12" fill="white" r="2"></circle><circle cx="8" cy="18" fill="white" r="2"></circle></svg></span>
        反映対象
       </h2>
 <p>
@@ -1127,30 +1142,30 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         パート / 田中美咲
        </div>
-<h1>
+<div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span><h1>
         タスクを選ぶ
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
-<a class="button" href="#customer">
+<a class="button" href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"></path><path d="M8 8h8M8 12h5"></path></svg>
         顧客の共有履歴
        </a>
 </div>
 </header>
 <div class="tabs">
-<a class="button primary" href="#tasks">
+<a class="button primary" href="#tasks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M3 6h.01M3 12h.01M3 18h.01"></path></svg>
        すべて
       </a>
-<a class="button" href="#tasks-ready">
+<a class="button" href="#tasks-ready"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>
        着手可
       </a>
-<a class="button" href="#task">
+<a class="button" href="#task"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="7" r="4"></circle><path d="M4 22v-3a8 8 0 0 1 16 0v3"></path></svg>
        自分が確保
       </a>
 </div>
 <div class="task-grid">
 <article class="task-card gray">
-<div><div class="task-top"><span class="task-icon gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="m9 5-5 5 5 5M4 10h9a6 6 0 0 1 0 12"></path></svg></span><span class="badge gray">
+<div><div class="task-top"><span class="task-icon gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M8 21h8M12 17v4"></path></svg></span><span class="badge gray">
          差し戻し
         </span></div>
 <h3>
@@ -1159,7 +1174,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <p class="company">
          A商事
         </p>
-<span class="badge red"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 11h18M8 15h2"></path></svg>
+<span class="badge red"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 11h18M8 15h2"></path></svg>
          残り1日
         </span>
 </div>
@@ -1168,7 +1183,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
        </a>
 </article>
 <article class="task-card blue">
-<div><div class="task-top"><span class="task-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path><path d="M4 12h12"></path></svg></span><span class="badge blue">
+<div><div class="task-top"><span class="task-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M8 21h8M12 17v4"></path></svg></span><span class="badge blue">
          着手可
         </span></div>
 <h3>
@@ -1177,7 +1192,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <p class="company">
          Bフーズ
         </p>
-<span class="badge red"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 11h18M8 15h2"></path></svg>
+<span class="badge red"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 11h18M8 15h2"></path></svg>
          残り1日
         </span>
 </div>
@@ -1186,7 +1201,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
        </a>
 </article>
 <article class="task-card purple">
-<div><div class="task-top"><span class="task-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="16" rx="3" width="16" x="4" y="5"></rect><path d="M9 3h6v4H9zM8 13l3 3 5-6"></path></svg></span><span class="badge purple">
+<div><div class="task-top"><span class="task-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span><span class="badge purple">
          確保済み
         </span></div>
 <h3>
@@ -1195,7 +1210,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <p class="company">
          D物産
         </p>
-<span class="badge amber"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 11h18M8 15h2"></path></svg>
+<span class="badge amber"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 11h18M8 15h2"></path></svg>
          残り3日
         </span>
 </div>
@@ -1204,7 +1219,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
        </a>
 </article>
 <article class="task-card blue">
-<div><div class="task-top"><span class="task-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path><path d="M4 12h12"></path></svg></span><span class="badge blue">
+<div><div class="task-top"><span class="task-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><span class="badge blue">
          着手可
         </span></div>
 <h3>
@@ -1213,7 +1228,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <p class="company">
          C工業
         </p>
-<span class="badge green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 11h18M8 15h2"></path></svg>
+<span class="badge green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 11h18M8 15h2"></path></svg>
          残り5日
         </span>
 </div>
@@ -1222,7 +1237,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
        </a>
 </article>
 <article class="task-card gray">
-<div><div class="task-top"><span class="task-icon gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"></path></svg></span><span class="badge gray">
+<div><div class="task-top"><span class="task-icon gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M8 21h8M12 17v4"></path></svg></span><span class="badge gray">
          資料・情報待ち
         </span></div>
 <h3>
@@ -1231,7 +1246,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <p class="company">
          A商事
         </p>
-<span class="badge green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 11h18M8 15h2"></path></svg>
+<span class="badge green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 11h18M8 15h2"></path></svg>
          残り5日
         </span>
 </div>
@@ -1240,7 +1255,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
        </a>
 </article>
 <article class="task-card green">
-<div><div class="task-top"><span class="task-icon green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg></span><span class="badge green">
+<div><div class="task-top"><span class="task-icon green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span><span class="badge green">
          完了
         </span></div>
 <h3>
@@ -1249,7 +1264,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <p class="company">
          Bフーズ
         </p>
-<span class="badge gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 11h18M8 15h2"></path></svg>
+<span class="badge gray"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 11h18M8 15h2"></path></svg>
          納期 12/04
         </span>
 </div>
@@ -1265,19 +1280,19 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         パート / 田中美咲
        </div>
-<h1>
+<div class="title-row"><span class="page-icon green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg></span><h1>
         着手できるタスク
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
-<a class="button" href="#tasks">
+<a class="button" href="#tasks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
         すべてのタスク
        </a>
 </div>
 </header>
 <div class="task-grid">
 <article class="task-card blue">
-<div><div class="task-top"><span class="task-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path><path d="M4 12h12"></path></svg></span><span class="badge blue">
+<div><div class="task-top"><span class="task-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M8 21h8M12 17v4"></path></svg></span><span class="badge blue">
          着手可
         </span></div>
 <h3>
@@ -1286,7 +1301,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <p class="company">
          Bフーズ
         </p>
-<span class="badge red"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 11h18M8 15h2"></path></svg>
+<span class="badge red"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 11h18M8 15h2"></path></svg>
          残り1日
         </span>
 </div>
@@ -1295,7 +1310,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
        </a>
 </article>
 <article class="task-card blue">
-<div><div class="task-top"><span class="task-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path><path d="M4 12h12"></path></svg></span><span class="badge blue">
+<div><div class="task-top"><span class="task-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><span class="badge blue">
          着手可
         </span></div>
 <h3>
@@ -1304,7 +1319,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <p class="company">
          C工業
         </p>
-<span class="badge green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 11h18M8 15h2"></path></svg>
+<span class="badge green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 11h18M8 15h2"></path></svg>
          残り5日
         </span>
 </div>
@@ -1320,16 +1335,16 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         パート / 未確保 / Bフーズ
        </div>
-<h1>
+<div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M8 21h8M12 17v4"></path></svg></span><h1>
         電子申告へ登録（e-Tax）
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
 </div>
 </header>
 <div class="two">
 <section class="panel">
-<h2>
+<h2><span class="section-icon teal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="6" rx="1" width="6" x="3" y="3"></rect><rect height="6" rx="1" width="6" x="15" y="15"></rect><path d="M9 6h9v9m-4-4 4 4 4-4"></path></svg></span>
         着手条件
        </h2>
 <span class="badge blue">
@@ -1345,7 +1360,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 </ul>
 </section>
 <section class="panel">
-<h2>
+<h2><span class="section-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 11h18M8 15h2"></path></svg></span>
         担当と納期
        </h2>
 <p>
@@ -1357,10 +1372,10 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 </section>
 </div>
 <section class="panel">
-<h2>
+<h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span>
        この作業を選ぶ
       </h2>
-<a class="button primary" href="#task-b">
+<a class="button primary" href="#task-b"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg>
        この作業を選ぶ
       </a>
 </section>
@@ -1371,16 +1386,16 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         パート / 田中美咲 / D物産
        </div>
-<h1>
+<div class="title-row"><span class="page-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M8 21h8M12 17v4"></path></svg></span><h1>
         OMSのCDB登録
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
 </div>
 </header>
 <div class="two">
 <section class="panel">
-<h2>
+<h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span>
         作業中
        </h2>
 <span class="badge purple">
@@ -1394,28 +1409,28 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
        </span>
 </section>
 <section class="panel">
-<h2>
+<h2><span class="section-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"></path><path d="M8 8h8M8 12h5"></path></svg></span>
         顧客の共有・対応履歴
        </h2>
-<a class="button" href="#customer-d">
+<a class="button" href="#customer-d"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"></path><path d="M8 8h8M8 12h5"></path></svg>
         D物産の履歴を見る
        </a>
 </section>
 </div>
 <section class="panel">
-<h2>
+<h2><span class="section-icon green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg></span>
        実施結果
       </h2>
 <label class="field">
        実施結果・メモ
        <textarea placeholder="実施した内容を記入" rows="3"></textarea>
 </label>
-<a class="button primary" href="#task-done">
+<a class="button primary" href="#task-done"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>
        完了にする
       </a>
 </section>
 <section class="panel">
-<h2>
+<h2><span class="section-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"></path><path d="M8 8h8M8 12h5"></path></svg></span>
        気づきを共有する
       </h2>
 <label class="field">
@@ -1423,10 +1438,10 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
        <textarea placeholder="気づいたことや、不備の内容を記入" rows="3"></textarea>
 </label>
 <div class="actions">
-<a class="button primary" href="#customer-d">
+<a class="button primary" href="#customer-d"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"></path><path d="M8 8h8M8 12h5"></path></svg>
         社内共有
        </a>
-<a class="button" href="#return-compose">
+<a class="button" href="#return-compose"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12"></path></svg>
         再提出を依頼
        </a>
 </div>
@@ -1472,18 +1487,18 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         パート / 完了状態
        </div>
-<h1>
+<div class="title-row"><span class="page-icon green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg></span><h1>
         作業完了
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
-<a class="button primary" href="#tasks">
+<a class="button primary" href="#tasks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
         一覧へ戻る
        </a>
 </div>
 </header>
 <section class="panel">
-<h2>
+<h2><span class="section-icon green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg></span>
        完了記録
       </h2>
 <span class="badge green">
@@ -1503,22 +1518,22 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         パート / 気づきの共有 / D物産 / 定款
        </div>
-<h1>
+<div class="title-row"><span class="page-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12"></path></svg></span><h1>
         顧客へ再提出を依頼
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
 </div>
 </header>
 <section class="panel">
-<h2>
+<h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" fill="white" r="2"></circle><circle cx="15" cy="12" fill="white" r="2"></circle><circle cx="8" cy="18" fill="white" r="2"></circle></svg></span>
        依頼内容
       </h2>
 <label class="field">
        内容・理由
        <textarea rows="4">提出された定款の末尾ページが不足しています。すべてのページが含まれるファイルを再提出してください。</textarea>
 </label>
-<a class="button primary" href="#customer-d">
+<a class="button primary" href="#customer-d"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12"></path></svg>
        再提出を依頼
       </a>
 </section>
@@ -1529,18 +1544,18 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         パート / 差し戻し状態 / A商事
        </div>
-<h1>
+<div class="title-row"><span class="page-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12"></path></svg></span><h1>
         開始残高登録
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
-<a class="button" href="#tasks">
+<a class="button" href="#tasks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
         タスク一覧
        </a>
 </div>
 </header>
 <section class="panel">
-<h2>
+<h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span>
        顧客対応待ち
       </h2>
 <span class="badge red">
@@ -1552,7 +1567,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <p>
        前期の枠に前々期の申告書が提出されています。前期分の再提出をお願いします。
       </p>
-<a class="button" href="#customer">
+<a class="button" href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"></path><path d="M8 8h8M8 12h5"></path></svg>
        顧客の履歴を確認
       </a>
 </section>
@@ -1563,22 +1578,22 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         社内 / A商事
        </div>
-<h1>
+<div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span><h1>
         A商事
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
-<a class="button primary" href="#review-documents">
+<a class="button primary" href="#review-documents"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg>
         資料の確認
        </a>
-<a class="button" href="#taxsys">
+<a class="button" href="#taxsys"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m10 14 4-4M8 16l-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2 1 2-2a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0" transform="translate(1 -1)"></path></svg>
         TaxSys
        </a>
 </div>
 </header>
 <div class="stats">
 <section class="panel">
-<h2>
+<h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span>
         サービス
        </h2>
 <strong>
@@ -1589,7 +1604,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
        </p>
 </section>
 <section class="panel">
-<h2>
+<h2><span class="section-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span>
         書類・情報
        </h2>
 <strong>
@@ -1600,7 +1615,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
        </p>
 </section>
 <section class="panel">
-<h2>
+<h2><span class="section-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m12 3 10 18H2zM12 9v5M12 17h.01"></path></svg></span>
         未解決の対応
        </h2>
 <strong>
@@ -1612,10 +1627,10 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 </section>
 </div>
 <section class="panel">
-<h2>
+<h2><span class="section-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m12 3 10 18H2zM12 9v5M12 17h.01"></path></svg></span>
        未解決の対応
       </h2>
-<article class="event">
+<article class="event"><span class="event-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span>
 <div class="between">
 <h3>
          申告書の対象年度が違います
@@ -1627,11 +1642,9 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <p>
         前期分の申告書の再提出を依頼しました。
        </p>
-<div class="meta">
-        顧客公開 / 開始残高登録 / 前期申告書 / 田中美咲
-       </div>
+<div class="meta"><span class="relation-tag">顧客公開</span><span class="relation-tag">開始残高登録</span><span class="relation-tag">前期申告書</span><span class="relation-tag">田中美咲</span></div>
 </article>
-<article class="event">
+<article class="event"><span class="event-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" fill="white" r="2"></circle><circle cx="15" cy="12" fill="white" r="2"></circle><circle cx="8" cy="18" fill="white" r="2"></circle></svg></span>
 <div class="between">
 <h3>
          届出の提出状況を確認したい
@@ -1643,13 +1656,11 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <p>
         提出状況の回答を受けて、必要な作業を判断します。
        </p>
-<div class="meta">
-        社内共有 / 届出状況 / 管理者確認待ち
-       </div>
+<div class="meta"><span class="relation-tag">社内共有</span><span class="relation-tag">届出状況</span><span class="relation-tag">管理者確認待ち</span></div>
 </article>
 </section>
 <section class="panel">
-<h2>
+<h2><span class="section-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"></path><path d="M8 8h8M8 12h5"></path></svg></span>
        共有・対応履歴
       </h2>
 <label class="field">
@@ -1657,14 +1668,14 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
        <textarea placeholder="気づき・確認事項を共有" rows="2"></textarea>
 </label>
 <div class="actions">
-<a class="button" href="#customer">
+<a class="button" href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"></path><path d="M8 8h8M8 12h5"></path></svg>
         社内共有
        </a>
-<a class="button" href="#portal">
+<a class="button" href="#portal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"></path><path d="M8 8h8M8 12h5"></path></svg>
         顧客へ連絡
        </a>
 </div>
-<article class="event">
+<article class="event"><span class="event-icon green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg></span>
 <div class="between">
 <h3>
          定款と謄本の確認が完了
@@ -1676,11 +1687,9 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <p>
         OMSのCDB登録が着手可能になりました。
        </p>
-<div class="meta">
-        履歴 / 確認者 佐藤健太
-       </div>
+<div class="meta"><span class="relation-tag">履歴</span><span class="relation-tag">確認者 佐藤健太</span></div>
 </article>
-<article class="event">
+<article class="event"><span class="event-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12"></path></svg></span>
 <div class="between">
 <h3>
          申告書の再提出を依頼
@@ -1692,23 +1701,21 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <p>
         対象年度の違いを確認し、顧客に依頼しました。
        </p>
-<div class="meta">
-        顧客公開 / 田中美咲
-       </div>
+<div class="meta"><span class="relation-tag">顧客公開</span><span class="relation-tag">田中美咲</span></div>
 </article>
 </section>
 <section class="panel">
-<h2>
+<h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span>
        案件に作業を追加
       </h2>
 <div class="actions">
-<a class="button" href="#case-work">
+<a class="button" href="#case-work"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
         オプションを追加
        </a>
-<a class="button" href="#case-work">
+<a class="button" href="#case-work"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
         イレギュラー作業を追加
        </a>
-<a class="button" href="#changes">
+<a class="button" href="#changes"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
         マスター変更を確認
        </a>
 </div>
@@ -1720,21 +1727,21 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         社内 / D物産
        </div>
-<h1>
+<div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span><h1>
         D物産の共有・対応履歴
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
-<a class="button" href="#task">
+<a class="button" href="#task"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
         作業画面へ
        </a>
 </div>
 </header>
 <section class="panel">
-<h2>
+<h2><span class="section-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m12 3 10 18H2zM12 9v5M12 17h.01"></path></svg></span>
        未解決の対応
       </h2>
-<article class="event">
+<article class="event"><span class="event-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12"></path></svg></span>
 <div class="between">
 <h3>
          定款の末尾ページが不足
@@ -1746,16 +1753,14 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <p>
         すべてのページを含む定款の再提出を依頼しました。
        </p>
-<div class="meta">
-        顧客公開 / OMSのCDB登録 / 定款 / 田中美咲
-       </div>
+<div class="meta"><span class="relation-tag">顧客公開</span><span class="relation-tag">OMSのCDB登録</span><span class="relation-tag">定款</span><span class="relation-tag">田中美咲</span></div>
 </article>
 </section>
 <section class="panel">
-<h2>
+<h2><span class="section-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"></path><path d="M8 8h8M8 12h5"></path></svg></span>
        共有履歴
       </h2>
-<article class="event">
+<article class="event"><span class="event-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" fill="white" r="2"></circle><circle cx="15" cy="12" fill="white" r="2"></circle><circle cx="8" cy="18" fill="white" r="2"></circle></svg></span>
 <div class="between">
 <h3>
          法人名の表記を統一
@@ -1767,9 +1772,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <p>
         登録時の表記について確認した内容を共有します。
        </p>
-<div class="meta">
-        社内共有 / OMSのCDB登録 / 田中美咲
-       </div>
+<div class="meta"><span class="relation-tag">社内共有</span><span class="relation-tag">OMSのCDB登録</span><span class="relation-tag">田中美咲</span></div>
 </article>
 </section>
 </section>
@@ -1779,16 +1782,16 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         管理者 / A商事
        </div>
-<h1>
+<div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></span><h1>
         案件に作業を追加
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
 </div>
 </header>
 <div class="two">
 <section class="panel">
-<h2>
+<h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"></path></svg></span>
         オプションを選択
        </h2>
 <label class="field">
@@ -1799,12 +1802,12 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </option>
 </select>
 </label>
-<a class="button primary" href="#customer">
+<a class="button primary" href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
         追加
        </a>
 </section>
 <section class="panel">
-<h2>
+<h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg></span>
         イレギュラー作業を登録
        </h2>
 <label class="field">
@@ -1832,7 +1835,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
         作業内容
         <textarea rows="2"></textarea>
 </label>
-<a class="button" href="#customer">
+<a class="button" href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg>
         登録
        </a>
 </section>
@@ -1844,16 +1847,16 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         社内 / 資料の確認
        </div>
-<h1>
+<div class="title-row"><span class="page-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><h1>
         A商事の資料・情報
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
 </div>
 </header>
 <div class="two">
 <section class="panel">
-<h2>
+<h2><span class="section-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span>
         前期の決算申告書
        </h2>
 <span class="badge red">
@@ -1865,12 +1868,12 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <p>
         前期分の再提出を依頼しています。
        </p>
-<a class="button" href="#customer">
+<a class="button" href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"></path><path d="M8 8h8M8 12h5"></path></svg>
         関連する共有履歴
        </a>
 </section>
 <section class="panel">
-<h2>
+<h2><span class="section-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span>
         謄本
        </h2>
 <span class="badge amber">
@@ -1880,10 +1883,10 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
         ファイル　謄本.pdf
        </p>
 <div class="actions">
-<a class="button" href="#tasks-ready">
+<a class="button" href="#tasks-ready"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
          確認完了
         </a>
-<a class="button" href="#return-compose">
+<a class="button" href="#return-compose"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"></path><path d="M8 8h8M8 12h5"></path></svg>
          不備を共有・再提出依頼
         </a>
 </div>
@@ -1896,15 +1899,15 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         クライアント / A商事
        </div>
-<h1>
+<div class="title-row"><span class="page-icon teal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v6h16v-6"></path></svg></span><h1>
         資料と情報の提出
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
 </div>
 </header>
 <section class="panel">
-<h2>
+<h2><span class="section-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m12 3 10 18H2zM12 9v5M12 17h.01"></path></svg></span>
        対応をお願いします
       </h2>
 <span class="badge red">
@@ -1916,13 +1919,13 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <p>
        前期の枠に前々期の申告書が提出されています。前期分の再提出をお願いします。
       </p>
-<a class="button primary" href="#upload">
+<a class="button primary" href="#upload"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v6h16v-6"></path></svg>
        修正した資料を提出
       </a>
 </section>
 <div class="two">
 <section class="panel">
-<h2>
+<h2><span class="section-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span>
         必要書類
        </h2>
 <div class="table-wrap">
@@ -1941,7 +1944,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 </thead>
 <tbody>
 <tr>
-<td>
+<td><span class="cell-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span>
             定款
            </td>
 <td>
@@ -1954,7 +1957,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
            </td>
 </tr>
 <tr>
-<td>
+<td><span class="cell-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span>
             謄本
            </td>
 <td>
@@ -1967,7 +1970,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
            </td>
 </tr>
 <tr>
-<td>
+<td><span class="cell-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span>
             前期申告書
            </td>
 <td>
@@ -1976,13 +1979,13 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
             </span>
 </td>
 <td>
-<a class="button" href="#upload">
+<a class="button" href="#upload"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v6h16v-6"></path></svg>
              再提出
             </a>
 </td>
 </tr>
 <tr>
-<td>
+<td><span class="cell-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span>
             前々期申告書
            </td>
 <td>
@@ -1991,7 +1994,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
             </span>
 </td>
 <td>
-<a class="button" href="#upload">
+<a class="button" href="#upload"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v6h16v-6"></path></svg>
              提出
             </a>
 </td>
@@ -2001,10 +2004,10 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 </div>
 </section>
 <section class="panel">
-<h2>
+<h2><span class="section-icon teal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7h.01"></path></svg></span>
         必要な情報
        </h2>
-<label class="field">
+<label class="field"><span class="field-icon teal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7h.01"></path></svg></span>
         e-Taxの取得状況
         <select>
 <option>
@@ -2018,7 +2021,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </option>
 </select>
 </label>
-<label class="field">
+<label class="field"><span class="field-icon teal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7h.01"></path></svg></span>
         eLTAXの取得状況
         <select>
 <option>
@@ -2029,7 +2032,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </option>
 </select>
 </label>
-<label class="field">
+<label class="field"><span class="field-icon teal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7h.01"></path></svg></span>
         届出の提出状況
         <select>
 <option>
@@ -2043,7 +2046,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </option>
 </select>
 </label>
-<a class="button primary" href="#portal-filled">
+<a class="button primary" href="#portal-filled"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m15 3 6 6-11 11-7 1 1-7zM12 6l6 6"></path></svg>
         保存
        </a>
 </section>
@@ -2055,15 +2058,15 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         クライアント / 資料提出 / A商事 / 前期申告書
        </div>
-<h1>
+<div class="title-row"><span class="page-icon teal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v6h16v-6"></path></svg></span><h1>
         前期の決算申告書を再提出
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
 </div>
 </header>
 <section class="panel">
-<h2>
+<h2><span class="section-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12"></path></svg></span>
        再提出の理由
       </h2>
 <p>
@@ -2071,14 +2074,14 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
       </p>
 </section>
 <section class="panel">
-<h2>
+<h2><span class="section-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span>
        ファイルを選択
       </h2>
 <label class="field">
        前期の決算申告書
        <input aria-label="前期の決算申告書" type="file"/>
 </label>
-<a class="button primary" href="#portal-pending">
+<a class="button primary" href="#portal-pending"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v6h16v-6"></path></svg>
        提出
       </a>
 </section>
@@ -2089,18 +2092,18 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         クライアント / 提出後
        </div>
-<h1>
+<div class="title-row"><span class="page-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><h1>
         提出を受け付けました
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
-<a class="button" href="#portal">
+<a class="button" href="#portal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
         提出一覧へ
        </a>
 </div>
 </header>
 <section class="panel">
-<h2>
+<h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" fill="white" r="2"></circle><circle cx="15" cy="12" fill="white" r="2"></circle><circle cx="8" cy="18" fill="white" r="2"></circle></svg></span>
        確認状況
       </h2>
 <span class="badge amber">
@@ -2117,18 +2120,18 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         クライアント / 情報入力後
        </div>
-<h1>
+<div class="title-row"><span class="page-icon green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg></span><h1>
         情報を受け付けました
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
-<a class="button" href="#portal">
+<a class="button" href="#portal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
         一覧へ
        </a>
 </div>
 </header>
 <section class="panel">
-<h2>
+<h2><span class="section-icon teal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7h.01"></path></svg></span>
        入力内容
       </h2>
 <span class="badge green">
@@ -2145,12 +2148,12 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         管理者 / 営業・受注
        </div>
-<h1>
+<div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 3v18h18M7 16v-5M12 16V7M17 16v-8"></path></svg></span><h1>
         見込み客から受注まで
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
-<a class="button" href="#billing">
+<a class="button" href="#billing"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m10 14 4-4M8 16l-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2 1 2-2a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0" transform="translate(1 -1)"></path></svg>
         請求・入金
        </a>
 </div>
@@ -2172,7 +2175,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 </thead>
 <tbody>
 <tr>
-<td>
+<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" fill="white" r="2"></circle><circle cx="15" cy="12" fill="white" r="2"></circle><circle cx="8" cy="18" fill="white" r="2"></circle></svg></span>
           E設計
          </td>
 <td>
@@ -2183,7 +2186,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </td>
 </tr>
 <tr>
-<td>
+<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" fill="white" r="2"></circle><circle cx="15" cy="12" fill="white" r="2"></circle><circle cx="8" cy="18" fill="white" r="2"></circle></svg></span>
           F商会
          </td>
 <td>
@@ -2194,20 +2197,20 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </td>
 </tr>
 <tr>
-<td>
+<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span>
           A商事
          </td>
 <td>
           受注済み
          </td>
 <td>
-<a class="button" href="#customer">
+<a class="button" href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg>
            資料・作業へ
           </a>
 </td>
 </tr>
 <tr>
-<td>
+<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span>
           G物産
          </td>
 <td>
@@ -2227,12 +2230,12 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         管理者 / 請求・入金
        </div>
-<h1>
+<div class="title-row"><span class="page-icon green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="3" width="18" x="3" y="3"></rect><path d="m8 7 4 5 4-5M12 12v6M8 12h8M8 15h8"></path></svg></span><h1>
         受注から入金・連携まで
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
-<a class="button" href="#customer">
+<a class="button" href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
         顧客へ
        </a>
 </div>
@@ -2257,7 +2260,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 </thead>
 <tbody>
 <tr>
-<td>
+<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span>
           A商事
          </td>
 <td>
@@ -2271,7 +2274,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </td>
 </tr>
 <tr>
-<td>
+<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span>
           Bフーズ
          </td>
 <td>
@@ -2285,7 +2288,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </td>
 </tr>
 <tr>
-<td>
+<td><span class="cell-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span>
           C工業
          </td>
 <td>
@@ -2308,9 +2311,9 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         管理者 / 担当・引継ぎ
        </div>
-<h1>
+<div class="title-row"><span class="page-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"></path></svg></span><h1>
         パート4名と管理者
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
 </div>
@@ -2332,7 +2335,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 </thead>
 <tbody>
 <tr>
-<td>
+<td><span class="person-avatar">田</span>
           田中美咲
          </td>
 <td>
@@ -2343,7 +2346,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </td>
 </tr>
 <tr>
-<td>
+<td><span class="person-avatar">佐</span>
           佐藤健太
          </td>
 <td>
@@ -2354,7 +2357,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </td>
 </tr>
 <tr>
-<td>
+<td><span class="person-avatar">加</span>
           加藤由衣
          </td>
 <td>
@@ -2365,7 +2368,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </td>
 </tr>
 <tr>
-<td>
+<td><span class="person-avatar">山</span>
           山本葵
          </td>
 <td>
@@ -2376,7 +2379,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
          </td>
 </tr>
 <tr>
-<td>
+<td><span class="person-avatar">管</span>
           管理者
          </td>
 <td>
@@ -2396,12 +2399,12 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         社内 / 顧客別の入口
        </div>
-<h1>
+<div class="title-row"><span class="page-icon teal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M8 21h8M12 17v4"></path></svg></span><h1>
         A商事のTaxSys
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
-<a class="button" href="#customer">
+<a class="button" href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
         顧客へ戻る
        </a>
 </div>
@@ -2413,15 +2416,15 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         パート / 田中美咲 / Bフーズ
        </div>
-<h1>
+<div class="title-row"><span class="page-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M8 21h8M12 17v4"></path></svg></span><h1>
         電子申告へ登録（e-Tax）
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
 </div>
 </header>
 <section class="panel">
-<h2>
+<h2><span class="section-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"></path></svg></span>
        担当確保
       </h2>
 <span class="badge purple">
@@ -2431,7 +2434,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
        実施結果・メモ
        <textarea rows="3"></textarea>
 </label>
-<a class="button" href="#customer-b">
+<a class="button" href="#customer-b"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"></path><path d="M8 8h8M8 12h5"></path></svg>
        顧客の共有履歴へ
       </a>
 </section>
@@ -2442,15 +2445,15 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         社内 / Bフーズ
        </div>
-<h1>
+<div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 21V3h14v18M2 21h20M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"></path></svg></span><h1>
         Bフーズの共有・対応履歴
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
 </div>
 </header>
 <section class="panel">
-<h2>
+<h2><span class="section-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m12 3 10 18H2zM12 9v5M12 17h.01"></path></svg></span>
        未解決の対応
       </h2>
 <p>
@@ -2458,10 +2461,10 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
       </p>
 </section>
 <section class="panel">
-<h2>
+<h2><span class="section-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"></path><path d="M8 8h8M8 12h5"></path></svg></span>
        履歴
       </h2>
-<article class="event">
+<article class="event"><span class="event-icon green"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg></span>
 <div class="between">
 <h3>
          CDB登録が完了
@@ -2473,9 +2476,7 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <p>
         e-Taxへの登録が着手可能になりました。
        </p>
-<div class="meta">
-        社内共有 / OMSのCDB登録
-       </div>
+<div class="meta"><span class="relation-tag">社内共有</span><span class="relation-tag">OMSのCDB登録</span></div>
 </article>
 </section>
 </section>
@@ -2485,21 +2486,21 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         パート / 未確保 / C工業
        </div>
-<h1>
+<div class="title-row"><span class="page-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><h1>
         電子申告開始届の提出（e-Tax）
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
 </div>
 </header>
 <section class="panel">
-<h2>
+<h2><span class="section-icon teal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="6" rx="1" width="6" x="3" y="3"></rect><rect height="6" rx="1" width="6" x="15" y="15"></rect><path d="M9 6h9v9m-4-4 4 4 4-4"></path></svg></span>
        着手条件
       </h2>
 <span class="badge blue">
        着手可
       </span>
-<a class="button primary" href="#task-c">
+<a class="button primary" href="#task-c"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg>
        この作業を選ぶ
       </a>
 </section>
@@ -2510,15 +2511,15 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         パート / 田中美咲 / C工業
        </div>
-<h1>
+<div class="title-row"><span class="page-icon purple"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg></span><h1>
         電子申告開始届の提出（e-Tax）
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
 </div>
 </header>
 <section class="panel">
-<h2>
+<h2><span class="section-icon blue"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 2h6v5H9zM8 14l3 3 5-6"></path></svg></span>
        作業中
       </h2>
 <span class="badge purple">
@@ -2536,26 +2537,26 @@ th{font-size:.8125rem;color:#5d5d69}td{font-size:1rem;line-height:1.55}th,td{pad
 <div class="eyebrow">
         パート / 資料・情報待ち / A商事
        </div>
-<h1>
+<div class="title-row"><span class="page-icon orange"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><h1>
         電子申告へ登録（eLTAX）
-       </h1>
+       </h1></div>
 </div>
 <div class="actions">
 </div>
 </header>
 <section class="panel">
-<h2>
+<h2><span class="section-icon teal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="6" rx="1" width="6" x="3" y="3"></rect><rect height="6" rx="1" width="6" x="15" y="15"></rect><path d="M9 6h9v9m-4-4 4 4 4-4"></path></svg></span>
        着手条件
       </h2>
 <span class="badge gray">
        資料・情報待ち
       </span>
-<a class="button" href="#customer">
+<a class="button" href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
        A商事の情報を確認
       </a>
 </section>
 </section>
 </main>
 </div>
-<nav aria-label="メインメニュー" class="tabbar"><a href="#tasks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><path d="m4 10 4 4 8-9"></path></svg><span>タスク</span></a><a href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><path d="M3 4h14v10H9l-4 3v-3H3z"></path></svg><span>顧客</span></a><a href="#masters"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><path d="M3 3h5v5H3zm9 0h5v5h-5zM3 12h5v5H3zm9 0h5v5h-5z"></path></svg><span>設定</span></a><a href="#portal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><path d="M10 13V2m-4 4 4-4 4 4M3 11v6h14v-6"></path></svg><span>ポータル</span></a><a href="#overview"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><path d="M3 10 10 4l7 6v8h-5v-5H8v5H3z"></path></svg><span>その他</span></a></nav></body>
+<nav aria-label="メインメニュー" class="tabbar"><a href="#tasks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="m4 10 4 4 8-9"></path></svg><span>タスク</span></a><a href="#customer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M3 4h14v10H9l-4 3v-3H3z"></path></svg><span>顧客</span></a><a href="#masters"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M3 3h5v5H3zm9 0h5v5h-5zM3 12h5v5H3zm9 0h5v5h-5z"></path></svg><span>設定</span></a><a href="#portal"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M10 13V2m-4 4 4-4 4 4M3 11v6h14v-6"></path></svg><span>ポータル</span></a><a href="#overview"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M3 10 10 4l7 6v8h-5v-5H8v5H3z"></path></svg><span>その他</span></a></nav></body>
 </html>
