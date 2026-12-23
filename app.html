@@ -504,7 +504,34 @@ body:has(#client-news-detail:target) .client-links a[href="#client-news"]{backgr
 body:has(#client-news-detail:target) .client-links a[href="#client-news"] svg{color:white}
 
 
-.restore-detail{border:0;background:white;border-radius:13px;margin:12px 0;padding:0 15px;overflow:hidden}.restore-detail summary{min-height:48px;display:list-item;list-style:disclosure-closed;padding:13px 0;color:#4d6590;font-size:.9375rem}.restore-detail[open]>summary{list-style:disclosure-open}.detail-body{padding:3px 0 15px}.panel .restore-detail{background:#f7f8fc;margin:12px 0 0}.collection-row{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #eceff5;flex-wrap:wrap}.collection-row:last-child{border-bottom:0}.collection-actions{display:flex;gap:6px;margin-left:auto}.collection-actions .button{font-size:.875rem;padding:8px 11px}.first-year-exempt{display:none}.client-collection:has(#first-year:checked) .prior-document{display:none}.client-collection:has(#first-year:checked) .first-year-exempt{display:block;padding:14px 0}.document-sheet{max-width:620px;min-height:420px;background:#fff;border:1px solid #dce1e9;box-shadow:0 3px 14px #2535520b;margin:20px auto;padding:35px;display:flex;flex-direction:column;gap:16px;color:#45546b}.sheet-heading{font-size:1.375rem;font-weight:650;border-bottom:2px solid #a7b8cf;padding-bottom:15px}.sheet-lines{display:grid;gap:18px;margin-top:25px}.sheet-lines i{height:1px;background:#e0e6ef}.data-pairs dd{overflow-wrap:anywhere}.record-text{min-width:0}
+body:has(#client-news-monthly:target) .internal-links,body:has(#client-news-monthly:target) .internal-tabs,body:has(#client-news-monthly:target) .internal-top-links,body:has(#client-news-monthly:target) .internal-profile{display:none}
+body:has(#client-news-monthly:target) .client-links{display:block}
+body:has(#client-news-monthly:target) .client-top-links{display:flex}
+body:has(#client-news-monthly:target) .client-profile{display:grid}
+@media(max-width:760px){body:has(#client-news-monthly:target) .client-tabs{display:flex}body:has(#client-news-monthly:target) .client-profile{display:none}}
+body:has(#client-news-monthly:target) .client-links a[href="#client-news"]{background:#007aff;color:white}
+body:has(#client-news-monthly:target) .client-links a[href="#client-news"] svg{color:white}
+
+
+body:has(#client-news-file-schedule:target) .internal-links,body:has(#client-news-file-schedule:target) .internal-tabs,body:has(#client-news-file-schedule:target) .internal-top-links,body:has(#client-news-file-schedule:target) .internal-profile{display:none}
+body:has(#client-news-file-schedule:target) .client-links{display:block}
+body:has(#client-news-file-schedule:target) .client-top-links{display:flex}
+body:has(#client-news-file-schedule:target) .client-profile{display:grid}
+@media(max-width:760px){body:has(#client-news-file-schedule:target) .client-tabs{display:flex}body:has(#client-news-file-schedule:target) .client-profile{display:none}}
+body:has(#client-news-file-schedule:target) .client-links a[href="#client-news"]{background:#007aff;color:white}
+body:has(#client-news-file-schedule:target) .client-links a[href="#client-news"] svg{color:white}
+
+
+body:has(#client-news-file-topics:target) .internal-links,body:has(#client-news-file-topics:target) .internal-tabs,body:has(#client-news-file-topics:target) .internal-top-links,body:has(#client-news-file-topics:target) .internal-profile{display:none}
+body:has(#client-news-file-topics:target) .client-links{display:block}
+body:has(#client-news-file-topics:target) .client-top-links{display:flex}
+body:has(#client-news-file-topics:target) .client-profile{display:grid}
+@media(max-width:760px){body:has(#client-news-file-topics:target) .client-tabs{display:flex}body:has(#client-news-file-topics:target) .client-profile{display:none}}
+body:has(#client-news-file-topics:target) .client-links a[href="#client-news"]{background:#007aff;color:white}
+body:has(#client-news-file-topics:target) .client-links a[href="#client-news"] svg{color:white}
+
+
+.choice-text{display:grid;gap:6px;justify-items:start}.record-list+.form-grid,.record-list+.actions{margin-top:16px}.restore-detail{border:0;background:white;border-radius:13px;margin:12px 0;padding:0 15px;overflow:hidden}.restore-detail summary{min-height:48px;display:list-item;list-style:disclosure-closed;padding:13px 0;color:#4d6590;font-size:.9375rem}.restore-detail[open]>summary{list-style:disclosure-open}.detail-body{padding:3px 0 15px}.panel .restore-detail{background:#f7f8fc;margin:12px 0 0}.collection-row{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #eceff5;flex-wrap:wrap}.collection-row:last-child{border-bottom:0}.collection-actions{display:flex;gap:6px;margin-left:auto}.collection-actions .button{font-size:.875rem;padding:8px 11px}.first-year-exempt{display:none}.client-collection:has(#first-year:checked) .prior-document{display:none}.client-collection:has(#first-year:checked) .first-year-exempt{display:block;padding:14px 0}.document-sheet{max-width:620px;min-height:420px;background:#fff;border:1px solid #dce1e9;box-shadow:0 3px 14px #2535520b;margin:20px auto;padding:35px;display:flex;flex-direction:column;gap:16px;color:#45546b}.sheet-heading{font-size:1.375rem;font-weight:650;border-bottom:2px solid #a7b8cf;padding-bottom:15px}.sheet-lines{display:grid;gap:18px;margin-top:25px}.sheet-lines i{height:1px;background:#e0e6ef}.data-pairs dd{overflow-wrap:anywhere}.record-text{min-width:0}
 @media(max-width:760px){.collection-row .record-text{flex-basis:calc(100% - 50px)}.collection-row>.badge{margin-left:46px}.collection-actions{margin-left:46px}.document-sheet{min-height:320px;padding:22px}.restore-detail{padding:0 13px}}
 body:has(#upload-etax:target) .internal-links,body:has(#upload-etax:target) .internal-tabs,body:has(#upload-etax:target) .internal-top-links,body:has(#upload-etax:target) .internal-profile,
 body:has(#upload-bulk:target) .internal-links,body:has(#upload-bulk:target) .internal-tabs,body:has(#upload-bulk:target) .internal-top-links,body:has(#upload-bulk:target) .internal-profile{display:none}
@@ -781,7 +808,7 @@ body:has(#confirm-withholding-multi:target) .client-profile{display:grid}
 .flow-track{gap:10px;min-height:0}
 .flow-col{width:min(78vw,300px)}
 }
-
+/* 書類・情報の行：名前｜有無｜状況｜操作 の列をそろえる */.client-collection .collection-row{display:grid;grid-template-columns:36px minmax(0,1fr) 150px 96px 176px;grid-template-areas:"icon text have state act";align-items:center;column-gap:12px;row-gap:8px}.client-collection .collection-row>.record-icon{grid-area:icon}.client-collection .collection-row>.record-text{grid-area:text}.client-collection .collection-row>.have-select{grid-area:have;margin:0;width:100%}.client-collection .collection-row>.badge{grid-area:state;margin:0;justify-self:start}.client-collection .collection-row>.collection-actions{grid-area:act;margin:0;justify-content:flex-start}@media(max-width:760px){.client-collection .collection-row{grid-template-columns:36px minmax(0,1fr) auto;grid-template-areas:"icon text state" ". have have" ". act act"}.client-collection .collection-row>.badge{justify-self:end}}
 </style>
 <style>
 /* 動く版（app.html）だけの追加。見た目の土台は static-review.html のCSSをそのまま使う。 */
@@ -865,6 +892,11 @@ button.flow-new{background:none;font:inherit}
 #modal .pick-option svg{display:none}
 .flow-track.case-track{min-height:0}
 
+.apply-flags{display:flex;flex-wrap:wrap;gap:4px 24px;border:0;padding:0;margin:8px 0}
+.apply-flags .pick-option input{margin:0}
+.panel .document-sheet,.flow-modal-body .document-sheet{min-height:260px;margin:8px 0 16px}
+.record-row>.button{flex-shrink:0}
+
 </style>
 </head>
 <body>
@@ -882,7 +914,7 @@ button.flow-new{background:none;font:inherit}
    データはブラウザ内（localStorage）に保存する。編集元はこのファイル。生成先は mock/app.html。 */
 (function () {
 'use strict';
-const KEY = 'sbxdx-flow-app-v2';
+const KEY = 'sbxdx-flow-app-v3';
 let S;            // 保存する状態
 let M = null;     // 開いているモーダル
 let toastTimer = null;
@@ -908,6 +940,7 @@ const I = {
   check: '<path d="m5 12 5 5 9-10"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   link: '<path d="M9 12h6M10 7H7a5 5 0 0 0 0 10h3M14 7h3a5 5 0 0 1 0 10h-3"/>',
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',
   yen: '<rect height="18" rx="3" width="18" x="3" y="3"/><path d="m8 7 4 5 4-5M12 12v6M8 12h8M8 15h8"/>'
 };
 const ic = n => svg(I[n]);
@@ -929,6 +962,10 @@ const staff = id => S.staff.find(x => x.id === id);
 const sname = id => (staff(id) || {}).name || '';
 const whoName = () => S.role === 'client' ? cust(S.client).name : sname(S.me);
 const isAdmin = () => S.role === 'admin';
+const yen = n => Number(n || 0).toLocaleString('ja-JP') + '円';
+const APPLY0 = () => ({mode: 'direct', meeting: false, member: false, consult: false, fields: []});
+const ap = s => { if (!s.apply) s.apply = APPLY0(); return s.apply; };
+const appOf = id => S.apps.find(x => x.id === id);
 
 function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
 function toast(t) {
@@ -948,8 +985,8 @@ function seed() {
       {id: 's3', name: '鈴木 彩', role: 'パート', cannot: []},
       {id: 's4', name: '高橋 直子', role: 'パート', cannot: []}
     ],
-    customers: [{id: 'c1', name: 'A商事'}, {id: 'c2', name: 'Bフーズ'}, {id: 'c3', name: 'C工業'}, {id: 'c4', name: 'D物産'}],
-    items: [], services: [], cases: []};
+    customers: [{id: 'c1', name: 'A商事', member: true}, {id: 'c2', name: 'Bフーズ', member: true}, {id: 'c3', name: 'C工業', member: false}, {id: 'c4', name: 'D物産', member: false}],
+    items: [], services: [], cases: [], apps: [], consults: [], news: []};
   const IT = [['doc', '定款'], ['doc', '謄本'], ['info', 'e-Tax取得状況', ['取得済', '未取得']], ['doc', 'e-Taxログイン情報'],
     ['info', 'eLTAX取得状況', ['取得済', '未取得']], ['doc', 'eLTAXログイン情報'], ['doc', '前期申告書'], ['doc', '前々期申告書'],
     ['info', '届出状況', ['提出済', '未提出・不明']], ['info', '会計ソフトの有無', ['あり', 'なし']],
@@ -963,7 +1000,7 @@ function seed() {
       reqs: (d[3] || []).map(r => ({item: iid(r[0]), need: 'start', when: r[1] || ''})), prev: d[4] || []}));
     works.forEach(w => { w.prev = w.prev.map(n => works.find(x => x.name === n).id); });
     const dd = {}; Object.keys(due).forEach(n => { dd[iid(n)] = due[n]; });
-    return {id: 'v' + (S.seq++), name, ver: 1, remindEvery: 3, collect: [], due: dd, works};
+    return {id: 'v' + (S.seq++), name, ver: 1, remindEvery: 3, collect: [], due: dd, works, apply: APPLY0()};
   };
   S.services.push(mk('決算', [
     ['OMSのCDB登録', 'レギュラー', 'TKC OMS', [['定款'], ['謄本']], [], 14],
@@ -1013,6 +1050,24 @@ function seed() {
     {date: '2026-11-27', who: 'A商事', text: '資料を提出（3件）'});
   // Bフーズ：記帳代行（月次）。開始直後。
   startCase('c2', S.services[1].id, '2026-11-27', [], true);
+  // 申込の設定。作業の流れが未登録のサービスも、申込だけ先に受けられる。
+  const fd = (label, type, choices) => ({id: uid('q'), label, type, choices: choices || []});
+  Object.assign(S.services[0].apply, {mode: 'quote', meeting: true});
+  S.services[1].apply.mode = 'quote';
+  const sv = (name, apply) => { const x = mk(name, [], {}); Object.assign(x.apply, apply); S.services.push(x); return x; };
+  const nen = sv('年末調整', {mode: 'quote', fields: [fd('対象の社員数', 'number'), fd('オプション', 'select', ['なし', '法定調書の作成', '給与支払報告書の提出'])]});
+  const tod = sv('届出', {mode: 'guide', consult: true});
+  const chu = sv('中間納付', {mode: 'guide', member: true, fields: [fd('納付方法', 'select', ['ダイレクト納付', '納付書'])]});
+  const gen = sv('源泉所得税', {mode: 'direct', member: true, fields: [fd('処理方法', 'select', ['毎月納付', '納期の特例（年2回）'])]});
+  const app = o => S.apps.push(Object.assign({id: uid('p'), date: '2026-11-25', target: '', answers: {}, title: '', amount: null, due: '', meet: '', status: 'applied', caseId: null}, o));
+  app({customer: 'c1', service: tod.id, title: '移転届', amount: 5000, status: 'applied'});
+  app({customer: 'c1', service: tod.id, title: '資本金の届出', amount: 5000, status: 'guided'});
+  app({customer: 'c1', service: chu.id, title: '法人税（2027年8月期）', amount: 350000, due: '2027-04-30', status: 'guided'});
+  app({customer: 'c1', service: gen.id, target: '2026年', answers: {'処理方法': '納期の特例（年2回）'}, status: 'applied'});
+  app({customer: 'c3', service: S.services[0].id, target: '2026年8月期', meet: '2026-11-20', amount: 165000, status: 'quoted'});
+  app({customer: 'c4', service: S.services[0].id, target: '2026年12月期', status: 'requested', date: '2026-11-28'});
+  S.news.push({id: uid('n'), date: '2026-11-25', title: '12月のタックススケジュールと税務・会計トピックス', body: '', files: ['2026年12月 タックススケジュール.pdf', '2026年12月 税務・会計トピックス.pdf']},
+    {id: uid('n'), date: '2026-11-01', title: '年末調整の受付が始まりました', body: '「申し込む」からお申し込みください。', files: []});
   return S;
 }
 function load() {
@@ -1216,9 +1271,9 @@ function progressBar(c) { const p = progress(c); return '<span class="progress">
 
 /* ---------- ナビ ---------- */
 function nav() {
-  if (S.role === 'client') return [['#client-home', 'home', 'ホーム'], ['#portal', 'up', '書類・情報']];
+  if (S.role === 'client') return [['#client-home', 'home', 'ホーム'], ['#news', 'bell', 'お知らせ'], ['#portal', 'up', '書類・情報'], ['#apply', 'plus', '申し込む']];
   const n = [['#home', 'home', 'ホーム'], ['#tasks', 'task', 'タスク'], ['#cases', 'kase', '受注サービス']];
-  if (isAdmin()) n.push(['#masters', 'master', '業務マスター'], ['#staff', 'user', 'メンバー']);
+  if (isAdmin()) n.push(['#desk', 'msg', '申込・連絡'], ['#masters', 'master', '業務マスター'], ['#staff', 'user', 'メンバー']);
   return n;
 }
 function renderChrome(route) {
@@ -1270,6 +1325,7 @@ function pageHome() {
       noMemo.map(t => '<a class="record-row" href="#task/' + t.c.id + '/' + t.key + '"><span class="record-icon amber">' + ic('task') + '</span><span class="record-text"><strong>' + esc(t.title) + '</strong><span>' + esc(cust(t.c.customer).name) + '</span></span>' + badge('引継ぎメモ未記入', 'amber') + '<span class="chevron">›</span></a>').join('') +
       nobody.map(t => '<a class="record-row" href="#staff"><span class="record-icon red">' + ic('user') + '</span><span class="record-text"><strong>' + esc(t.title) + '</strong><span>' + esc(cust(t.c.customer).name) + '</span></span>' + badge('対応できる人がいません', 'red') + '<span class="chevron">›</span></a>').join('') + '</div>');
   }
+  if (isAdmin()) { const n = deskTodo(); if (n) h += panel('msg', 'orange', '申込・相談', '<div class="record-list"><a class="record-row" href="#desk"><span class="record-icon orange">' + ic('msg') + '</span><span class="record-text"><strong>対応待ち</strong><span>申込・見積・相談</span></span>' + badge(n + '件', 'orange') + '<span class="chevron">›</span></a></div>'); }
   h += panel('kase', 'blue', 'サービスの進み具合', active.length ? '<div class="record-list case-list">' + active.map(c =>
     '<a class="record-row" href="#case/' + c.id + '"><span class="record-icon blue">' + ic('kase') + '</span><span class="record-text"><strong>' + esc(cust(c.customer).name) + '</strong><span>' + esc(c.name) + '</span></span>' + progressBar(c) + '<span class="chevron">›</span></a>').join('') + '</div>' : '<div class="empty-line">進行中のサービスはありません</div>');
   return h;
@@ -1502,6 +1558,39 @@ function pageService(id) {
   });
   cols += '<button type="button" class="flow-new" data-act="open-work" data-s="' + s.id + '" data-w="">' + ic('plus') + '作業</button>';
   h += '<div class="service-board flow-board"><div class="board-toolbar"><button type="button" class="flow-toolbar-btn" data-act="open-work" data-s="' + s.id + '" data-w="">' + ic('plus') + '作業</button><div class="flow-axis"><span>着手</span>' + ic('arrow') + '<span>役務提供完了</span></div></div><div class="flow-scroll" id="flow-scroll"><div class="flow-track">' + cols + '</div></div></div>';
+  const a = ap(s), flag = (k, label) => '<label class="pick-option"><input type="checkbox" data-change="ap-flag" data-s="' + s.id + '" data-k="' + k + '"' + (a[k] ? ' checked' : '') + '/><span>' + label + '</span></label>';
+  h += panel('plus', 'blue', '申込の設定', '<div class="form-grid"><label class="field">申込の受け方<select data-change="ap-mode" data-s="' + s.id + '">' +
+    [['direct', 'そのまま申込'], ['quote', '見積を出してから申込'], ['guide', 'こちらからの案内に申込']].map(x => '<option value="' + x[0] + '"' + (a.mode === x[0] ? ' selected' : '') + '>' + x[1] + '</option>').join('') + '</select></label></div>' +
+    '<div class="pick-options apply-flags">' + flag('meeting', '面談から始める') + flag('member', '会員限定') + flag('consult', '相談を受け付ける') + '</div>' +
+    '<h3 class="collection-group">申込で聞く項目</h3><div class="collection-list">' + (a.fields.length ? a.fields.map(f => row('green', 'info', f.label, f.type === 'select' ? '選択　' + esc(f.choices.join('／')) : f.type === 'number' ? '数値' : '文字', '<div class="collection-actions">' + btn('編集', 'open-field', {s: s.id, f: f.id}) + btn('削除', 'del-field', {s: s.id, f: f.id}) + '</div>')).join('') : '<div class="empty-line">未登録</div>') +
+    '</div><div class="inline-actions">' + btn('項目を追加', 'open-field', {s: s.id, f: ''}, '', 'plus') + '</div>');
+  return h;
+}
+
+/* ---------- 申込・連絡（管理者） ---------- */
+const APP_ST = {requested: ['見積待ち', 'amber', 'ご用意中', 'amber'], quoted: ['お客様の申込待ち', 'gray', '見積ご案内済み', 'blue'], guided: ['お客様の申込待ち', 'gray', 'ご案内あり', 'amber'], applied: ['開始待ち', 'blue', '申込済み', 'blue'], started: ['開始済み', 'green', '進行中', 'purple']};
+function appLabel(a, client) { const x = APP_ST[a.status]; if (client && a.status === 'started' && a.caseId && (kase(a.caseId) || {}).done) return ['完了', 'green']; return client ? [x[2], x[3]] : [x[0], x[1]]; }
+function appTitle(a) { return a.title || a.target || svc(a.service).name; }
+function appSub(a) {
+  const p = [];
+  if (a.title && a.target) p.push(esc(a.target));
+  Object.keys(a.answers).forEach(k => p.push(esc(k + ' ' + a.answers[k])));
+  if (a.meet) p.push('面談 ' + md(a.meet));
+  if (a.amount != null) p.push(yen(a.amount));
+  if (a.due) p.push('期日 ' + md(a.due));
+  return p.join('　');
+}
+function deskTodo() { return S.apps.filter(a => a.status === 'requested' || a.status === 'applied').length + S.consults.filter(q => !q.reply).length; }
+function pageDesk() {
+  let h = head({title: '申込・連絡', icon: 'msg', actions: btn('案内を追加', 'open-guide', {}, 'primary', 'plus')});
+  const open = S.apps.filter(a => a.status !== 'started');
+  h += panel('plus', 'blue', '申込', open.length ? '<div class="collection-list">' + open.map(a => { const l = appLabel(a);
+    return row(l[1] === 'gray' ? 'gray' : 'blue', 'kase', cust(a.customer).name + '　' + svc(a.service).name + (a.title ? '・' + a.title : ''), appSub(a), badge(l[0], l[1]) +
+      '<div class="collection-actions">' + (a.status === 'requested' ? btn('見積を案内', 'open-quote', {a: a.id}, 'primary') : a.status === 'applied' ? btn('開始', 'open-start', {a: a.id}, 'primary') : btn('取り消す', 'del-app', {a: a.id})) + '</div>'); }).join('') + '</div>' : '<div class="empty-line">ありません</div>');
+  h += panel('msg', 'orange', '相談', S.consults.length ? '<div class="collection-list">' + S.consults.slice().reverse().map(q =>
+    row(q.reply ? 'green' : 'orange', 'msg', cust(q.customer).name + '　' + svc(q.service).name, esc(q.text) + (q.reply ? '<br>返信：' + esc(q.reply) : ''), q.reply ? badge('返信済み', 'green') : badge('未返信', 'orange') + '<div class="collection-actions">' + btn('返信', 'open-reply', {q: q.id}, 'primary') + '</div>')).join('') + '</div>' : '<div class="empty-line">ありません</div>');
+  h += panel('bell', 'blue', 'お知らせ', '<div class="collection-list">' + S.news.map(n => row('blue', 'bell', n.title, md(n.date) + (n.files.length ? '　PDF ' + n.files.length + '件' : ''), '<div class="collection-actions">' + btn('編集', 'open-news', {n: n.id}) + btn('削除', 'del-news', {n: n.id}) + '</div>')).join('') + '</div><div class="inline-actions">' + btn('お知らせを追加', 'open-news', {n: ''}, '', 'plus') + '</div>');
+  h += panel('user', 'purple', '会員', '<div class="pick-options apply-flags">' + S.customers.map(c => '<label class="pick-option"><input type="checkbox" data-change="member" data-c="' + c.id + '"' + (c.member ? ' checked' : '') + '/><span>' + esc(c.name) + '</span></label>').join('') + '</div>');
   return h;
 }
 
@@ -1528,6 +1617,8 @@ function pageClientHome() {
     if (un.length) { const late = un.filter(i => overdue(c, i) > 0).length; todo += '<a class="record-row" href="#portal"><span class="record-icon orange">' + ic('doc') + '</span><span class="record-text"><strong>書類・情報の提出</strong><span>' + esc(c.name) + '　残り' + un.length + '件' + (late ? ' <b class="overdue">期日超過 ' + late + '件</b>' : '') + '</span></span><span class="chevron">›</span></a>'; }
     c.flow.works.filter(w => wstate(c, w) === 'client').forEach(w => { todo += '<div class="record-row"><span class="record-icon blue">' + ic('check') + '</span><span class="record-text"><strong>' + esc(w.name) + '</strong><span>' + esc(c.name) + '</span></span>' + btn('承認する', 'client-done', {c: c.id, k: w.id}, 'primary') + '</div>'; });
   });
+  S.apps.filter(a => a.customer === S.client && (a.status === 'quoted' || a.status === 'guided')).forEach(a => { const l = appLabel(a, true);
+    todo += '<a class="record-row" href="#apply/' + a.service + '"><span class="record-icon blue">' + ic('plus') + '</span><span class="record-text"><strong>' + esc(svc(a.service).name + (a.title ? '・' + a.title : '')) + 'の申込</strong><span>' + appSub(a) + '</span></span>' + badge(l[0], l[1]) + '<span class="chevron">›</span></a>'; });
   h += panel('task', 'orange', '対応すること', todo ? '<div class="record-list">' + todo + '</div>' : '<div class="empty-line">いま対応することはありません</div>');
   cs.forEach(c => {
     h += panel('kase', 'blue', c.name, '<div class="inline-actions" style="margin:0 0 10px">' + (c.done ? badge('役務提供完了', 'green') : progressBar(c)) + '</div><div class="record-list">' + c.flow.works.filter(w => w.client && wstate(c, w) !== 'skip').map(w => {
@@ -1536,6 +1627,45 @@ function pageClientHome() {
     }).join('') + '</div>');
   });
   if (!cs.length) h += '<div class="empty-line">ご利用中のサービスはありません</div>';
+  if (S.news.length) h += panel('bell', 'blue', 'お知らせ', '<div class="record-list">' + S.news.slice(0, 2).map(n => '<a class="record-row" href="#news"><span class="record-icon blue">' + ic('bell') + '</span><span class="record-text"><strong>' + esc(n.title) + '</strong><span>' + md(n.date) + '</span></span><span class="chevron">›</span></a>').join('') + '</div>');
+  return h;
+}
+function pageNews() {
+  let h = head({title: 'お知らせ', icon: 'bell', eyebrow: esc(cust(S.client).name)});
+  S.news.forEach(n => { h += '<article class="panel"><h2>' + esc(n.title) + '</h2><time class="news-date">' + md(n.date) + '</time>' + (n.body ? '<p>' + esc(n.body) + '</p>' : '') +
+    (n.files.length ? '<div class="record-list">' + n.files.map(f => '<div class="record-row"><span class="record-icon blue">' + ic('doc') + '</span><span class="record-text"><strong>' + esc(f) + '</strong><span>PDF</span></span>' + btn('開く', 'open-file', {f}) + '</div>').join('') + '</div>' : '') + '</article>'; });
+  if (!S.news.length) h += '<div class="empty-line">お知らせはありません</div>';
+  return h;
+}
+function pageApply(sid) {
+  const cu = cust(S.client), mine = S.apps.filter(a => a.customer === cu.id);
+  if (!sid) {
+    let h = head({title: 'サービスを申し込む', icon: 'plus', eyebrow: esc(cu.name) + (cu.member ? '　会員' : '')});
+    return h + '<div class="service-choice-grid">' + S.services.map(s => {
+      const a = mine.filter(x => x.service === s.id).slice(-1)[0], run = S.cases.some(c => c.customer === cu.id && c.service === s.id && !c.done);
+      const l = a && a.status !== 'started' ? appLabel(a, true) : run ? ['進行中', 'purple'] : ['未申込', 'gray'];
+      return '<a href="#apply/' + s.id + '"><span class="choice-icon">' + ic('kase') + '</span><span class="choice-text"><strong>' + esc(s.name) + '</strong>' + badge(l[0], l[1]) + (ap(s).member ? badge('会員限定', 'purple') : '') + '</span></a>';
+    }).join('') + '</div>';
+  }
+  const s = svc(sid); if (!s) return notFound();
+  const a = ap(s), list = mine.filter(x => x.service === s.id);
+  let h = head({title: s.name, icon: 'plus', eyebrow: esc(cu.name), actions: '<a class="button" href="#apply">一覧</a>'});
+  if (a.member && !cu.member) return h + panel('info', 'purple', '会員限定', '<div class="empty-line">会員の方がお申し込みいただけます</div>');
+  const cur = list.filter(x => x.status !== 'started').slice(-1)[0];
+  if (a.meeting) {
+    const st = (n, t, sub2, l) => '<div class="record-row"><span class="record-icon ' + l[1] + '">' + ic(l[1] === 'green' ? 'check' : 'task') + '</span><span class="record-text"><strong>' + n + '. ' + t + '</strong><span>' + sub2 + '</span></span>' + badge(l[0], l[1]) + '</div>';
+    const q = cur && cur.amount != null, done = cur && cur.status === 'applied';
+    h += panel('task', 'blue', '申込までの流れ', '<div class="record-list">' +
+      st(1, '面談予約', cur && cur.meet ? mdw(cur.meet) : '', !cur ? ['未予約', 'gray'] : cur.meet ? ['済み', 'green'] : ['調整中', 'amber']) +
+      st(2, 'お見積', q ? yen(cur.amount) : '', q ? ['ご案内済み', 'green'] : ['未作成', 'gray']) +
+      st(3, '申込', '', done ? ['申込済み', 'green'] : q ? ['申込できます', 'blue'] : ['これから', 'gray']) + '</div>');
+  }
+  if (list.length) h += panel('doc', 'blue', a.mode === 'guide' ? 'ご案内中' : '申込', '<div class="collection-list">' + list.map(x => { const l = appLabel(x, true);
+    return row(l[1], 'doc', appTitle(x), appSub(x), badge(l[0], l[1]) + (x.status === 'quoted' || x.status === 'guided' ? '<div class="collection-actions">' + btn('申し込む', 'open-accept', {a: x.id}, 'primary') + '</div>' : '')); }).join('') + '</div>');
+  if (a.mode !== 'guide' && !cur) h += '<div class="inline-actions">' + btn(a.mode === 'direct' ? '申し込む' : a.meeting ? '面談を申し込む' : '見積を依頼', 'open-apply', {s: s.id}, 'primary', 'plus') + '</div>';
+  if (a.mode === 'guide' && !list.length) h += '<div class="empty-line">ご案内中のものはありません</div>';
+  if (a.consult) { const qs = S.consults.filter(q => q.customer === cu.id && q.service === s.id);
+    h += panel('msg', 'orange', s.name + 'の相談', (qs.length ? '<div class="collection-list">' + qs.map(q => row(q.reply ? 'green' : 'orange', 'msg', q.text, md(q.date) + (q.reply ? '　返信：' + esc(q.reply) : ''), badge(q.reply ? '返信あり' : '相談済み', q.reply ? 'green' : 'blue'))).join('') + '</div>' : '') + '<div class="inline-actions">' + btn('相談する', 'open-consult', {s: s.id}, '', 'msg') + '</div>'); }
   return h;
 }
 function pagePortal() {
@@ -1572,11 +1702,38 @@ function modalHtml() {
   return '<div class="flow-modal open"><div class="flow-modal-back" data-act="close"></div><form class="flow-modal-box" role="dialog" aria-modal="true" aria-label="' + esc(f.title) + '" data-form="' + M.type + '">' +
     '<div class="flow-modal-head"><strong>' + esc(f.title) + '</strong>' + (f.sub ? '<span>' + esc(f.sub) + '</span>' : '') + '</div><div class="flow-modal-body">' + f.body + '</div>' +
     (M.err ? '<p class="flow-modal-err" role="alert">' + esc(M.err) + '</p>' : '') +
-    '<div class="flow-modal-foot">' + (f.left || '<span></span>') + '<span class="flow-modal-actions">' + btn('キャンセル', 'close') + '<button type="submit" class="button primary">' + esc(f.ok || '決定') + '</button></span></div></form></div>';
+    '<div class="flow-modal-foot">' + (f.left || '<span></span>') + '<span class="flow-modal-actions">' + (f.single ? '' : btn('キャンセル', 'close')) + '<button type="submit" class="button primary">' + esc(f.ok || '決定') + '</button></span></div></form></div>';
 }
 const fld = (label, inner) => '<label class="field">' + label + inner + '</label>';
 const chk = (name, value, label, on) => '<label class="pick-option"><input type="checkbox" name="' + name + '" value="' + esc(value) + '"' + (on ? ' checked' : '') + '/>' + ic('check') + '<span>' + esc(label) + '</span></label>';
+const fieldInputs = s => ap(s).fields.map(f => fld(esc(f.label), f.type === 'select' ? '<select name="f_' + f.id + '">' + f.choices.map(x => '<option>' + esc(x) + '</option>').join('') + '</select>' : '<input name="f_' + f.id + '"' + (f.type === 'number' ? ' type="number" min="0"' : '') + ' required/>')).join('');
+const readFields = (s, d) => { const o = {}; ap(s).fields.forEach(f => { o[f.label] = d['f_' + f.id]; }); return o; };
 const MODALS = {
+  apply(m) { const s = svc(m.s), a = ap(s);
+    return {title: s.name, sub: cust(S.client).name, ok: a.mode === 'direct' ? '申し込む' : a.meeting ? '面談を申し込む' : '見積を依頼',
+      body: fld('対象の期・年', '<input name="target" required autofocus placeholder="2026年8月期"/>') + fieldInputs(s)}; },
+  accept(m) { const x = appOf(m.a), s = svc(x.service);
+    return {title: appTitle(x) + 'を申し込む', sub: s.name, ok: '申し込む',
+      body: '<dl class="data-pairs">' + (x.amount != null ? '<dt>金額</dt><dd>' + yen(x.amount) + '</dd>' : '') + (x.due ? '<dt>期日</dt><dd>' + mdw(x.due) + '</dd>' : '') + Object.keys(x.answers).map(k => '<dt>' + esc(k) + '</dt><dd>' + esc(x.answers[k]) + '</dd>').join('') + '</dl>' + (Object.keys(x.answers).length ? '' : fieldInputs(s))}; },
+  quote(m) { const x = appOf(m.a), s = svc(x.service);
+    return {title: '見積を案内', sub: cust(x.customer).name + '・' + s.name + (x.target ? '　' + x.target : ''), ok: '案内する',
+      body: (ap(s).meeting ? fld('面談日', '<input name="meet" type="date" value="' + esc(x.meet || S.today) + '" required/>') : '') + fld('見積金額（税込）', '<input name="amount" type="number" min="0" required autofocus/>')}; },
+  guide() { const gs = S.services.filter(s => ap(s).mode === 'guide');
+    return {title: '案内を追加', ok: '案内する', body:
+      fld('お客様', '<select name="customer">' + S.customers.map(c => '<option value="' + c.id + '">' + esc(c.name) + '</option>').join('') + '</select>') +
+      fld('サービス', '<select name="service">' + gs.map(s => '<option value="' + s.id + '">' + esc(s.name) + '</option>').join('') + '</select>') +
+      fld('件名', '<input name="title" required autofocus/>') + fld('金額', '<input name="amount" type="number" min="0" required/>') + fld('期日', '<input name="due" type="date"/>') +
+      (gs.length ? '' : '<p class="flow-modal-err" style="margin:0">「こちらからの案内に申込」のサービスがありません</p>')}; },
+  consult(m) { return {title: svc(m.s).name + 'の相談', ok: '送る', body: fld('相談内容', '<textarea name="text" rows="4" required autofocus></textarea>')}; },
+  reply(m) { const q = S.consults.find(x => x.id === m.q); return {title: '相談に返信', sub: cust(q.customer).name, ok: '返信', body: '<div class="message incoming">' + esc(q.text) + '</div>' + fld('返信', '<textarea name="text" rows="4" required autofocus></textarea>')}; },
+  news(m) { const n = S.news.find(x => x.id === m.n) || {title: '', body: '', files: []};
+    return {title: m.n ? 'お知らせを編集' : 'お知らせを追加', ok: '掲載', body: fld('タイトル', '<input name="title" value="' + esc(n.title) + '" required autofocus/>') + fld('本文', '<textarea name="body" rows="3">' + esc(n.body) + '</textarea>') +
+      fld('添付（PDF）', '<input name="files" type="file" accept="application/pdf" multiple/>') + (n.files.length ? '<p class="col-who">' + esc(n.files.join('、')) + '</p>' : '')}; },
+  field(m) { const f = ap(svc(m.s)).fields.find(x => x.id === m.f) || {label: '', type: 'select', choices: []};
+    return {title: m.f ? '項目を編集' : '項目を追加', sub: svc(m.s).name, ok: '登録', body: fld('項目名', '<input name="label" value="' + esc(f.label) + '" required autofocus/>') +
+      fld('種類', '<select name="type">' + [['select', '選択'], ['number', '数値'], ['text', '文字']].map(x => '<option value="' + x[0] + '"' + (f.type === x[0] ? ' selected' : '') + '>' + x[1] + '</option>').join('') + '</select>') +
+      fld('選択肢（「、」で区切る）', '<input name="choices" value="' + esc(f.choices.join('、')) + '"/>')}; },
+  file(m) { return {title: m.f, ok: '閉じる', single: true, body: '<div class="document-sheet"><div class="sheet-heading">' + esc(m.f.replace(/\.pdf$/i, '')) + '</div><div class="sheet-lines"><i></i><i></i><i></i><i></i></div></div>'}; },
   pick(m) {
     const v = view(svc(m.s)), w = v.works.find(x => x.id === m.w);
     const cur = w ? w.reqs.map(r => r.item) : v.collect;
@@ -1654,6 +1811,22 @@ function formData(form) {
   return o;
 }
 const SUBMIT = {
+  apply(m, d) { const s = svc(m.s);
+    S.apps.push({id: uid('p'), customer: S.client, service: s.id, date: S.today, target: d.target, answers: readFields(s, d), title: '', amount: null, due: '', meet: '', status: ap(s).mode === 'direct' ? 'applied' : 'requested', caseId: null});
+    toast(ap(s).mode === 'direct' ? '申し込みました' : '受け付けました'); },
+  accept(m, d) { const x = appOf(m.a); if (!Object.keys(x.answers).length) x.answers = readFields(svc(x.service), d); x.status = 'applied'; toast('申し込みました'); },
+  quote(m, d) { const x = appOf(m.a); if (d.meet) x.meet = d.meet; x.amount = Math.max(0, parseInt(d.amount, 10) || 0); x.status = 'quoted'; },
+  guide(m, d) { if (!d.service) return '案内できるサービスがありません';
+    S.apps.push({id: uid('p'), customer: d.customer, service: d.service, date: S.today, target: '', answers: {}, title: d.title, amount: Math.max(0, parseInt(d.amount, 10) || 0), due: d.due || '', meet: '', status: 'guided', caseId: null}); },
+  consult(m, d) { S.consults.push({id: uid('q'), customer: S.client, service: m.s, date: S.today, text: d.text, reply: ''}); toast('送りました'); },
+  reply(m, d) { S.consults.find(x => x.id === m.q).reply = d.text; },
+  news(m, d) { let n = S.news.find(x => x.id === m.n); if (!n) { n = {id: uid('n'), date: S.today, files: []}; S.news.unshift(n); }
+    n.title = d.title; n.body = d.body; if (d.files && d.files.length) n.files = d.files; },
+  field(m, d) { const ch = d.type === 'select' ? d.choices.split(/[、,，]/).map(x => x.trim()).filter(Boolean) : [];
+    if (d.type === 'select' && ch.length < 2) return '選択肢を2つ以上入力してください';
+    const fs = ap(svc(m.s)).fields; let f = fs.find(x => x.id === m.f); if (!f) { f = {id: uid('q')}; fs.push(f); }
+    Object.assign(f, {label: d.label, type: d.type, choices: ch}); },
+  file() {},
   pick(m, d) {
     const v = draft(svc(m.s)), sel = d.item || [];
     if (m.w) { const w = v.works.find(x => x.id === m.w); w.reqs = sel.map(i => w.reqs.find(r => r.item === i) || {item: i, need: 'start', when: ''}); }
@@ -1685,7 +1858,7 @@ const SUBMIT = {
     if (!d.name) return 'サービス名を入力してください';
     const s = svc(m.s);
     if (s) draft(s).name = d.name;
-    else { const n = {id: uid('v'), name: d.name, ver: 1, remindEvery: 3, collect: [], due: {}, works: []}; S.services.push(n); M = null; save(); location.hash = '#service/' + n.id; return false; }
+    else { const n = {id: uid('v'), name: d.name, ver: 1, remindEvery: 3, collect: [], due: {}, works: [], apply: APPLY0()}; S.services.push(n); M = null; save(); location.hash = '#service/' + n.id; return false; }
   },
   start(m, d) {
     const s = svc(d.service);
@@ -1693,6 +1866,7 @@ const SUBMIT = {
     let cid = d.customer;
     if (cid === 'new') { if (!d.cname) return '顧客名を入力してください'; cid = uid('c'); S.customers.push({id: cid, name: d.cname}); }
     const c = startCase(cid, s.id, d.date, d.opt || []);
+    if (m.app && appOf(m.app)) { appOf(m.app).status = 'started'; appOf(m.app).caseId = c.id; }
     M = null; save(); location.hash = '#case/' + c.id; return false;
   },
   upload(m, d) {
@@ -1818,7 +1992,19 @@ const ACT = {
   'open-req'(a) { M = {type: 'req', s: a.s, w: a.w, i: a.i}; },
   'open-item'(a) { M = {type: 'item', i: a.i || '', back: a.back ? M : null}; },
   'open-service'(a) { M = {type: 'service', s: a.s || ''}; },
-  'open-start'() { M = {type: 'start', data: {customer: S.customers[0].id, service: S.services[0].id, date: S.today, opt: []}}; },
+  'open-start'(a) { const p = a.a && appOf(a.a); M = {type: 'start', app: p ? p.id : '', data: {customer: p ? p.customer : S.customers[0].id, service: p ? p.service : S.services[0].id, date: S.today, opt: []}}; },
+  'open-apply'(a) { M = {type: 'apply', s: a.s}; },
+  'open-accept'(a) { M = {type: 'accept', a: a.a}; },
+  'open-quote'(a) { M = {type: 'quote', a: a.a}; },
+  'open-guide'() { M = {type: 'guide'}; },
+  'open-consult'(a) { M = {type: 'consult', s: a.s}; },
+  'open-reply'(a) { M = {type: 'reply', q: a.q}; },
+  'open-news'(a) { M = {type: 'news', n: a.n || ''}; },
+  'open-field'(a) { M = {type: 'field', s: a.s, f: a.f || ''}; },
+  'open-file'(a) { M = {type: 'file', f: a.f}; },
+  'del-app'(a) { S.apps = S.apps.filter(x => x.id !== a.a); },
+  'del-news'(a) { S.news = S.news.filter(x => x.id !== a.n); },
+  'del-field'(a) { const p = ap(svc(a.s)); p.fields = p.fields.filter(x => x.id !== a.f); },
   'open-upload'(a) { M = {type: 'upload', c: a.c, i: a.i}; },
   'open-bulk'(a) { M = {type: 'bulk', c: a.c}; },
   'open-return'(a) { M = {type: 'ret', c: a.c, i: a.i}; },
@@ -1826,6 +2012,9 @@ const ACT = {
   'open-extra'(a) { M = {type: 'extra', c: a.c}; }
 };
 const CHANGE = {
+  'ap-mode'(el) { ap(svc(el.dataset.s)).mode = el.value; },
+  'ap-flag'(el) { ap(svc(el.dataset.s))[el.dataset.k] = el.checked; },
+  member(el) { cust(el.dataset.c).member = el.checked; },
   who(el) {
     const p = el.value.split(':');
     if (p[0] === 'c') { S.role = 'client'; S.client = p[1]; location.hash = '#client-home'; }
@@ -1845,12 +2034,12 @@ const CHANGE = {
 /* ---------- 描画 ---------- */
 function render() {
   let route = location.hash.replace(/^#/, '').split('/').map(decodeURIComponent);
-  const clientPages = ['client-home', 'portal'];
+  const clientPages = ['client-home', 'portal', 'apply', 'news'];
   if (!route[0] || (S.role === 'client') !== clientPages.includes(route[0])) route = [S.role === 'client' ? 'client-home' : S.role === 'admin' ? 'home' : 'tasks'];
-  if (!isAdmin() && ['masters', 'service', 'staff'].includes(route[0])) route = ['tasks'];
+  if (!isAdmin() && ['masters', 'service', 'staff', 'desk'].includes(route[0])) route = ['tasks'];
   const scroller = document.getElementById('flow-scroll'), sx = scroller ? scroller.scrollLeft : 0;
   renderChrome(route);
-  const P = {home: pageHome, tasks: pageTasks, task: pageTask, cases: pageCases, 'case': pageCase, masters: pageMasters, service: pageService, staff: pageStaff, 'client-home': pageClientHome, portal: pagePortal};
+  const P = {home: pageHome, tasks: pageTasks, task: pageTask, cases: pageCases, 'case': pageCase, masters: pageMasters, service: pageService, staff: pageStaff, 'client-home': pageClientHome, portal: pagePortal, apply: pageApply, news: pageNews, desk: pageDesk};
   const fn = P[route[0]] || notFound;
   document.getElementById('app').innerHTML = '<section class="screen" id="screen-' + route[0] + '">' + fn(route[1], route[2]) + '</section>';
   const s2 = document.getElementById('flow-scroll'); if (s2) s2.scrollLeft = sx;
