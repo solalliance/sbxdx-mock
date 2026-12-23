@@ -914,7 +914,7 @@ button.flow-new{background:none;font:inherit}
    データはブラウザ内（localStorage）に保存する。編集元はこのファイル。生成先は mock/app.html。 */
 (function () {
 'use strict';
-const KEY = 'sbxdx-flow-app-v3';
+const KEY = 'sbxdx-flow-app-v4';
 let S;            // 保存する状態
 let M = null;     // 開いているモーダル
 let toastTimer = null;
@@ -959,6 +959,7 @@ const svc = id => S.services.find(x => x.id === id);
 const cust = id => S.customers.find(x => x.id === id);
 const kase = id => S.cases.find(x => x.id === id);
 const staff = id => S.staff.find(x => x.id === id);
+const crew = () => S.staff.filter(s => !s.gone);
 const sname = id => (staff(id) || {}).name || '';
 const whoName = () => S.role === 'client' ? cust(S.client).name : sname(S.me);
 const isAdmin = () => S.role === 'admin';
@@ -966,6 +967,16 @@ const yen = n => Number(n || 0).toLocaleString('ja-JP') + '円';
 const APPLY0 = () => ({mode: 'direct', meeting: false, member: false, consult: false, fields: []});
 const ap = s => { if (!s.apply) s.apply = APPLY0(); return s.apply; };
 const appOf = id => S.apps.find(x => x.id === id);
+const ymd = s => s.replace(/-/g, '/');
+/* 会員の状態：期限の60日前から更新の案内を出す */
+function memState(c) {
+  if (!c.member) return ['非会員', 'gray'];
+  const d = diff(c.memberTo, S.today);
+  if (c.renewReq) return ['更新の手続き中', 'blue'];
+  if (d < 0) return ['期限切れ', 'red'];
+  if (d <= 60) return ['更新のご案内', 'amber'];
+  return ['更新済み', 'green'];
+}
 
 function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
 function toast(t) {
@@ -985,8 +996,8 @@ function seed() {
       {id: 's3', name: '鈴木 彩', role: 'パート', cannot: []},
       {id: 's4', name: '高橋 直子', role: 'パート', cannot: []}
     ],
-    customers: [{id: 'c1', name: 'A商事', member: true}, {id: 'c2', name: 'Bフーズ', member: true}, {id: 'c3', name: 'C工業', member: false}, {id: 'c4', name: 'D物産', member: false}],
-    items: [], services: [], cases: [], apps: [], consults: [], news: []};
+    customers: [{id: 'c1', name: 'A商事', member: true, memberTo: '2026-12-31'}, {id: 'c2', name: 'Bフーズ', member: true, memberTo: '2027-03-31'}, {id: 'c3', name: 'C工業', member: false}, {id: 'c4', name: 'D物産', member: false}],
+    items: [], services: [], cases: [], apps: [], consults: [], news: [], memberFee: 33000};
   const IT = [['doc', '定款'], ['doc', '謄本'], ['info', 'e-Tax取得状況', ['取得済', '未取得']], ['doc', 'e-Taxログイン情報'],
     ['info', 'eLTAX取得状況', ['取得済', '未取得']], ['doc', 'eLTAXログイン情報'], ['doc', '前期申告書'], ['doc', '前々期申告書'],
     ['info', '届出状況', ['提出済', '未提出・不明']], ['info', '会計ソフトの有無', ['あり', 'なし']],
@@ -1185,7 +1196,7 @@ function intakeCount(c) { const r = intakeRows(c); return r.inbox.length + r.wai
 function remindDocs(c) { return needItems(c).filter(id => overdue(c, id) > 0); }
 function remindDue(c) { return !c.remind.last || diff(S.today, c.remind.last) >= c.flow.remindEvery; }
 function canDo(st, name) { return !st.cannot.includes(name); }
-function anyoneCan(name) { return S.staff.some(s => canDo(s, name)); }
+function anyoneCan(name) { return crew().some(s => canDo(s, name)); }
 function deadline(c, w) {
   if (!w || !w.days) return null;
   const n = diff(addDays(c.start, w.days), S.today);
@@ -1283,7 +1294,7 @@ function renderChrome(route) {
   const links = nav();
   document.getElementById('side').innerHTML = links.map(l => '<a href="' + l[0] + '"' + (on(l[0]) ? ' class="current" aria-current="page"' : '') + '>' + ic(l[1]) + '<span>' + l[2] + '</span></a>').join('') +
     '<div class="side-foot"><button type="button" data-act="reset">初期状態に戻す</button></div>';
-  const who = S.staff.map(s => '<option value="s:' + s.id + '"' + (S.role !== 'client' && S.me === s.id ? ' selected' : '') + '>' + esc(s.role + '　' + s.name) + '</option>').join('') +
+  const who = crew().map(s => '<option value="s:' + s.id + '"' + (S.role !== 'client' && S.me === s.id ? ' selected' : '') + '>' + esc(s.role + '　' + s.name) + '</option>').join('') +
     S.customers.map(c => '<option value="c:' + c.id + '"' + (S.role === 'client' && S.client === c.id ? ' selected' : '') + '>' + esc('お客様　' + c.name) + '</option>').join('');
   document.getElementById('top').innerHTML = '<a class="top-brand" href="' + links[0][0] + '">SBxDX</a><span></span>' +
     '<div class="app-controls"><div class="app-date"><span>' + mdw(S.today) + '</span>' + btn('翌日へ', 'next-day') + '</div>' +
@@ -1580,7 +1591,7 @@ function appSub(a) {
   if (a.due) p.push('期日 ' + md(a.due));
   return p.join('　');
 }
-function deskTodo() { return S.apps.filter(a => a.status === 'requested' || a.status === 'applied').length + S.consults.filter(q => !q.reply).length; }
+function deskTodo() { return S.apps.filter(a => a.status === 'requested' || a.status === 'applied').length + S.consults.filter(q => !q.reply).length + S.customers.filter(c => c.renewReq).length; }
 function pageDesk() {
   let h = head({title: '申込・連絡', icon: 'msg', actions: btn('案内を追加', 'open-guide', {}, 'primary', 'plus')});
   const open = S.apps.filter(a => a.status !== 'started');
@@ -1590,7 +1601,8 @@ function pageDesk() {
   h += panel('msg', 'orange', '相談', S.consults.length ? '<div class="collection-list">' + S.consults.slice().reverse().map(q =>
     row(q.reply ? 'green' : 'orange', 'msg', cust(q.customer).name + '　' + svc(q.service).name, esc(q.text) + (q.reply ? '<br>返信：' + esc(q.reply) : ''), q.reply ? badge('返信済み', 'green') : badge('未返信', 'orange') + '<div class="collection-actions">' + btn('返信', 'open-reply', {q: q.id}, 'primary') + '</div>')).join('') + '</div>' : '<div class="empty-line">ありません</div>');
   h += panel('bell', 'blue', 'お知らせ', '<div class="collection-list">' + S.news.map(n => row('blue', 'bell', n.title, md(n.date) + (n.files.length ? '　PDF ' + n.files.length + '件' : ''), '<div class="collection-actions">' + btn('編集', 'open-news', {n: n.id}) + btn('削除', 'del-news', {n: n.id}) + '</div>')).join('') + '</div><div class="inline-actions">' + btn('お知らせを追加', 'open-news', {n: ''}, '', 'plus') + '</div>');
-  h += panel('user', 'purple', '会員', '<div class="pick-options apply-flags">' + S.customers.map(c => '<label class="pick-option"><input type="checkbox" data-change="member" data-c="' + c.id + '"' + (c.member ? ' checked' : '') + '/><span>' + esc(c.name) + '</span></label>').join('') + '</div>');
+  h += panel('user', 'purple', '会員', '<div class="form-grid"><label class="field">年会費（税込）<input type="number" min="0" value="' + S.memberFee + '" data-change="fee"/></label></div><div class="collection-list">' + S.customers.map(c => { const l = memState(c);
+    return row(l[1] === 'gray' ? 'gray' : 'purple', 'user', c.name, c.member ? '有効期限 ' + ymd(c.memberTo) : '', badge(l[0], l[1]) + '<div class="collection-actions">' + (c.member ? (l[0] !== '更新済み' ? btn('更新する', 'renew', {c: c.id}, 'primary') : '') + btn('非会員にする', 'member-off', {c: c.id}) : btn('会員にする', 'member-on', {c: c.id})) + '</div>'); }).join('') + '</div>');
   return h;
 }
 
@@ -1598,9 +1610,10 @@ function pageDesk() {
 function pageStaff() {
   const names = usedNames();
   const waiting = names.filter(n => !anyoneCan(n));
-  let h = head({title: 'メンバー', icon: 'user'});
-  h += panel('user', 'blue', '対応できる作業', '<div class="cap-wrap"><table class="cap-table"><thead><tr><th>作業</th>' + S.staff.map(s => '<th>' + esc(s.name) + '<br><small>' + s.role + '</small></th>').join('') + '</tr></thead><tbody>' +
-    names.map(n => '<tr><td>' + esc(n) + (waiting.includes(n) ? ' ' + badge('対応できる人がいません', 'red') : '') + '</td>' + S.staff.map(s => '<td><input type="checkbox" aria-label="' + esc(s.name + '：' + n) + '" data-change="cap" data-st="' + s.id + '" data-n="' + esc(n) + '"' + (canDo(s, n) ? ' checked' : '') + '/></td>').join('') + '</tr>').join('') + '</tbody></table></div>');
+  let h = head({title: 'メンバー', icon: 'user', actions: btn('メンバーを追加', 'open-member', {st: ''}, 'primary', 'plus')});
+  h += panel('user', 'purple', 'メンバー', '<div class="collection-list">' + crew().map(s => row(s.role === '管理者' ? 'purple' : 'blue', 'user', s.name, s.role, '<div class="collection-actions">' + btn('編集', 'open-member', {st: s.id}) + (s.id === S.me ? '' : btn('外す', 'del-member', {st: s.id})) + '</div>')).join('') + '</div>');
+  h += panel('user', 'blue', '対応できる作業', '<div class="cap-wrap"><table class="cap-table"><thead><tr><th>作業</th>' + crew().map(s => '<th>' + esc(s.name) + '<br><small>' + s.role + '</small></th>').join('') + '</tr></thead><tbody>' +
+    names.map(n => '<tr><td>' + esc(n) + (waiting.includes(n) ? ' ' + badge('対応できる人がいません', 'red') : '') + '</td>' + crew().map(s => '<td><input type="checkbox" aria-label="' + esc(s.name + '：' + n) + '" data-change="cap" data-st="' + s.id + '" data-n="' + esc(n) + '"' + (canDo(s, n) ? ' checked' : '') + '/></td>').join('') + '</tr>').join('') + '</tbody></table></div>');
   return h;
 }
 
@@ -1627,6 +1640,9 @@ function pageClientHome() {
     }).join('') + '</div>');
   });
   if (!cs.length) h += '<div class="empty-line">ご利用中のサービスはありません</div>';
+  const cu = cust(S.client);
+  if (cu.member) { const l = memState(cu);
+    h += panel('user', 'purple', '会員情報', badge(l[0], l[1]) + '<dl class="data-pairs"><dt>有効期限</dt><dd>' + ymd(cu.memberTo) + '</dd><dt>年会費</dt><dd>' + yen(S.memberFee) + '（税込）</dd></dl>' + (l[0] === '更新のご案内' || l[0] === '期限切れ' ? btn('更新を申し込む', 'renew-req', {}, 'primary') : '')); }
   if (S.news.length) h += panel('bell', 'blue', 'お知らせ', '<div class="record-list">' + S.news.slice(0, 2).map(n => '<a class="record-row" href="#news"><span class="record-icon blue">' + ic('bell') + '</span><span class="record-text"><strong>' + esc(n.title) + '</strong><span>' + md(n.date) + '</span></span><span class="chevron">›</span></a>').join('') + '</div>');
   return h;
 }
@@ -1724,6 +1740,9 @@ const MODALS = {
       fld('サービス', '<select name="service">' + gs.map(s => '<option value="' + s.id + '">' + esc(s.name) + '</option>').join('') + '</select>') +
       fld('件名', '<input name="title" required autofocus/>') + fld('金額', '<input name="amount" type="number" min="0" required/>') + fld('期日', '<input name="due" type="date"/>') +
       (gs.length ? '' : '<p class="flow-modal-err" style="margin:0">「こちらからの案内に申込」のサービスがありません</p>')}; },
+  member(m) { const s = staff(m.st) || {name: '', role: 'パート'};
+    return {title: m.st ? 'メンバーを編集' : 'メンバーを追加', ok: m.st ? '決定' : '追加', body: fld('名前', '<input name="name" value="' + esc(s.name) + '" required autofocus/>') +
+      fld('役割', '<select name="role">' + ['パート', '管理者'].map(r => '<option' + (s.role === r ? ' selected' : '') + '>' + r + '</option>').join('') + '</select>')}; },
   consult(m) { return {title: svc(m.s).name + 'の相談', ok: '送る', body: fld('相談内容', '<textarea name="text" rows="4" required autofocus></textarea>')}; },
   reply(m) { const q = S.consults.find(x => x.id === m.q); return {title: '相談に返信', sub: cust(q.customer).name, ok: '返信', body: '<div class="message incoming">' + esc(q.text) + '</div>' + fld('返信', '<textarea name="text" rows="4" required autofocus></textarea>')}; },
   news(m) { const n = S.news.find(x => x.id === m.n) || {title: '', body: '', files: []};
@@ -1818,6 +1837,15 @@ const SUBMIT = {
   quote(m, d) { const x = appOf(m.a); if (d.meet) x.meet = d.meet; x.amount = Math.max(0, parseInt(d.amount, 10) || 0); x.status = 'quoted'; },
   guide(m, d) { if (!d.service) return '案内できるサービスがありません';
     S.apps.push({id: uid('p'), customer: d.customer, service: d.service, date: S.today, target: '', answers: {}, title: d.title, amount: Math.max(0, parseInt(d.amount, 10) || 0), due: d.due || '', meet: '', status: 'guided', caseId: null}); },
+  member(m, d) {
+    if (!d.name) return '名前を入力してください';
+    if (crew().some(x => x.name === d.name && x.id !== m.st)) return '同じ名前のメンバーがいます';
+    let s = staff(m.st);
+    if (s && s.role === '管理者' && d.role !== '管理者' && crew().filter(x => x.role === '管理者').length < 2) return '管理者が1人もいなくなります';
+    if (!s) { s = {id: uid('s'), cannot: d.role === 'パート' ? usedNames() : []}; S.staff.push(s); }
+    s.name = d.name; s.role = d.role;
+    if (s.id === S.me) S.role = d.role === '管理者' ? 'admin' : 'staff';
+  },
   consult(m, d) { S.consults.push({id: uid('q'), customer: S.client, service: m.s, date: S.today, text: d.text, reply: ''}); toast('送りました'); },
   reply(m, d) { S.consults.find(x => x.id === m.q).reply = d.text; },
   news(m, d) { let n = S.news.find(x => x.id === m.n); if (!n) { n = {id: uid('n'), date: S.today, files: []}; S.news.unshift(n); }
@@ -2002,6 +2030,18 @@ const ACT = {
   'open-news'(a) { M = {type: 'news', n: a.n || ''}; },
   'open-field'(a) { M = {type: 'field', s: a.s, f: a.f || ''}; },
   'open-file'(a) { M = {type: 'file', f: a.f}; },
+  'open-member'(a) { M = {type: 'member', st: a.st || ''}; },
+  'del-member'(a) { const s = staff(a.st);
+    if (s.role === '管理者' && crew().filter(x => x.role === '管理者').length < 2) { toast('管理者が1人もいなくなります'); return false; }
+    if (!confirm(s.name + ' さんをメンバーから外しますか？')) return false;
+    // 確保中の作業は手放し、引継ぎメモ未記入として残す
+    S.cases.forEach(c => { Object.keys(c.tasks).forEach(k => { const t = c.tasks[k]; if (t.status === 'doing' && t.by === s.id) { t.notes = t.notes || []; t.notes.push({auto: true, by: t.by, date: S.today}); t.status = 'open'; t.by = null; } });
+      if (c.intake.by === s.id) c.intake.by = null; if (c.remind.by === s.id) c.remind.by = null; });
+    s.gone = true; },
+  'renew-req'() { cust(S.client).renewReq = true; toast('受け付けました'); },
+  renew(a) { const c = cust(a.c), base = diff(c.memberTo, S.today) < 0 ? S.today : c.memberTo; c.memberTo = (parseInt(base.slice(0, 4), 10) + 1) + base.slice(4); c.renewReq = false; toast('更新しました'); },
+  'member-on'(a) { const c = cust(a.c); c.member = true; c.memberTo = addDays(S.today, 364); c.renewReq = false; },
+  'member-off'(a) { const c = cust(a.c); c.member = false; c.renewReq = false; },
   'del-app'(a) { S.apps = S.apps.filter(x => x.id !== a.a); },
   'del-news'(a) { S.news = S.news.filter(x => x.id !== a.n); },
   'del-field'(a) { const p = ap(svc(a.s)); p.fields = p.fields.filter(x => x.id !== a.f); },
@@ -2014,7 +2054,7 @@ const ACT = {
 const CHANGE = {
   'ap-mode'(el) { ap(svc(el.dataset.s)).mode = el.value; },
   'ap-flag'(el) { ap(svc(el.dataset.s))[el.dataset.k] = el.checked; },
-  member(el) { cust(el.dataset.c).member = el.checked; },
+  fee(el) { S.memberFee = Math.max(0, parseInt(el.value, 10) || 0); },
   who(el) {
     const p = el.value.split(':');
     if (p[0] === 'c') { S.role = 'client'; S.client = p[1]; location.hash = '#client-home'; }
