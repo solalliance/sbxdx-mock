@@ -808,7 +808,7 @@ body:has(#confirm-withholding-multi:target) .client-profile{display:grid}
 .flow-track{gap:10px;min-height:0}
 .flow-col{width:min(78vw,300px)}
 }
-/* 書類・情報の行：名前｜有無｜状況｜操作 の列をそろえる */.client-collection .collection-row{display:grid;grid-template-columns:36px minmax(0,1fr) 150px 96px 176px;grid-template-areas:"icon text have state act";align-items:center;column-gap:12px;row-gap:8px}.client-collection .collection-row>.record-icon{grid-area:icon}.client-collection .collection-row>.record-text{grid-area:text}.client-collection .collection-row>.have-select{grid-area:have;margin:0;width:100%}.client-collection .collection-row>.badge{grid-area:state;margin:0;justify-self:start}.client-collection .collection-row>.collection-actions{grid-area:act;margin:0;justify-content:flex-start}@media(max-width:760px){.client-collection .collection-row{grid-template-columns:36px minmax(0,1fr) auto;grid-template-areas:"icon text state" ". have have" ". act act"}.client-collection .collection-row>.badge{justify-self:end}}/* タスクカード：正方形をやめ、中身の高さに合わせる（ユーザー指示 2026-12-24） */.task-card,.task-card.blue,.task-card.purple,.task-card.green,.task-card.gray{aspect-ratio:auto;min-height:0;gap:12px}
+/* 書類・情報の行：名前｜有無｜状況｜操作 の列をそろえる */.client-collection .collection-row{display:grid;grid-template-columns:36px minmax(0,1fr) 150px 96px 176px;grid-template-areas:"icon text have state act";align-items:center;column-gap:12px;row-gap:8px}.client-collection .collection-row>.record-icon{grid-area:icon}.client-collection .collection-row>.record-text{grid-area:text}.client-collection .collection-row>.have-select{grid-area:have;margin:0;width:100%}.client-collection .collection-row>.badge{grid-area:state;margin:0;justify-self:start}.client-collection .collection-row>.collection-actions{grid-area:act;margin:0;justify-content:flex-start}@media(max-width:760px){.client-collection .collection-row{grid-template-columns:36px minmax(0,1fr) auto;grid-template-areas:"icon text state" ". have have" ". act act"}.client-collection .collection-row>.badge{justify-self:end}}/* タスクカード：正方形をやめ、中身の高さに合わせる（ユーザー指示 2026-12-24） */.task-card,.task-card.blue,.task-card.purple,.task-card.green,.task-card.gray{aspect-ratio:auto;min-height:0;gap:12px}/* カードの待ちの中身（ユーザー指示 2026-12-24） */.waiting{font-size:.875rem;line-height:1.5;color:#3d4350;margin:8px 0 0;overflow-wrap:anywhere}.waiting b{display:inline-block;font-size:.75rem;font-weight:650;color:#5f6877;background:#eef0f4;border-radius:5px;padding:1px 6px;margin-right:6px}
 </style>
 <style>
 /* 動く版（app.html）だけの追加。見た目の土台は static-review.html のCSSをそのまま使う。 */
@@ -1199,6 +1199,23 @@ function wlabel(c, w) {
   if (st === 'wait' && w.reqs.some(r => r.need !== 'later' && c.docs[r.item] && c.docs[r.item].status === 'return')) return ['再提出待ち', 'red'];
   return ST[st];
 }
+/* 条件待ちの中身：何がそろえば着手できるか */
+function waitWhy(c, w) {
+  const out = [];
+  w.reqs.forEach(r => {
+    const it = item(r.item), d = c.docs[r.item]; if (!it || !d || reqMet(c, r)) return;
+    if (it.kind === 'info') { out.push(it.name + 'の回答'); return; }
+    if (r.need === 'later') return;
+    out.push(it.name + (d.status === 'return' ? 'の再提出' : d.status === 'wait' ? 'の確認' : 'の提出'));
+  });
+  w.prev.forEach(p => { const pw = c.flow.works.find(x => x.id === p); if (pw && !['done', 'skip'].includes(wstate(c, pw))) out.push('「' + pw.name + '」の完了'); });
+  if (w.paid && !c.paid) out.push('入金確認');
+  return out;
+}
+function waitLine(c, w) {
+  const ws = waitWhy(c, w); if (!ws.length) return '';
+  return '<p class="waiting"><b>待ち</b>' + esc(ws.slice(0, 2).join('、')) + (ws.length > 2 ? '　ほか' + (ws.length - 2) + '件' : '') + '</p>';
+}
 function progress(c) {
   const ws = c.flow.works.filter(w => wstate(c, w) !== 'skip');
   return [ws.filter(w => wstate(c, w) === 'done').length, ws.length];
@@ -1380,6 +1397,7 @@ function pageTasks(filter) {
     return '<article class="task-card ' + color + '"><div><div class="task-top"><span class="task-icon ' + color + '">' + ic('task') + '</span>' + badge(lab[0], lab[1]) + '</div>' +
       '<h3>' + esc(t.title) + '</h3><p class="company">' + esc(cust(t.c.customer).name) + '</p>' +
       (dl ? '<span class="badge ' + dl[1] + '">' + ic('clock') + esc(dl[0]) + '</span>' : '') +
+      (t.state === 'wait' && t.w ? waitLine(t.c, t.w) : '') +
       (t.by && t.by !== S.me ? '<p class="who">' + esc(sname(t.by)) + '</p>' : '') +
       (!cap && t.state !== 'client' ? '<p class="who">対応できる作業に入っていません</p>' : '') + '</div>' +
       '<a class="button" href="#task/' + t.c.id + '/' + t.key + '">' + (t.state === 'doing' && t.by === S.me ? '作業を開く' : '詳細を見る') + '</a></article>';
@@ -1390,7 +1408,7 @@ function claimPanel(t) {
   const me = staff(S.me), cap = canDo(me, t.title);
   let b = '';
   if (t.state === 'doing') b = badge('作業中', 'purple') + '<p>' + esc(sname(t.by)) + 'が確保</p>';
-  else if (t.state === 'wait') { const l = wlabel(t.c, t.w); b = badge(l[0], l[1]); }
+  else if (t.state === 'wait') { const l = wlabel(t.c, t.w); b = badge(l[0], l[1]) + waitLine(t.c, t.w); }
   else if (t.state === 'client') b = badge('お客様の対応待ち', 'orange');
   else {
     b = badge(ST[t.state][0], ST[t.state][1]);
