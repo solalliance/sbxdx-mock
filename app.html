@@ -896,6 +896,15 @@ button.flow-new{background:none;font:inherit}
 .apply-flags .pick-option input{margin:0}
 .panel .document-sheet,.flow-modal-body .document-sheet{min-height:260px;margin:8px 0 16px}
 .record-row>.button{flex-shrink:0}
+.period-nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}
+.period-nav strong{font-size:1.125rem;min-width:9em;text-align:center}
+.period-nav .button svg{width:18px;height:18px}
+.count-table td{font-variant-numeric:tabular-nums}
+.count-table td.zero{color:#b3b9c6}
+.count-table tfoot td{border-top:2px solid #dfe4ec;font-weight:600;background:#f7f9fc}
+.count-table th:last-child,.count-table td:last-child{background:#f7f9fc}
+.count-table th{white-space:nowrap}
+.count-table td:first-child{min-width:9.5em}
 
 </style>
 </head>
@@ -914,7 +923,7 @@ button.flow-new{background:none;font:inherit}
    データはブラウザ内（localStorage）に保存する。編集元はこのファイル。生成先は mock/app.html。 */
 (function () {
 'use strict';
-const KEY = 'sbxdx-flow-app-v4';
+const KEY = 'sbxdx-flow-app-v5';
 let S;            // 保存する状態
 let M = null;     // 開いているモーダル
 let toastTimer = null;
@@ -967,6 +976,7 @@ const yen = n => Number(n || 0).toLocaleString('ja-JP') + '円';
 const APPLY0 = () => ({mode: 'direct', meeting: false, member: false, consult: false, fields: []});
 const ap = s => { if (!s.apply) s.apply = APPLY0(); return s.apply; };
 const appOf = id => S.apps.find(x => x.id === id);
+const logWork = (c, name) => S.worklog.push({name, by: S.me, date: S.today, customer: c.customer});
 const ymd = s => s.replace(/-/g, '/');
 /* 会員の状態：期限の60日前から更新の案内を出す */
 function memState(c) {
@@ -997,7 +1007,7 @@ function seed() {
       {id: 's4', name: '高橋 直子', role: 'パート', cannot: []}
     ],
     customers: [{id: 'c1', name: 'A商事', member: true, memberTo: '2026-12-31'}, {id: 'c2', name: 'Bフーズ', member: true, memberTo: '2027-03-31'}, {id: 'c3', name: 'C工業', member: false}, {id: 'c4', name: 'D物産', member: false}],
-    items: [], services: [], cases: [], apps: [], consults: [], news: [], memberFee: 33000};
+    items: [], services: [], cases: [], apps: [], consults: [], news: [], memberFee: 33000, worklog: []};
   const IT = [['doc', '定款'], ['doc', '謄本'], ['info', 'e-Tax取得状況', ['取得済', '未取得']], ['doc', 'e-Taxログイン情報'],
     ['info', 'eLTAX取得状況', ['取得済', '未取得']], ['doc', 'eLTAXログイン情報'], ['doc', '前期申告書'], ['doc', '前々期申告書'],
     ['info', '届出状況', ['提出済', '未提出・不明']], ['info', '会計ソフトの有無', ['あり', 'なし']],
@@ -1077,6 +1087,11 @@ function seed() {
   app({customer: 'c1', service: gen.id, target: '2026年', answers: {'処理方法': '納期の特例（年2回）'}, status: 'applied'});
   app({customer: 'c3', service: S.services[0].id, target: '2026年8月期', meet: '2026-11-20', amount: 165000, status: 'quoted'});
   app({customer: 'c4', service: S.services[0].id, target: '2026年12月期', status: 'requested', date: '2026-11-28'});
+  // 今月すでに終わった作業の記録（集計用）
+  [['初期資料確認', 's1', '11-04', 'c3'], ['記帳', 's1', '11-05', 'c3'], ['記帳', 's2', '11-06', 'c4'], ['月次試算表の作成', 's2', '11-10', 'c3'], ['初期資料確認', 's3', '11-10', 'c4'],
+   ['記帳', 's3', '11-12', 'c4'], ['月次試算表の作成', 's4', '11-13', 'c4'], ['お客様へ報告', 's4', '11-14', 'c3'], ['お客様へ報告', 's1', '11-17', 'c4'], ['未提出資料の再連絡', 's0', '11-19', 'c1'],
+   ['初期資料確認', 's1', '11-21', 'c1'], ['初期資料確認', 's2', '11-24', 'c1'], ['記帳', 's2', '11-25', 'c3'], ['初期資料確認', 's3', '11-27', 'c2'], ['記帳', 's1', '10-28', 'c3'], ['月次試算表の作成', 's4', '10-30', 'c3']
+  ].forEach(x => S.worklog.push({name: x[0], by: x[1], date: '2026-' + x[2], customer: x[3]}));
   S.news.push({id: uid('n'), date: '2026-11-25', title: '12月のタックススケジュールと税務・会計トピックス', body: '', files: ['2026年12月 タックススケジュール.pdf', '2026年12月 税務・会計トピックス.pdf']},
     {id: uid('n'), date: '2026-11-01', title: '年末調整の受付が始まりました', body: '「申し込む」からお申し込みください。', files: []});
   return S;
@@ -1283,7 +1298,7 @@ function progressBar(c) { const p = progress(c); return '<span class="progress">
 /* ---------- ナビ ---------- */
 function nav() {
   if (S.role === 'client') return [['#client-home', 'home', 'ホーム'], ['#news', 'bell', 'お知らせ'], ['#portal', 'up', '書類・情報'], ['#apply', 'plus', '申し込む']];
-  const n = [['#home', 'home', 'ホーム'], ['#tasks', 'task', 'タスク'], ['#cases', 'kase', '受注サービス']];
+  const n = [['#home', 'home', 'ホーム'], ['#tasks', 'task', 'タスク'], ['#cases', 'kase', '受注サービス'], ['#work', 'clock', '今月の作業']];
   if (isAdmin()) n.push(['#desk', 'msg', '申込・連絡'], ['#masters', 'master', '業務マスター'], ['#staff', 'user', 'メンバー']);
   return n;
 }
@@ -1603,6 +1618,33 @@ function pageDesk() {
   h += panel('bell', 'blue', 'お知らせ', '<div class="collection-list">' + S.news.map(n => row('blue', 'bell', n.title, md(n.date) + (n.files.length ? '　PDF ' + n.files.length + '件' : ''), '<div class="collection-actions">' + btn('編集', 'open-news', {n: n.id}) + btn('削除', 'del-news', {n: n.id}) + '</div>')).join('') + '</div><div class="inline-actions">' + btn('お知らせを追加', 'open-news', {n: ''}, '', 'plus') + '</div>');
   h += panel('user', 'purple', '会員', '<div class="form-grid"><label class="field">年会費（税込）<input type="number" min="0" value="' + S.memberFee + '" data-change="fee"/></label></div><div class="collection-list">' + S.customers.map(c => { const l = memState(c);
     return row(l[1] === 'gray' ? 'gray' : 'purple', 'user', c.name, c.member ? '有効期限 ' + ymd(c.memberTo) : '', badge(l[0], l[1]) + '<div class="collection-actions">' + (c.member ? (l[0] !== '更新済み' ? btn('更新する', 'renew', {c: c.id}, 'primary') : '') + btn('非会員にする', 'member-off', {c: c.id}) : btn('会員にする', 'member-on', {c: c.id})) + '</div>'); }).join('') + '</div>');
+  return h;
+}
+
+/* ---------- 今月の作業（作業×メンバーの完了数） ---------- */
+function pageWork(mode, key) {
+  mode = mode === 'week' ? 'week' : 'month';
+  const mon = d => addDays(d, -((D(d).getUTCDay() + 6) % 7));
+  const curKey = mode === 'week' ? mon(S.today) : S.today.slice(0, 7);
+  if (!key || !/^\d{4}-\d\d(-\d\d)?$/.test(key) || (mode === 'week') !== (key.length === 10)) key = curKey;
+  let from, to, label, prev, next;
+  if (mode === 'week') { from = mon(key); key = from; to = addDays(from, 6); label = mdw(from) + ' 〜 ' + mdw(to); prev = addDays(from, -7); next = addDays(from, 7); }
+  else { const y = +key.slice(0, 4), m = +key.slice(5, 7), ym = (a, b) => a + '-' + String(b).padStart(2, '0');
+    from = key + '-01'; to = addDays(m === 12 ? ym(y + 1, 1) + '-01' : ym(y, m + 1) + '-01', -1); label = y + '年' + m + '月';
+    prev = m === 1 ? ym(y - 1, 12) : ym(y, m - 1); next = m === 12 ? ym(y + 1, 1) : ym(y, m + 1); }
+  const rows = S.worklog.filter(l => l.date >= from && l.date <= to);
+  const people = S.staff.filter(s => !s.gone || rows.some(l => l.by === s.id));
+  const names = usedNames(); rows.forEach(l => { if (!names.includes(l.name)) names.push(l.name); });
+  const cnt = (n, p) => rows.filter(l => (!n || l.name === n) && (!p || l.by === p)).length;
+  names.sort((x, y) => (cnt(y) > 0) - (cnt(x) > 0));   // 実績のある作業を上に（同じなら登録順）
+  const cell = v => v ? '<td><strong>' + v + '</strong></td>' : '<td class="zero">–</td>';
+  const link = (m2, k2, t2, cls) => '<a class="button' + (cls ? ' ' + cls : '') + '" href="#work/' + m2 + '/' + k2 + '">' + t2 + '</a>';
+  let h = head({title: '今月の作業', icon: 'clock'});
+  h += '<div class="tabs">' + link('month', S.today.slice(0, 7), '月別', mode === 'month' ? 'primary' : '') + link('week', mon(S.today), '週別', mode === 'week' ? 'primary' : '') + '</div>';
+  h += '<div class="period-nav">' + link(mode, prev, ic('left') + (mode === 'week' ? '前の週' : '前の月')) + '<strong id="period-label">' + label + '</strong>' + link(mode, next, (mode === 'week' ? '次の週' : '次の月') + ic('right')) + (key !== curKey ? link(mode, curKey, mode === 'week' ? '今週' : '今月') : '') + '</div>';
+  h += panel('task', 'blue', '完了した作業数', '<div class="cap-wrap"><table class="cap-table count-table"><thead><tr><th>作業</th>' + people.map(s => '<th>' + esc(s.name) + '<br><small>' + s.role + '</small></th>').join('') + '<th>合計</th></tr></thead><tbody>' +
+    names.map(n => '<tr><td>' + esc(n) + '</td>' + people.map(s => cell(cnt(n, s.id))).join('') + cell(cnt(n)) + '</tr>').join('') +
+    '</tbody><tfoot><tr><td>合計</td>' + people.map(s => cell(cnt('', s.id))).join('') + '<td id="work-total"><strong>' + rows.length + '</strong></td></tr></tfoot></table></div>');
   return h;
 }
 
@@ -1958,14 +2000,14 @@ const ACT = {
   },
   release(a) {
     const c = kase(a.c);
-    if (a.k === 'intake') { c.intake.by = null; if (a.done) addLog(c, '初期資料確認を完了'); } else c.remind.by = null;
+    if (a.k === 'intake') { c.intake.by = null; if (a.done) { addLog(c, '初期資料確認を完了'); logWork(c, '初期資料確認'); } } else c.remind.by = null;
     save(); location.hash = '#tasks'; return false;
   },
   complete(a) {
     const c = kase(a.c), k = c.tasks[a.k], w = c.flow.works.find(x => x.id === a.k);
     const memo = document.getElementById('task-memo');
     Object.assign(k, {status: 'done', doneBy: S.me, doneAt: S.today, memo: memo ? memo.value.trim() : '', by: null});
-    addLog(c, w.name + 'を完了'); checkDone(c);
+    addLog(c, w.name + 'を完了'); logWork(c, w.name); checkDone(c);
     save(); toast('完了にしました'); location.hash = '#tasks'; return false;
   },
   'client-done'(a) {
@@ -1987,7 +2029,7 @@ const ACT = {
   'doc-skip'(a) { const c = kase(a.c); c.docs[a.i].status = 'skip'; addLog(c, item(a.i).name + 'はなしで進める'); },
   'remind-done'(a) {
     const c = kase(a.c), text = document.getElementById('remind-text').value.trim(), method = document.getElementById('remind-method').value;
-    c.remind.log.push({date: S.today, by: S.me, method, text}); c.remind.last = S.today; c.remind.by = null;
+    c.remind.log.push({date: S.today, by: S.me, method, text}); c.remind.last = S.today; c.remind.by = null; logWork(c, '未提出資料の再連絡');
     addLog(c, '未提出資料の再連絡（' + method + '）');
     save(); toast('連絡を記録しました'); location.hash = '#tasks'; return false;
   },
@@ -2079,7 +2121,7 @@ function render() {
   if (!isAdmin() && ['masters', 'service', 'staff', 'desk'].includes(route[0])) route = ['tasks'];
   const scroller = document.getElementById('flow-scroll'), sx = scroller ? scroller.scrollLeft : 0;
   renderChrome(route);
-  const P = {home: pageHome, tasks: pageTasks, task: pageTask, cases: pageCases, 'case': pageCase, masters: pageMasters, service: pageService, staff: pageStaff, 'client-home': pageClientHome, portal: pagePortal, apply: pageApply, news: pageNews, desk: pageDesk};
+  const P = {home: pageHome, tasks: pageTasks, task: pageTask, cases: pageCases, 'case': pageCase, masters: pageMasters, service: pageService, staff: pageStaff, 'client-home': pageClientHome, portal: pagePortal, apply: pageApply, news: pageNews, desk: pageDesk, work: pageWork};
   const fn = P[route[0]] || notFound;
   document.getElementById('app').innerHTML = '<section class="screen" id="screen-' + route[0] + '">' + fn(route[1], route[2]) + '</section>';
   const s2 = document.getElementById('flow-scroll'); if (s2) s2.scrollLeft = sx;
