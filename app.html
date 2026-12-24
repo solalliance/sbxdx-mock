@@ -905,6 +905,10 @@ button.flow-new{background:none;font:inherit}
 .count-table th:last-child,.count-table td:last-child{background:#f7f9fc}
 .count-table th{white-space:nowrap}
 .count-table td:first-child{min-width:9.5em}
+.count-table td:first-child a{color:#0068df;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.count-table tr.picked td{background:#eef4ff}
+.detail-table th,.detail-table td{text-align:left;white-space:nowrap}
+.tabs+.tabs{margin-top:-6px}
 
 </style>
 </head>
@@ -1622,8 +1626,8 @@ function pageDesk() {
 }
 
 /* ---------- 今月の作業（作業×メンバーの完了数） ---------- */
-function pageWork(mode, key) {
-  mode = mode === 'week' ? 'week' : 'month';
+function pageWork(mode, key, view, cid) {
+  mode = mode === 'week' ? 'week' : 'month'; view = view === 'cust' ? 'cust' : 'work'; if (!cust(cid)) cid = '';
   const mon = d => addDays(d, -((D(d).getUTCDay() + 6) % 7));
   const curKey = mode === 'week' ? mon(S.today) : S.today.slice(0, 7);
   if (!key || !/^\d{4}-\d\d(-\d\d)?$/.test(key) || (mode === 'week') !== (key.length === 10)) key = curKey;
@@ -1638,13 +1642,23 @@ function pageWork(mode, key) {
   const cnt = (n, p) => rows.filter(l => (!n || l.name === n) && (!p || l.by === p)).length;
   names.sort((x, y) => (cnt(y) > 0) - (cnt(x) > 0));   // 実績のある作業を上に（同じなら登録順）
   const cell = v => v ? '<td><strong>' + v + '</strong></td>' : '<td class="zero">–</td>';
-  const link = (m2, k2, t2, cls) => '<a class="button' + (cls ? ' ' + cls : '') + '" href="#work/' + m2 + '/' + k2 + '">' + t2 + '</a>';
+  const link = (m2, k2, t2, cls, v2) => '<a class="button' + (cls ? ' ' + cls : '') + '" href="#work/' + m2 + '/' + k2 + '/' + (v2 || view) + (cid && !v2 ? '/' + cid : '') + '">' + t2 + '</a>';
   let h = head({title: '今月の作業', icon: 'clock'});
   h += '<div class="tabs">' + link('month', S.today.slice(0, 7), '月別', mode === 'month' ? 'primary' : '') + link('week', mon(S.today), '週別', mode === 'week' ? 'primary' : '') + '</div>';
   h += '<div class="period-nav">' + link(mode, prev, ic('left') + (mode === 'week' ? '前の週' : '前の月')) + '<strong id="period-label">' + label + '</strong>' + link(mode, next, (mode === 'week' ? '次の週' : '次の月') + ic('right')) + (key !== curKey ? link(mode, curKey, mode === 'week' ? '今週' : '今月') : '') + '</div>';
-  h += panel('task', 'blue', '完了した作業数', '<div class="cap-wrap"><table class="cap-table count-table"><thead><tr><th>作業</th>' + people.map(s => '<th>' + esc(s.name) + '<br><small>' + s.role + '</small></th>').join('') + '<th>合計</th></tr></thead><tbody>' +
-    names.map(n => '<tr><td>' + esc(n) + '</td>' + people.map(s => cell(cnt(n, s.id))).join('') + cell(cnt(n)) + '</tr>').join('') +
-    '</tbody><tfoot><tr><td>合計</td>' + people.map(s => cell(cnt('', s.id))).join('') + '<td id="work-total"><strong>' + rows.length + '</strong></td></tr></tfoot></table></div>');
+  h += '<div class="tabs">' + link(mode, key, '作業別', view === 'work' ? 'primary' : '', 'work') + link(mode, key, 'お客様別', view === 'cust' ? 'primary' : '', 'cust') + '</div>';
+  const foot = '</tbody><tfoot><tr><td>合計</td>' + people.map(s => cell(cnt('', s.id))).join('') + '<td id="work-total"><strong>' + rows.length + '</strong></td></tr></tfoot></table></div>';
+  const thead = first => '<div class="cap-wrap"><table class="cap-table count-table"><thead><tr><th>' + first + '</th>' + people.map(s => '<th>' + esc(s.name) + '<br><small>' + s.role + '</small></th>').join('') + '<th>合計</th></tr></thead><tbody>';
+  if (view === 'work') {
+    h += panel('task', 'blue', '完了した作業数', thead('作業') + names.map(n => '<tr><td>' + esc(n) + '</td>' + people.map(s => cell(cnt(n, s.id))).join('') + cell(cnt(n)) + '</tr>').join('') + foot);
+  } else {
+    const cc = (c, p) => rows.filter(l => l.customer === c && (!p || l.by === p)).length;
+    const cs = S.customers.slice().sort((x, y) => (cc(y.id) > 0) - (cc(x.id) > 0));
+    h += panel('user', 'blue', 'お客様ごとの対応', thead('お客様') + cs.map(c => '<tr' + (cid === c.id ? ' class="picked"' : '') + '><td><a href="#work/' + mode + '/' + key + '/cust/' + (cid === c.id ? '' : c.id) + '">' + esc(c.name) + '</a></td>' + people.map(s => cell(cc(c.id, s.id))).join('') + cell(cc(c.id)) + '</tr>').join('') + foot);
+    const det = rows.filter(l => !cid || l.customer === cid).sort((x, y) => x.date < y.date ? 1 : x.date > y.date ? -1 : 0);
+    h += panel('task', 'purple', (cid ? cust(cid).name + '：' : '') + 'だれが・いつ・何を', det.length ? '<div class="cap-wrap"><table class="cap-table detail-table" id="work-detail"><thead><tr><th>日付</th><th>お客様</th><th>作業</th><th>対応した人</th></tr></thead><tbody>' +
+      det.map(l => '<tr><td>' + mdw(l.date) + '</td><td>' + esc((cust(l.customer) || {}).name || '') + '</td><td>' + esc(l.name) + '</td><td>' + esc(sname(l.by)) + '</td></tr>').join('') + '</tbody></table></div>' : '<div class="empty-line">この期間の対応はありません</div>');
+  }
   return h;
 }
 
@@ -2123,7 +2137,7 @@ function render() {
   renderChrome(route);
   const P = {home: pageHome, tasks: pageTasks, task: pageTask, cases: pageCases, 'case': pageCase, masters: pageMasters, service: pageService, staff: pageStaff, 'client-home': pageClientHome, portal: pagePortal, apply: pageApply, news: pageNews, desk: pageDesk, work: pageWork};
   const fn = P[route[0]] || notFound;
-  document.getElementById('app').innerHTML = '<section class="screen" id="screen-' + route[0] + '">' + fn(route[1], route[2]) + '</section>';
+  document.getElementById('app').innerHTML = '<section class="screen" id="screen-' + route[0] + '">' + fn.apply(null, route.slice(1)) + '</section>';
   const s2 = document.getElementById('flow-scroll'); if (s2) s2.scrollLeft = sx;
   renderModal();
 }
